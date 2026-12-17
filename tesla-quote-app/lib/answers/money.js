@@ -8,6 +8,7 @@
  */
 import { getTrimById, VEHICLE_DATA_VERIFIED_AT } from "@/lib/vehicleData";
 import { CALC_DEFAULTS, CALC_DATA_DATE } from "@/lib/calcExtra";
+import { calcAcquisitionTax, ACQ_TAX_SOURCES } from "@/lib/acquisitionTax";
 
 const myRwd = getTrimById("my-rwd");
 const myLr = getTrimById("my-lr");
@@ -15,23 +16,14 @@ const myL = getTrimById("my-l-awd");
 
 const man = (won) => `${(won / 10000).toLocaleString()}만원`;
 
-/** 취득세 계산(전기차 감면 적용) — 세율 7%, 감면 한도 140만원 */
-const ACQ_RATE = 0.07;
-const ACQ_EXEMPTION_CAP = 1400000;
-
-function acquisitionTax(priceKrw) {
-  const gross = Math.round(priceKrw * ACQ_RATE);
-  const cut = Math.min(gross, ACQ_EXEMPTION_CAP);
-  return { gross, cut, net: gross - cut };
-}
-
+/** 취득세: 부가세 제외 차값 × 7% − 전기차 감면(2026년 한도 140만원) — lib/acquisitionTax.js */
 const acqRows = [myRwd, myLr, myL].map((t) => {
-  const a = acquisitionTax(t.priceKrw);
+  const a = calcAcquisitionTax(t.priceKrw);
   return [
     t.trimFull,
     man(t.priceKrw),
     `${Math.round(a.gross / 10000).toLocaleString()}만원`,
-    `-${Math.round(a.cut / 10000).toLocaleString()}만원`,
+    `-${Math.round(a.reduction / 10000).toLocaleString()}만원`,
     a.net === 0 ? "0원" : `약 ${Math.round(a.net / 10000).toLocaleString()}만원`,
   ];
 });
@@ -207,7 +199,7 @@ export const MONEY_ANSWERS = [
       "전기차 취득세 감면 한도와 자동차세 계산 방식을 테슬라 트림별로 정리했습니다. 살 때 한 번 내는 세금과 매년 내는 세금을 나눠 실제 부담 금액을 확인하세요.",
     keywords: ["전기차 자동차세", "테슬라 취득세", "전기차 세금", "모델Y 자동차세"],
     answer:
-      "전기차는 배기량이 없어 자동차세가 정액으로 부과되며, 지방교육세를 포함해 연 13만원 수준입니다. 취득세는 세율 7%에서 전기차 감면(한도 140만원)을 뺀 금액을 냅니다. 즉 매년 내는 돈은 작고, 살 때 한 번 나가는 돈이 큽니다.",
+      "전기차는 배기량이 없어 자동차세가 정액으로 부과되며, 지방교육세를 포함해 연 13만원 수준입니다. 취득세는 부가세를 뺀 차값의 7%에서 전기차 감면(한도 140만원, 2026년 12월 31일 취득분까지)을 뺀 금액을 냅니다. 즉 매년 내는 돈은 작고, 살 때 한 번 나가는 돈이 큽니다.",
     sections: [
       {
         ask: "전기차 세금은 어떤 종류로 나뉘나요?",
@@ -218,7 +210,7 @@ export const MONEY_ANSWERS = [
             type: "table",
             headers: ["구분", "언제 내나", "얼마나", "성격"],
             rows: [
-              ["취득세", "차량 등록 시 1회", "차값의 7% − 감면(한도 140만원)", "초기 현금 부담"],
+              ["취득세", "차량 등록 시 1회", "부가세 제외 차값의 7% − 감면(한도 140만원)", "초기 현금 부담"],
               ["자동차세", "매년(연 1회 또는 분할)", "정액 + 지방교육세", "월 예산 항목"],
               ["부가세·개별소비세 등", "차량 가격에 포함", "출고가에 반영됨", "별도 납부 없음"],
             ],
@@ -239,9 +231,9 @@ export const MONEY_ANSWERS = [
         blocks: [
           {
             type: "table",
-            headers: ["트림", "출고가", "취득세(7%)", "감면", "실제 부담(추정)"],
+            headers: ["트림", "출고가(부가세 포함)", "취득세(부가세 제외가 × 7%)", "감면", "실제 부담(추정)"],
             rows: acqRows,
-            note: `세율 7%, 전기차 감면 한도 140만원을 적용한 추정치입니다. 출고가는 테슬라 공식 홈페이지 기준(확인일 ${VEHICLE_DATA_VERIFIED_AT}). 실제 과세표준은 차량 옵션·부대비용에 따라 달라질 수 있으며, 감면 제도는 개정될 수 있으므로 반드시 현행 기준을 확인하세요.`,
+            note: `과세표준은 부가세를 뺀 차값(출고가 ÷ 1.1)이며, 세율 7%와 전기차 감면 한도 140만원(2026년 12월 31일 취득분까지)을 적용한 추정치입니다. 출고가는 테슬라 공식 홈페이지 기준(확인일 ${VEHICLE_DATA_VERIFIED_AT}). 실제 과세표준은 차량 옵션·부대비용에 따라 달라질 수 있으며, 감면 제도는 개정될 수 있으므로 반드시 현행 기준을 확인하세요.`,
           },
           {
             type: "text",
@@ -351,9 +343,9 @@ export const MONEY_ANSWERS = [
     calcCta: "/calc/monthly-real-cost",
     sources: [
       { name: "위택스 — 지방세 안내", url: "https://www.wetax.go.kr", note: "취득세·자동차세 신고·납부" },
-      { name: "국가법령정보센터 — 지방세특례제한법", url: "https://www.law.go.kr", note: "전기차 취득세 감면 근거" },
+      ...ACQ_TAX_SOURCES,
       { name: "무공해차 통합누리집", url: "https://www.ev.or.kr", note: "보조금 공식 정보" },
     ],
-    dataNote: `취득세는 세율 7%와 전기차 감면 한도 140만원을 적용한 추정치이며, 자동차세는 유지비 계산기 기본 가정값(연 ${(CALC_DEFAULTS.taxPerYear / 10000).toLocaleString()}만원, 기준일 ${CALC_DATA_DATE})입니다. 세율·감면 한도·정액 기준은 법령 개정으로 변경될 수 있으므로 계약 전 위택스와 관할 지자체에서 현행 기준을 확인하세요.`,
+    dataNote: `취득세는 부가세를 뺀 차값에 세율 7%와 전기차 감면 한도 140만원(2026년 12월 31일 취득분까지)을 적용한 추정치이며, 자동차세는 유지비 계산기 기본 가정값(연 ${(CALC_DEFAULTS.taxPerYear / 10000).toLocaleString()}만원, 기준일 ${CALC_DATA_DATE})입니다. 세율·감면 한도·정액 기준은 법령 개정으로 변경될 수 있으므로 계약 전 위택스와 관할 지자체에서 현행 기준을 확인하세요.`,
   },
 ];
