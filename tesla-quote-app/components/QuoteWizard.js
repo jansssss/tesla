@@ -4,6 +4,7 @@ import { useMemo, useState, useEffect, useCallback } from "react";
 import { useSearchParams } from "next/navigation";
 import QuoteCard from "./QuoteCard";
 import VehicleQuoteSummary from "./VehicleQuoteSummary";
+import SubsidyStatusNotice from "./SubsidyStatusNotice";
 import ComparisonSummary from "./ComparisonSummary";
 import { MobileCompareSelector, MobileCompareResult } from "./mobile/MobileCompare";
 import {
@@ -598,6 +599,7 @@ export default function QuoteWizard({ rows, regions, dataDate }) {
                   <VehicleQuoteSummary
                     modelName={getFullName(modelIdA, trimIdA)}
                     quote={quoteA}
+                    regionCode={regionCode}
                   />
                 )}
               </div>
@@ -616,6 +618,7 @@ export default function QuoteWizard({ rows, regions, dataDate }) {
                   <VehicleQuoteSummary
                     modelName={getFullName(modelIdB, trimIdB)}
                     quote={quoteB}
+                    regionCode={regionCode}
                   />
                 )}
               </div>
@@ -637,7 +640,8 @@ export default function QuoteWizard({ rows, regions, dataDate }) {
                 </option>
               ))}
             </select>
-            <div className="mt-4 rounded-lg bg-gray-50 p-4 md:mt-6 md:rounded-xl md:p-5">
+            <SubsidyStatusNotice codes={[regionCode]} className="mt-4 md:mt-6" />
+            <div className="mt-3 rounded-lg bg-gray-50 p-4 md:rounded-xl md:p-5">
               <p className="text-sm text-gray-700 md:text-base">
                 보조금: <span className="font-semibold">국비 {subsidy.national_subsidy_manwon}만원</span> + <span className="font-semibold">지방비 {subsidy.local_subsidy_manwon}만원</span>
               </p>
@@ -753,6 +757,11 @@ export default function QuoteWizard({ rows, regions, dataDate }) {
             </div>
           </section>
 
+          {/* Comparison Mode — 마감·접수 중 지역이면 비교 결과 위에 상태 표시 */}
+          {mode === "comparison" && (
+            <SubsidyStatusNotice codes={[regionCode]} hideUnknown />
+          )}
+
           {/* Comparison Mode — 모바일 전용 좌우 대조표 (지역·혜택 입력 직후) */}
           {mode === "comparison" && (
             <MobileCompareResult
@@ -804,6 +813,9 @@ export default function QuoteWizard({ rows, regions, dataDate }) {
               <div className="flex justify-between gap-3 border-b border-white/10 py-3 md:gap-4 md:py-4">
                 <dt className="text-sm font-medium text-gray-400 md:text-base">차량가</dt>
                 <dd className="m-0 text-right text-sm font-bold md:text-base">{formatWon(basePrice)}</dd>
+              </div>
+              <div className="border-b border-white/10 py-3 md:py-4">
+                <SubsidyStatusNotice codes={[regionCode]} variant="dark" />
               </div>
               <div className="flex justify-between gap-3 border-b border-white/10 py-3 md:gap-4 md:py-4">
                 <dt className="text-sm font-medium text-gray-400 md:text-base">보조금(국고+지자체)</dt>
@@ -905,7 +917,10 @@ export default function QuoteWizard({ rows, regions, dataDate }) {
               aria-label="견적 요약 자세히 보기"
             >
               <span className="flex flex-col items-start leading-none">
-                <span className="text-[10px] font-medium text-gray-400">보조금 차감 차량가</span>
+                <span className="flex items-center gap-1 text-[10px] font-medium text-gray-400">
+                  보조금 차감 차량가
+                  <SubsidyStatusNotice codes={[regionCode]} variant="tag" hideUnknown />
+                </span>
                 <span className="mt-1 text-sm font-bold text-black">{formatWon(estimatedPrice)}</span>
               </span>
               <span className="flex items-center gap-2.5">

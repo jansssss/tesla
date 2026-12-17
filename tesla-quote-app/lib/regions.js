@@ -62,6 +62,66 @@ export const TRIM_CATALOG = [
   { trimId: 'my-l-awd', modelId: 'modely', label: 'Model Y L AWD',      price: TRIM_PRICES['my-l-awd'], csvModel: 'Model Y L AWD' },
 ];
 
+/** 지역 코드 앞 2자리로 시·도를 찾는다 */
+export function getMetroByCode(code) {
+  return METRO_REGIONS.find((m) => String(code || "").startsWith(m.codePrefix)) || null;
+}
+
+/** 홈 등 요약 화면용 지역명: 특별·광역시·세종·제주는 약칭, 시·군·구는 '시·도 약칭 + 이름' */
+export function displayRegionName(code, name) {
+  const metro = getMetroByCode(code);
+  if (!metro) return name;
+  if (metro.type === 'si') return metro.shortName;
+  const base = String(name || "").replace(new RegExp(`^${metro.shortName}\\s+`), "");
+  return `${metro.shortName} ${base}`;
+}
+
+/**
+ * 전체 지역의 트림별 총 보조금 순위.
+ * /subsidy 계산기와 같은 행(지역 코드 + CSV 모델명)을 쓰므로 계산기 결과와 값이 같다.
+ * @param rows 보조금 CSV 행
+ * @param regions 계산기 지역 목록(loadSubsidySnapshot().regions — 국비 전용 baseline 제외)
+ * @param csvModel TRIM_CATALOG의 csvModel
+ */
+export function rankRegionsBySubsidy(rows, regions, csvModel) {
+  const allowed = new Set(regions.map((r) => r.code));
+  const seen = new Set();
+  return rows
+    .filter((r) => allowed.has(r.local_code) && r.model === csvModel && Number(r.total_subsidy_manwon) > 0)
+    .filter((r) => (seen.has(r.local_code) ? false : seen.add(r.local_code)))
+    .map((r) => ({
+      code: r.local_code,
+      name: displayRegionName(r.local_code, r.local_name),
+      subsidyManwon: Number(r.total_subsidy_manwon),
+    }))
+    .sort((a, b) => b.subsidyManwon - a.subsidyManwon || a.name.localeCompare(b.name, "ko"));
+}
+
+/** 같은 금액인 지역끼리 묶는다(금액 내림차순). */
+export function groupRegionsBySubsidy(ranked) {
+  const groups = [];
+  for (const r of ranked) {
+    const last = groups[groups.length - 1];
+    if (last && last.subsidyManwon === r.subsidyManwon) last.regions.push(r);
+    else groups.push({ subsidyManwon: r.subsidyManwon, regions: [r] });
+  }
+  return groups;
+}
+
+/** 최대·최소 지역(동률 포함)과 차액 */
+export function summarizeSubsidyRange(ranked) {
+  if (!ranked.length) return null;
+  const groups = groupRegionsBySubsidy(ranked);
+  const max = groups[0];
+  const min = groups[groups.length - 1];
+  return {
+    regionCount: ranked.length,
+    max,
+    min,
+    spreadManwon: max.subsidyManwon - min.subsidyManwon,
+  };
+}
+
 /**
  * 광역시/도 전체 보조금 통계 집계
  * - si: 단일 코드 실제값

@@ -2,7 +2,13 @@ import HomeHero from "@/components/home/HomeHero";
 import HomeContent from "@/components/HomeContent";
 import RecentGuides from "@/components/RecentGuides";
 import { loadSubsidySnapshot } from "@/lib/subsidy";
-import { METRO_REGIONS, calcMetroSubsidyStats } from "@/lib/regions";
+import {
+  METRO_REGIONS,
+  TRIM_CATALOG,
+  groupRegionsBySubsidy,
+  rankRegionsBySubsidy,
+  summarizeSubsidyRange,
+} from "@/lib/regions";
 
 export const metadata = {
   // 대표 계산기 키워드는 /subsidy가 가져간다. 홈은 플랫폼 전체를 대표하는 제목으로 분리해
@@ -47,43 +53,29 @@ const homeJsonLd = {
 const PREVIEW_TRIM_ID = "my-rwd";
 
 /**
- * 광역시·특별시별 대표 트림 보조금을 모아 히어로 카드용 데이터를 만든다.
- * 지역 간 편차를 보여주는 것이 목적이므로 값이 0인(미공고) 지역은 제외한다.
+ * 히어로 카드용 데이터.
+ * - 전국: /subsidy 계산기의 전체 지역 목록에서 최대·최소 지역과 차액을 계산한다.
+ * - 주요 9곳: 특별·광역시·세종·제주만 따로 묶어 보여주며, 화면에 범위를 밝힌다.
+ * 지역명·금액은 문구에 직접 쓰지 않고 모두 CSV에서 계산한다. 0원(미공고) 지역은 제외.
  */
 function buildHeroPreview(snapshot) {
-  const rows = METRO_REGIONS.filter((r) => r.type === "si")
-    .map((region) => {
-      const { statsByModel } = calcMetroSubsidyStats(snapshot.rows, region);
-      const stat = statsByModel.find((s) => s.trimId === PREVIEW_TRIM_ID);
-      if (!stat || !stat.max) return null;
-      return {
-        name: region.shortName,
-        label: stat.label,
-        price: stat.price,
-        subsidyManwon: stat.max,
-        netPrice: stat.price - stat.max * 10000,
-      };
-    })
-    .filter(Boolean)
-    .sort((a, b) => b.subsidyManwon - a.subsidyManwon);
+  const trim = TRIM_CATALOG.find((t) => t.trimId === PREVIEW_TRIM_ID);
+  if (!trim) return null;
+  const ranked = rankRegionsBySubsidy(snapshot.rows, snapshot.regions, trim.csvModel);
+  const national = summarizeSubsidyRange(ranked);
+  if (!national) return null;
 
-  if (rows.length === 0) return null;
-
-  const best = rows[0];
-  const worst = rows[rows.length - 1];
-
-  // 카드에 적는 '지역 간 차이' 문구를 눈으로 검증할 수 있도록
-  // 2위·중앙값·최저 지역을 함께 보여준다(중복은 제거).
-  const others = [rows[1], rows[Math.floor(rows.length / 2)], worst]
-    .filter(Boolean)
-    .filter((r, i, arr) => arr.findIndex((x) => x.name === r.name) === i);
+  const metroCodes = new Set(
+    METRO_REGIONS.filter((r) => r.type === "si").map((r) => r.representativeCode)
+  );
+  const metroRanked = ranked.filter((r) => metroCodes.has(r.code));
 
   return {
-    trimLabel: best.label,
-    price: best.price,
-    best,
-    others,
-    spreadManwon: best.subsidyManwon - worst.subsidyManwon,
+    trimLabel: trim.label,
+    price: trim.price,
+    national,
+    metroCount: metroRanked.length,
+    metroGroups: groupRegionsBySubsidy(metroRanked),
     dataDate: snapshot.dataDate,
   };
 }

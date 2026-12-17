@@ -10,6 +10,7 @@ import RegionFAQ from "@/components/seo/RegionFAQ";
 import RegionInternalLinks from "@/components/seo/RegionInternalLinks";
 import RegionDecisionGuide from "@/components/seo/RegionDecisionGuide";
 import Link from "@/components/AppLink";
+import SubsidyStatusNotice from "@/components/SubsidyStatusNotice";
 
 export async function generateStaticParams() {
   return ALL_SLUGS.map((slug) => ({ region: slug }));
@@ -71,6 +72,10 @@ export default async function RegionSubsidyPage({ params }) {
   const m3rwd = stats.statsByModel.find((s) => s.trimId === "m3-rwd");
   const myRwd = stats.statsByModel.find((s) => s.trimId === "my-rwd");
 
+  // 신청 상태 판정 대상: si → 대표 코드, do → 소속 시·군 전체
+  const statusCodes =
+    metro.type === "si" ? [metro.representativeCode] : stats.districts.map((d) => d.code);
+
   // 대표 코드: si → representativeCode, do → 가장 보조금 높은 기초자치단체
   const repCode =
     metro.representativeCode ?? m3rwd?.repCode ?? stats.districts[0]?.code ?? "";
@@ -111,12 +116,13 @@ export default async function RegionSubsidyPage({ params }) {
       />
 
       {/* Hero */}
-      <RegionHero metro={metro} stats={stats} dataDate={snapshot.dataDate} />
+      <RegionHero metro={metro} stats={stats} dataDate={snapshot.dataDate} statusCodes={statusCodes} />
 
       {/* 메인 콘텐츠 */}
       <div className="max-w-4xl mx-auto px-4 md:px-8 py-8 md:py-12 space-y-10">
         <RegionDecisionGuide metro={metro} dataDate={snapshot.dataDate} />
-        {/* 보조금 현황 테이블 */}
+        {/* 보조금 현황 테이블 — 마감·접수 중이면 표 바로 위에 다시 표시 */}
+        <SubsidyStatusNotice codes={statusCodes} hideUnknown className="-mb-6" />
         <RegionSubsidyTable stats={stats} metro={metro} dataDate={snapshot.dataDate} />
 
         {/* 데이터 출처·확인 신뢰 박스 */}
@@ -161,6 +167,7 @@ export default async function RegionSubsidyPage({ params }) {
           <h2 className="text-base font-bold mb-3 text-gray-800">
             {metro.name} 테슬라 구매 요약
           </h2>
+          <SubsidyStatusNotice codes={statusCodes} hideUnknown className="mb-3" />
           <div className="text-sm text-gray-600 space-y-2 leading-relaxed">
             <p>
               {metro.name} 기준 2026년 테슬라 Model 3 RWD 보조금 차감 예상 차량가는{" "}

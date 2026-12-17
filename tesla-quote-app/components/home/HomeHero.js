@@ -1,4 +1,5 @@
 import Link from "@/components/AppLink";
+import SubsidyStatusNotice from "@/components/SubsidyStatusNotice";
 
 /**
  * 홈 히어로 — 좌측 카피 / 우측 실데이터 프리뷰 카드의 2단 구조.
@@ -28,7 +29,17 @@ function Arrow({ size = 15 }) {
 
 const man = (won) => `${Math.round(won / 10000).toLocaleString()}만원`;
 
+/** 동률 지역 묶음 이름: 1곳이면 그 이름, 여러 곳이면 '첫 지역 외 N곳' */
+function groupName(regions) {
+  if (!regions.length) return "";
+  return regions.length === 1 ? regions[0].name : `${regions[0].name} 외 ${regions.length - 1}곳`;
+}
+
 export default function HomeHero({ preview }) {
+  const { national } = preview;
+  const { max, min } = national;
+  const netPrice = (subsidyManwon) => preview.price - subsidyManwon * 10000;
+
   return (
     <section className="border-b border-tesla-line bg-white">
       <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-12 md:grid-cols-2 md:gap-12 md:px-8 md:py-20">
@@ -83,50 +94,78 @@ export default function HomeHero({ preview }) {
             <p className="mt-2 text-base font-black text-tesla-ink">{preview.trimLabel}</p>
             <p className="text-xs text-slate-500">차량 가격 {man(preview.price)}</p>
 
-            {/* 최대 보조금 지역 */}
+            {/* 전국 최대 보조금 지역 */}
             <div className="mt-5 rounded-xl border border-tesla-blue/30 bg-tesla-blueSoft p-4">
-              <div className="flex items-center justify-between">
-                <span className="text-sm font-bold text-tesla-ink">{preview.best.name}</span>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="text-sm font-bold text-tesla-ink">{groupName(max.regions)}</span>
                 <span className="rounded-full bg-tesla-blue px-2 py-0.5 text-[10px] font-bold text-white">
-                  보조금 최대
+                  전국 최대
                 </span>
               </div>
+              <SubsidyStatusNotice
+                codes={max.regions.map((r) => r.code)}
+                variant="tag"
+                className="mt-2"
+              />
               <div className="mt-3 grid grid-cols-2 gap-2">
                 <div>
                   <p className="text-[10px] text-slate-500">보조금</p>
                   <p className="text-sm font-black text-tesla-blue">
-                    {preview.best.subsidyManwon.toLocaleString()}만원
+                    {max.subsidyManwon.toLocaleString()}만원
                   </p>
                 </div>
                 <div>
                   <p className="text-[10px] text-slate-500">보조금 차감 차량가</p>
-                  <p className="text-sm font-black text-tesla-ink">{man(preview.best.netPrice)}</p>
+                  <p className="text-sm font-black text-tesla-ink">{man(netPrice(max.subsidyManwon))}</p>
                 </div>
               </div>
             </div>
 
-            {/* 다른 지역 */}
-            <p className="mt-5 text-[11px] font-bold text-slate-400">다른 지역</p>
-            <ul className="mt-2 divide-y divide-tesla-line">
-              {preview.others.map((r) => (
-                <li key={r.name} className="flex items-center justify-between py-2.5">
-                  <span className="text-xs font-semibold text-tesla-ink">{r.name}</span>
-                  <span className="flex items-center gap-3">
-                    <span className="text-[11px] text-slate-400">
-                      보조금 {r.subsidyManwon.toLocaleString()}만원
-                    </span>
-                    <span className="text-xs font-bold text-tesla-ink70">{man(r.netPrice)}</span>
-                  </span>
-                </li>
-              ))}
-            </ul>
-
-            {preview.spreadManwon > 0 ? (
-              <p className="mt-4 rounded-lg bg-tesla-mist px-3 py-2.5 text-[11px] leading-5 text-tesla-ink70">
-                동일 트림인데 지역 간 실구매가 차이가{" "}
-                <b className="text-tesla-ink">{preview.spreadManwon.toLocaleString()}만원</b>{" "}
-                납니다. 내 지역 값은 계산기에서 바로 확인하세요.
+            {national.spreadManwon > 0 ? (
+              <p className="mt-3 rounded-lg bg-tesla-mist px-3 py-2.5 text-[11px] leading-5 text-tesla-ink70">
+                전국 {national.regionCount.toLocaleString()}개 지역 중 최소는{" "}
+                {groupName(min.regions)} {min.subsidyManwon.toLocaleString()}만원으로, 같은 트림인데
+                보조금이 최대{" "}
+                <b className="text-tesla-ink">{national.spreadManwon.toLocaleString()}만원</b> 차이 납니다.
               </p>
+            ) : null}
+
+            {/* 특별·광역시·세종·제주 */}
+            {preview.metroGroups.length > 0 ? (
+              <>
+                <p className="mt-5 text-[11px] font-bold text-slate-400">
+                  특별·광역시·세종·제주 {preview.metroCount}곳
+                </p>
+                <ul className="mt-2 divide-y divide-tesla-line">
+                  {preview.metroGroups.map((g, i) => (
+                    <li key={g.subsidyManwon} className="flex items-start justify-between gap-3 py-2.5">
+                      <span className="flex min-w-0 flex-wrap items-center gap-x-1.5 gap-y-1 text-xs font-semibold text-tesla-ink">
+                        {g.regions.map((r, j) => (
+                          <span key={r.code} className="inline-flex items-center gap-1">
+                            {r.name}
+                            <SubsidyStatusNotice codes={[r.code]} variant="tag" hideUnknown />
+                            {j < g.regions.length - 1 ? <span className="text-slate-300">·</span> : null}
+                          </span>
+                        ))}
+                        {i === 0 && preview.metroGroups.length > 1 ? (
+                          <span className="rounded-full bg-tesla-mist px-1.5 py-0.5 text-[10px] font-bold text-tesla-ink70">
+                            표시된 지역 중 최대
+                          </span>
+                        ) : null}
+                      </span>
+                      <span className="flex shrink-0 items-center gap-3">
+                        <span className="text-[11px] text-slate-400">
+                          보조금 {g.subsidyManwon.toLocaleString()}만원
+                        </span>
+                        <span className="text-xs font-bold text-tesla-ink70">{man(netPrice(g.subsidyManwon))}</span>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-2 text-[10px] leading-4 text-slate-400">
+                  상태 표시가 없는 지역은 신청 상태를 아직 확인하지 못했습니다(확인 필요).
+                </p>
+              </>
             ) : null}
           </div>
 

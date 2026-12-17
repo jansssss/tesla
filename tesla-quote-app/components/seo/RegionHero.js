@@ -1,4 +1,6 @@
-export default function RegionHero({ metro, stats, dataDate }) {
+import SubsidyStatusNotice from "@/components/SubsidyStatusNotice";
+
+export default function RegionHero({ metro, stats, dataDate, statusCodes }) {
   const m3rwd = stats.statsByModel.find((s) => s.trimId === "m3-rwd");
   const myRwd = stats.statsByModel.find((s) => s.trimId === "my-rwd");
 
@@ -18,10 +20,13 @@ export default function RegionHero({ metro, stats, dataDate }) {
           <span className="md:ml-2">테슬라 보조금·실구매가 계산</span>
         </h1>
 
-        <p className="text-blue-100/70 text-sm md:text-base mb-10">
+        <p className="text-blue-100/70 text-sm md:text-base mb-8">
           보조금 자료 {dataDate} 기준 · 현재 지급액과 잔여 예산은 별도 확인이 필요합니다.
           {metro.type === "do" && " · 시/군/구별 보조금이 다를 수 있습니다"}
         </p>
+
+        {/* 신청 상태 — 보조금 금액 바로 위 */}
+        <SubsidyStatusNotice codes={statusCodes} variant="dark" className="mb-3" />
 
         {/* 핵심 숫자 3개 — 375px에서 3열은 카드당 100px 남짓이라 여백·글자를 줄인다 */}
         <div className="grid grid-cols-3 gap-2 md:gap-3">

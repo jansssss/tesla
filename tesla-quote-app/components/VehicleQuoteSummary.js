@@ -1,6 +1,7 @@
 "use client";
 
 import { formatWon } from "@/lib/quoteCalculations";
+import SubsidyStatusNotice from "./SubsidyStatusNotice";
 
 /**
  * VehicleQuoteSummary Component
@@ -10,6 +11,7 @@ import { formatWon } from "@/lib/quoteCalculations";
 export default function VehicleQuoteSummary({
   modelName,
   quote,
+  regionCode,
   className = ""
 }) {
   if (!quote) {
@@ -28,7 +30,10 @@ export default function VehicleQuoteSummary({
 
         {/* 보조금 (국고+지방) — 차량별로 명시 */}
         <div className="mb-3 flex items-center justify-between border-b border-white/10 pb-3 text-sm">
-          <span className="text-gray-400">보조금(국고+지방)</span>
+          <span className="flex items-center gap-1.5 text-gray-400">
+            보조금(국고+지방)
+            {regionCode ? <SubsidyStatusNotice codes={[regionCode]} variant="tag" hideUnknown /> : null}
+          </span>
           <span className="font-semibold text-green-400">
             − {formatWon(quote.subsidyWon || 0)}
           </span>
