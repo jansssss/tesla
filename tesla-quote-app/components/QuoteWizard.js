@@ -5,6 +5,8 @@ import { useSearchParams } from "next/navigation";
 import QuoteCard from "./QuoteCard";
 import VehicleQuoteSummary from "./VehicleQuoteSummary";
 import SubsidyStatusNotice from "./SubsidyStatusNotice";
+import SubsidyWithWithoutCard from "./SubsidyWithWithoutCard";
+import { APPLICATION_STATUS, resolveGroupStatus } from "@/lib/subsidyStatus";
 import ComparisonSummary from "./ComparisonSummary";
 import { MobileCompareSelector, MobileCompareResult } from "./mobile/MobileCompare";
 import {
@@ -12,6 +14,7 @@ import {
   compareQuotes,
   calculateUpgradeSuggestions,
   calcConversionSubsidyWon,
+  calcWithWithoutSubsidy,
   formatWon,
   formatNumber,
   monthlyPayment
@@ -205,6 +208,20 @@ export default function QuoteWizard({ rows, regions, dataDate }) {
   const estimatedPrice = Math.max(basePrice - subsidyWon - extraBenefitWon, 0);
   const loanPrincipal = Math.max(estimatedPrice - Number(downPayment || 0), 0);
   const monthly = monthlyPayment(loanPrincipal, Number(rate || 0), Number(months || 0));
+
+  // 보조금을 받을 때 / 못 받을 때 비교
+  const withWithout = calcWithWithoutSubsidy({
+    basePrice,
+    subsidyWon,
+    extraBenefitWon,
+    downPayment,
+    rate,
+    months,
+  });
+  // 신청 상태는 브라우저 시각으로 판정(정적 페이지)
+  const [statusNow, setStatusNow] = useState(null);
+  useEffect(() => setStatusNow(new Date()), []);
+  const subsidyClosed = resolveGroupStatus([regionCode], statusNow) === APPLICATION_STATUS.CLOSED;
 
   // Helper functions for comparison mode (using useCallback to avoid dependency issues)
   const getSubsidyForTrim = useCallback((trimId) => {
@@ -840,6 +857,11 @@ export default function QuoteWizard({ rows, regions, dataDate }) {
                 <dt className="text-sm font-bold md:text-base">예상 월 납입금</dt>
                 <dd className="m-0 text-right text-xl font-black text-brandRed md:text-2xl">{formatWon(Math.round(monthly))}</dd>
               </div>
+              <SubsidyWithWithoutCard
+                result={withWithout}
+                closed={subsidyClosed}
+                hasExtra={extraBenefitWon > 0}
+              />
             </dl>
 
             {/* 견적 조건·기준일·면책 (공유 이미지에 함께 캡처됨) */}
@@ -918,15 +940,19 @@ export default function QuoteWizard({ rows, regions, dataDate }) {
             >
               <span className="flex flex-col items-start leading-none">
                 <span className="flex items-center gap-1 text-[10px] font-medium text-gray-400">
-                  보조금 차감 차량가
+                  {subsidyClosed ? "보조금 없이 차량가" : "보조금 차감 차량가"}
                   <SubsidyStatusNotice codes={[regionCode]} variant="tag" hideUnknown />
                 </span>
-                <span className="mt-1 text-sm font-bold text-black">{formatWon(estimatedPrice)}</span>
+                <span className="mt-1 text-sm font-bold text-black">
+                  {formatWon(subsidyClosed ? withWithout.without.price : estimatedPrice)}
+                </span>
               </span>
               <span className="flex items-center gap-2.5">
                 <span className="flex flex-col items-end leading-none">
                   <span className="text-[10px] font-medium text-gray-400">월 납입금</span>
-                  <span className="mt-1 text-base font-extrabold text-brandRed">{formatWon(Math.round(monthly))}</span>
+                  <span className="mt-1 text-base font-extrabold text-brandRed">
+                    {formatWon(subsidyClosed ? withWithout.without.monthly : Math.round(monthly))}
+                  </span>
                 </span>
                 <span className="flex h-7 w-7 items-center justify-center rounded-full bg-black text-white">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

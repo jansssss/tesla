@@ -59,6 +59,41 @@ export function monthlyPayment(principal, annualRatePct, months) {
 }
 
 /**
+ * 보조금을 받을 때 / 못 받을 때 비교.
+ * 예산 소진 시 추가 혜택(청년·차상위·전환지원금·다자녀)도 같은 보조금 사업이라 함께 받지 못한다고 본다.
+ * 할부 원금은 0 미만이 되지 않는다(선수금이 차값보다 커도).
+ *
+ * @param {object} p
+ * @param {number} p.basePrice 차량 가격(원)
+ * @param {number} p.subsidyWon 국비+지방비(원)
+ * @param {number} [p.extraBenefitWon=0] 추가 혜택 합계(원)
+ * @param {number} p.downPayment 선수금(원)
+ * @param {number} p.rate 연 금리(%)
+ * @param {number} p.months 할부 개월
+ */
+export function calcWithWithoutSubsidy({ basePrice, subsidyWon, extraBenefitWon = 0, downPayment, rate, months }) {
+  const price = Math.max(0, Number(basePrice) || 0);
+  const down = Math.max(0, Number(downPayment) || 0);
+  const r = Number(rate) || 0;
+  const m = Number(months) || 0;
+  const build = (vehiclePrice) => {
+    const principal = Math.max(vehiclePrice - down, 0);
+    return { price: vehiclePrice, principal, monthly: Math.round(monthlyPayment(principal, r, m)) };
+  };
+  const withSubsidy = build(Math.max(price - (Number(subsidyWon) || 0) - (Number(extraBenefitWon) || 0), 0));
+  const without = build(price);
+  return {
+    with: withSubsidy,
+    without,
+    diff: {
+      price: without.price - withSubsidy.price,
+      principal: without.principal - withSubsidy.principal,
+      monthly: without.monthly - withSubsidy.monthly,
+    },
+  };
+}
+
+/**
  * Calculate the complete quote for a vehicle
  * @param {Object} config - Configuration object
  * @param {Object} config.trim - Selected trim with price
