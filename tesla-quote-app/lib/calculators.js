@@ -23,6 +23,13 @@ export const CALCULATORS = [
     desc: "할부금에 충전비·보험료·자동차세를 합산한 월 실제 지출액을 계산합니다.",
   },
   {
+    href: "/calc/registration-year-compare",
+    group: "purchase",
+    label: "올해 vs 내년 등록 비교 계산기",
+    shortLabel: "올해 vs 내년 등록",
+    desc: "같은 트림·지역에서 올해와 내년에 등록할 때 취득세·보조금 차이를 확정·예고·미발표로 구분해 비교합니다.",
+  },
+  {
     href: "/calc/compare",
     group: "purchase",
     label: "모델 비교 계산기",

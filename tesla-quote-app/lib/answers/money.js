@@ -338,6 +338,7 @@ export const MONEY_ANSWERS = [
     contextLinks: [
       { href: "/subsidy", label: "실구매가·월납입금 계산기", why: "보조금 적용 후 차값이 정해져야 취득세도 계산됩니다." },
       { href: "/calc/monthly-real-cost", label: "월 실제 부담금 계산기", why: "자동차세를 월 예산에 반영해 계산합니다." },
+      { href: "/calc/registration-year-compare", label: "올해 vs 내년 등록 비교 계산기", why: "취득세 감면 한도가 바뀌면 등록 연도에 따라 세액이 달라집니다." },
       { href: "/calc/tco", label: "총소유비용(TCO) 계산기", why: "보유 기간 전체의 세금·감가상각까지 합산해 봅니다." },
     ],
     calcCta: "/calc/monthly-real-cost",

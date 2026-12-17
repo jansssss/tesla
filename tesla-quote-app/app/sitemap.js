@@ -22,6 +22,7 @@ export default async function sitemap() {
     { url: `${baseUrl}/calc/charging`,           lastModified: now, changeFrequency: 'weekly',  priority: 0.9 },
     { url: `${baseUrl}/calc/charging-time`,      lastModified: now, changeFrequency: 'weekly',  priority: 0.9 },
     { url: `${baseUrl}/calc/charger-install`,    lastModified: now, changeFrequency: 'weekly',  priority: 0.9 },
+    { url: `${baseUrl}/calc/registration-year-compare`, lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${baseUrl}/calc/tco`,                lastModified: now, changeFrequency: 'weekly',  priority: 0.9 },
     { url: `${baseUrl}/calc/compare`,            lastModified: now, changeFrequency: 'weekly',  priority: 0.9 },
     { url: `${baseUrl}/calc/monthly-real-cost`,  lastModified: now, changeFrequency: 'weekly',  priority: 0.9 },

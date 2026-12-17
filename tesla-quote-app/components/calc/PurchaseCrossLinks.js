@@ -1,4 +1,5 @@
 import Link from "@/components/AppLink";
+import { CALCULATORS } from "@/lib/calculators";
 
 /**
  * 계산 결과 아래 배치하는 "구매 전 함께 계산할 항목" 섹션.
@@ -21,7 +22,7 @@ export default function PurchaseCrossLinks({ items }) {
             href="/calc"
             className="text-sm font-bold text-blue-700 transition hover:text-blue-900"
           >
-            계산기 10종 전체 보기 →
+            계산기 {CALCULATORS.length}종 전체 보기 →
           </Link>
         </div>
         <div className="grid gap-3 sm:grid-cols-2">

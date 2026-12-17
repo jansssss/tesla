@@ -3,7 +3,7 @@
  * Handles all quote calculations, comparisons, and upgrade suggestions
  */
 
-const MULTI_CHILD_BENEFIT_MAP = {
+export const MULTI_CHILD_BENEFIT_MAP = {
   0: 0,
   2: 1000000,
   3: 2000000,

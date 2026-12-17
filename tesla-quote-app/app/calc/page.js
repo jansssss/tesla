@@ -6,10 +6,10 @@ import { VEHICLE_DATA_VERIFIED_AT } from "@/lib/vehicleData";
 export const metadata = {
   title: "테슬라 계산기 모음 — 보조금·유지비·충전비·총소유비용",
   description:
-    "테슬라 구매 판단에 필요한 계산기 10종을 한곳에 모았습니다. 지역별 보조금 실구매가, 월 실제 부담금, 유지비, 총소유비용, 충전비·충전 시간·충전기 설치 손익까지 단계별로 계산하세요.",
+    `테슬라 구매 판단에 필요한 계산기 ${CALCULATORS.length}종을 한곳에 모았습니다. 지역별 보조금 실구매가, 월 실제 부담금, 유지비, 총소유비용, 충전비·충전 시간·충전기 설치 손익까지 단계별로 계산하세요.`,
   openGraph: {
     title: "테슬라 계산기 모음 — 보조금·유지비·충전비·총소유비용",
-    description: "테슬라 구매 판단에 필요한 계산기 10종을 한곳에서.",
+    description: `테슬라 구매 판단에 필요한 계산기 ${CALCULATORS.length}종을 한곳에서.`,
     url: "https://www.paytesla.kr/calc",
     siteName: "하우머치 테슬라",
     locale: "ko_KR",
