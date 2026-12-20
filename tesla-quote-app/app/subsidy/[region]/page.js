@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { loadSubsidySnapshot } from "@/lib/subsidy";
-import { METRO_BY_SLUG, ALL_SLUGS, calcMetroSubsidyStats } from "@/lib/regions";
+import { METRO_BY_SLUG, ALL_SLUGS, calcMetroSubsidyStats, isIndexedRegion } from "@/lib/regions";
 import { CALC_DATA_DATE } from "@/lib/calcExtra";
 import { TRIM_PRICES, VEHICLE_DATA_VERIFIED_AT } from "@/lib/vehicleData";
 import RegionHero from "@/components/seo/RegionHero";
@@ -23,13 +23,13 @@ export async function generateMetadata({ params }) {
   const metro = METRO_BY_SLUG[region];
   if (!metro) return {};
 
-  // 비공개(noindex) 기준:
-  //  - '도(do)': 단일 보조금 수치 없이 시/군/구로 위임하는 얇은 템플릿
-  //  - 보조금 수치 데이터가 없는(출처·확인값 부재) 지역 → draft 취급(공개 유지 안 함)
+  // noindex 기준:
+  //  - 그 지역만의 내용이 없는 페이지(lib/regions.js의 INDEXED_REGION_SLUGS에 없는 곳)
+  //  - 보조금 수치가 없는 지역
   const snapshot = loadSubsidySnapshot();
   const stats = calcMetroSubsidyStats(snapshot.rows, metro);
   const hasData = stats.statsByModel.some((s) => (s.max || 0) > 0);
-  const noindex = metro.type === "do" || !hasData;
+  const noindex = !isIndexedRegion(metro) || !hasData;
   const isSeoul = region === "seoul";
   const isJeju = region === "jeju";
   const title = isSeoul
@@ -46,7 +46,7 @@ export async function generateMetadata({ params }) {
   return {
     title,
     description,
-    ...(noindex ? { robots: { index: false, follow: false } } : {}),
+    ...(noindex ? { robots: { index: false, follow: true } } : {}),
     openGraph: {
       title,
       description,

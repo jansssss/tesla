@@ -72,8 +72,8 @@ export default function RegionDecisionGuide({ metro, dataDate }) {
       </ul>
       <p className="mt-3 text-xs leading-6 text-slate-500">확인일은 안내 자료를 읽은 날짜이며 보조금·차량 가격의 갱신일이 아닙니다. 지급현황은 공식 화면에서 직접 확인해야 합니다.</p>
       <nav aria-label="보조금 판단 후 읽을 가이드" className="mt-6 flex flex-wrap gap-3 border-t border-slate-100 pt-5 text-sm font-semibold text-blue-700">
-        <Link href="/guides/seoul-vs-naju-ev-subsidy-2026" className="underline">지역 금액 비교를 해석하는 법</Link>
-        <Link href="/guides/ev-tax-benefits-running-cost-guide" className="underline">차값 외 세금·유지비 점검</Link>
+        <Link href="/guides/tesla-subsidy-apply-guide" className="underline">보조금 신청 순서와 담당 주체</Link>
+        <Link href="/guides/subsidy-vs-tax-deduction" className="underline">보조금과 세금 감면 구분하기</Link>
         <Link href="/guides" className="underline">전체 구매 가이드</Link>
       </nav>
     </section>

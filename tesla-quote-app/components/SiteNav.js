@@ -21,13 +21,8 @@ const NAV_ITEMS = [
   { label: "충전비 계산기", href: "/calc/charging", group: "충전" },
   { label: "충전시간 계산기", href: "/calc/charging-time", group: "충전" },
   { label: "충전기 설치비 계산기", href: "/calc/charger-install", group: "충전" },
-  // 지역별 보조금 — 색인 유지 대상(광역시/특별시)만
+  // 지역별 보조금 — 색인하는 지역 페이지만 (lib/regions.js의 INDEXED_REGION_SLUGS)
   { label: "서울 보조금", href: "/subsidy/seoul", group: "지역별 보조금" },
-  { label: "부산 보조금", href: "/subsidy/busan", group: "지역별 보조금" },
-  { label: "인천 보조금", href: "/subsidy/incheon", group: "지역별 보조금" },
-  { label: "대구 보조금", href: "/subsidy/daegu", group: "지역별 보조금" },
-  { label: "대전 보조금", href: "/subsidy/daejeon", group: "지역별 보조금" },
-  { label: "광주 보조금", href: "/subsidy/gwangju", group: "지역별 보조금" },
   { label: "제주 보조금", href: "/subsidy/jeju", group: "지역별 보조금" },
   { label: "Model Y 가격", href: "/models/model-y", group: "모델·비교" },
   { label: "Model Y L", href: "/models/model-y-l", group: "모델·비교" },

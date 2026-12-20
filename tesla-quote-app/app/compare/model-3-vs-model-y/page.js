@@ -1,5 +1,5 @@
 import Link from "@/components/AppLink";
-import { METRO_REGIONS } from "@/lib/regions";
+import { METRO_LINKS } from "@/lib/regions";
 import { CALC_DATA_DATE, CALC_DEFAULTS } from "@/lib/calcExtra";
 import CalcContent from "@/components/calc/CalcContent";
 import { getTrimById, VEHICLE_DATA_VERIFIED_AT } from "@/lib/vehicleData";
@@ -394,13 +394,13 @@ export default function Model3VsModelYPage() {
           </div>
           <h2 className="text-base font-black mb-4 text-gray-800">지역별 보조금 확인</h2>
           <div className="flex flex-wrap gap-2">
-            {METRO_REGIONS.slice(0, 10).map((r) => (
+            {METRO_LINKS.map((r) => (
               <Link
                 key={r.slug}
-                href={`/subsidy/${r.slug}`}
+                href={r.href}
                 className="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 hover:text-slate-900 rounded-full text-xs font-medium transition-colors"
               >
-                {r.shortName} 보조금
+                {r.label} 보조금
               </Link>
             ))}
           </div>

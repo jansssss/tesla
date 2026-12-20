@@ -1,6 +1,6 @@
 import Link from "@/components/AppLink";
 import CalcContent from "@/components/calc/CalcContent";
-import { METRO_REGIONS } from "@/lib/regions";
+import { METRO_REGIONS, METRO_LINKS } from "@/lib/regions";
 import { CALC_DATA_DATE } from "@/lib/calcExtra";
 import { getTrimById, VEHICLE_DATA_VERIFIED_AT } from "@/lib/vehicleData";
 
@@ -400,19 +400,15 @@ export default function ModelYLPage() {
             >
               모델 비교 계산기
             </Link>
-            {["seoul", "busan", "incheon", "daegu"].map((slug) => {
-              const region = METRO_REGIONS.find((r) => r.slug === slug);
-              if (!region) return null;
-              return (
-                <Link
-                  key={slug}
-                  href={`/subsidy/${slug}`}
-                  className="rounded-full bg-gray-100 px-3 py-1.5 text-xs font-medium transition-colors hover:bg-gray-200"
-                >
-                  {region.shortName} 보조금
-                </Link>
-              );
-            })}
+            {METRO_LINKS.map((r) => (
+              <Link
+                key={r.slug}
+                href={r.href}
+                className="rounded-full bg-gray-100 px-3 py-1.5 text-xs font-medium transition-colors hover:bg-gray-200"
+              >
+                {r.label} 보조금
+              </Link>
+            ))}
           </div>
         </section>
       </div>

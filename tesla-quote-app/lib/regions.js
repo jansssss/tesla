@@ -31,6 +31,26 @@ export const METRO_BY_SLUG = Object.fromEntries(
   METRO_REGIONS.map((r) => [r.slug, r])
 );
 
+/**
+ * 색인하는 지역 페이지. 본문에 그 지역만의 내용이 있는 곳만 넣는다.
+ * 나머지 지역 페이지는 URL을 열어 두되 noindex이고 사이트맵·메뉴에서 뺀다.
+ */
+const INDEXED_REGION_SLUGS = new Set(['seoul', 'jeju']);
+
+export function isIndexedRegion(metro) {
+  return INDEXED_REGION_SLUGS.has(metro.slug);
+}
+
+/** 지역 링크 — 색인하는 지역은 지역 페이지로, 나머지는 그 지역을 고른 보조금 계산기로 보낸다 */
+export function regionHref(metro) {
+  return isIndexedRegion(metro) ? `/subsidy/${metro.slug}` : `/subsidy?region=${metro.representativeCode}`;
+}
+
+/** 메뉴·본문에서 쓰는 특·광역시 링크 목록 */
+export const METRO_LINKS = METRO_REGIONS
+  .filter((r) => r.type === 'si')
+  .map((r) => ({ slug: r.slug, label: r.shortName, href: regionHref(r) }));
+
 /** generateStaticParams용 슬러그 배열 */
 export const ALL_SLUGS = METRO_REGIONS.map((r) => r.slug);
 

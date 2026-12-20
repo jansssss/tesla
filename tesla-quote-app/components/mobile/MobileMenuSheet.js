@@ -3,19 +3,7 @@
 import { useEffect } from "react";
 import Link from "@/components/AppLink";
 import { CALCULATOR_GROUPS, calculatorsByGroup } from "@/lib/calculators";
-
-/* 색인 유지 대상(광역시·특별시)만 노출 — do 단위 지역은 noindex 처리되어 있다 */
-const REGIONS = [
-  { label: "서울", href: "/subsidy/seoul" },
-  { label: "부산", href: "/subsidy/busan" },
-  { label: "인천", href: "/subsidy/incheon" },
-  { label: "대구", href: "/subsidy/daegu" },
-  { label: "대전", href: "/subsidy/daejeon" },
-  { label: "광주", href: "/subsidy/gwangju" },
-  { label: "울산", href: "/subsidy/ulsan" },
-  { label: "세종", href: "/subsidy/sejong" },
-  { label: "제주", href: "/subsidy/jeju" },
-];
+import { METRO_LINKS } from "@/lib/regions";
 
 const MODELS = [
   { label: "Model 3", href: "/models/model-3" },
@@ -29,7 +17,7 @@ const COMPARISONS = [
 ];
 
 const SITE_LINKS = [
-  { label: "구매 질문 30", href: "/answers" },
+  { label: "구매 질문", href: "/answers" },
   { label: "가이드", href: "/guides" },
   { label: "사이트 소개", href: "/about" },
   { label: "데이터 출처", href: "/data-sources" },
@@ -128,7 +116,7 @@ export default function MobileMenuSheet({ open, onClose }) {
 
           <MenuGroup title="지역별 보조금">
             <div className="col-span-2 flex flex-wrap gap-2">
-              {REGIONS.map((r) => (
+              {METRO_LINKS.map((r) => (
                 <Link
                   key={r.href}
                   href={r.href}

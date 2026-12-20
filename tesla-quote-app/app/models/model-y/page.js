@@ -1,5 +1,5 @@
 import Link from "@/components/AppLink";
-import { METRO_REGIONS } from "@/lib/regions";
+import { METRO_REGIONS, METRO_LINKS } from "@/lib/regions";
 import { CALC_DATA_DATE } from "@/lib/calcExtra";
 import { getTrimsByModel, getTrimById, VEHICLE_DATA_VERIFIED_AT } from "@/lib/vehicleData";
 import CalcContent from "@/components/calc/CalcContent";
@@ -328,14 +328,11 @@ export default function ModelYPage() {
             <Link href="/models/model-y-l" className="px-3 py-1.5 bg-gray-100 rounded-full text-xs font-medium hover:bg-gray-200 transition-colors">
               Model Y L 상세
             </Link>
-            {["seoul", "daegu", "busan", "incheon"].map((slug) => {
-              const region = METRO_REGIONS.find((r) => r.slug === slug);
-              return (
-                <Link key={slug} href={`/subsidy/${slug}`} className="px-3 py-1.5 bg-gray-100 rounded-full text-xs font-medium hover:bg-gray-200 transition-colors">
-                  {region?.shortName} 보조금
-                </Link>
-              );
-            })}
+            {METRO_LINKS.map((r) => (
+              <Link key={r.slug} href={r.href} className="px-3 py-1.5 bg-gray-100 rounded-full text-xs font-medium hover:bg-gray-200 transition-colors">
+                {r.label} 보조금
+              </Link>
+            ))}
           </div>
         </section>
       </div>

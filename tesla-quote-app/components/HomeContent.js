@@ -1,6 +1,7 @@
 import Link from "@/components/AppLink";
 import { CALCULATOR_GROUPS, calculatorsByGroup } from "@/lib/calculators";
 import { ANSWERS, JOURNEY_STOPS, ANSWERS_UPDATED_AT } from "@/lib/answers";
+import { METRO_LINKS } from "@/lib/regions";
 
 /**
  * 홈 랜딩 본문.
@@ -8,7 +9,7 @@ import { ANSWERS, JOURNEY_STOPS, ANSWERS_UPDATED_AT } from "@/lib/answers";
  * 홈은 더 이상 계산기 페이지가 아니다(계산 도구는 /subsidy). 여기서는
  *  ① 왜 직접 계산해야 하는가(문제 제기)
  *  ② 무엇으로 계산하는가(계산기 8종)
- *  ③ 계산 전후에 무엇을 읽는가(구매 질문 30 여정)
+ *  ③ 계산 전후에 무엇을 읽는가(구매 질문 여정)
  * 순서로 동선을 만든다. 색은 테슬라 공식 사이트 톤(화이트 + 잉크 블랙 + 블루)을 따른다.
  */
 
@@ -73,19 +74,6 @@ const PROOFS = [
     href: "/about",
     cta: "사이트 소개",
   },
-];
-
-/* ── 지역별 보조금 빠른 링크 — 색인 유지 대상(광역시/특별시)만 노출 ── */
-const REGIONS = [
-  { label: "서울", href: "/subsidy/seoul" },
-  { label: "부산", href: "/subsidy/busan" },
-  { label: "인천", href: "/subsidy/incheon" },
-  { label: "대구", href: "/subsidy/daegu" },
-  { label: "대전", href: "/subsidy/daejeon" },
-  { label: "광주", href: "/subsidy/gwangju" },
-  { label: "울산", href: "/subsidy/ulsan" },
-  { label: "세종", href: "/subsidy/sejong" },
-  { label: "제주", href: "/subsidy/jeju" },
 ];
 
 /* ── FAQ ── */
@@ -269,19 +257,19 @@ export default function HomeContent() {
         </div>
       </section>
 
-      {/* ── ③ 구매 질문 30 여정 진입점 ── */}
+      {/* ── ③ 구매 질문 여정 진입점 ── */}
       <section className="border-b border-tesla-line bg-tesla-mist/50 py-14 md:py-20">
         <div className="mx-auto max-w-7xl px-4 md:px-8">
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div>
               <Eyebrow>계산 전후에 읽는 것</Eyebrow>
               <h2 className="mt-4 text-2xl font-black tracking-tight text-tesla-ink md:text-4xl">
-                테슬라 구매 질문 30
+                테슬라 구매 질문
               </h2>
               <p className="mt-3 max-w-xl text-sm leading-7 text-tesla-ink70">
                 살까 고민부터 트림·보조금·충전·배터리·수리비·중고차까지, 실제로 검색하게 되는
                 순서대로 묶었습니다. 답변 {ANSWERS.length}편 + 계산기{" "}
-                {JOURNEY_STOPS.length - ANSWERS.length}개 · 최종 갱신 {ANSWERS_UPDATED_AT}.
+                {JOURNEY_STOPS.length - ANSWERS.length}개 · 수정 {ANSWERS_UPDATED_AT}.
               </p>
             </div>
             <Link
@@ -362,7 +350,7 @@ export default function HomeContent() {
             </Link>
           </div>
           <div className="mt-7 flex flex-wrap gap-2">
-            {REGIONS.map((r) => (
+            {METRO_LINKS.map((r) => (
               <Link
                 key={r.href}
                 href={r.href}
