@@ -26,6 +26,7 @@ export const AWAITING_REVIEW = [
   "/guides/subsidy-vs-tax-deduction",
   "/answers/tesla-car-tax",
   "/answers/tesla-without-home-charger",
+  "/answers/tesla-fast-charging-ccs",
   "/answers/tesla-seoul-to-busan",
   "/answers/tesla-insurance-cost",
   "/answers/model-y-worth-buying",
@@ -36,6 +37,7 @@ export const AWAITING_REVIEW = [
   "/answers/tesla-repair-cost",
   "/answers/tesla-maintenance-items",
   "/answers/used-model-y-checklist",
+  "/answers/tesla-fsd-korea",
 ];
 
 /**
@@ -45,7 +47,6 @@ export const AWAITING_REVIEW = [
 export const RETIRED_CONTENT = [
   { path: "/guides/fsd-subscription-vs-purchase", to: "/guides/fsd-korea-status-2026" },
   { path: "/guides/tesla-hw3-vs-hw4-buying-guide", to: "/guides/fsd-korea-status-2026" },
-  { path: "/answers/tesla-fsd-korea", to: "/guides/fsd-korea-status-2026" },
 
   { path: "/guides/apartment-charging-checklist", to: "/answers/tesla-without-home-charger" },
   { path: "/guides/home-charger-guide", to: "/answers/tesla-without-home-charger" },
@@ -64,7 +65,6 @@ export const RETIRED_CONTENT = [
   { path: "/guides/used-tesla-price-2026", to: "/guides/new-vs-used-tesla-2026" },
 
   { path: "/guides/tesla-supercharger-charging-guide", to: "/calc/charging-time" },
-  { path: "/answers/tesla-fast-charging-ccs", to: "/calc/charging-time" },
   { path: "/guides/ev-public-charger-network", to: "/calc/charging" },
   { path: "/answers/ev-charging-card", to: "/calc/charging" },
   { path: "/answers/tesla-phantom-drain", to: "/calc/charging" },

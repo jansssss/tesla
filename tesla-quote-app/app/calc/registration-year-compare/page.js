@@ -219,7 +219,7 @@ export default function RegistrationYearComparePage() {
           dataNote="보조금 자료 기준일입니다. 제도 항목의 확인일은 계산기 각 항목에 표시됩니다."
           sources={[
             ...ACQ_TAX_SOURCES,
-            { name: "국회입법예고 — 지방세특례제한법 일부개정법률안", url: P_NEXT.acqTax[0].sourceUrl, note: "전기차 취득세 감면 한도 축소·연장안" },
+            { name: "국민참여입법센터 — 지방세특례제한법 일부개정법률안(제2221925호)", url: P_NEXT.acqTax[0].sourceUrl, note: "전기차 취득세 감면 한도 축소·연장안" },
             { name: "국가법령정보센터 — 조세특례제한법 제109조", url: P_NEXT.exciseCap.sourceUrl, note: "전기차 개별소비세 감면" },
             { name: "무공해차 통합누리집", url: "https://ev.or.kr", note: "보조금 지침·차종별 보조금" },
           ]}

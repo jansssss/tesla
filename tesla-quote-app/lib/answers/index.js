@@ -107,6 +107,7 @@ export const JOURNEY = [
     href: "/calc/charging-time",
     note: "충전 시간 계산기에서 출력별로 계산합니다",
   },
+  { kind: "answer", slug: "tesla-fast-charging-ccs" },
   { kind: "answer", slug: "tesla-seoul-to-busan" },
   { kind: "answer", slug: "tesla-lfp-vs-ncm" },
   { kind: "answer", slug: "tesla-battery-degradation" },
@@ -115,6 +116,7 @@ export const JOURNEY = [
   { kind: "answer", slug: "tesla-tire-replacement" },
   { kind: "answer", slug: "tesla-repair-cost" },
   { kind: "answer", slug: "used-model-y-checklist" },
+  { kind: "answer", slug: "tesla-fsd-korea" },
 ];
 
 /** JOURNEY 항목을 {label, href, note} 형태로 정규화 */
@@ -180,6 +182,8 @@ export const ANSWERS_PUBLISHED_AT = "2026-08-10";
 
 /** 답변별 본문 최종 수정일. 적지 않은 답변은 질문형으로 고쳐 쓴 2026-08-11이다. */
 const UPDATED_AT_BY_SLUG = {
+  "tesla-fast-charging-ccs": "2026-12-20",
+  "tesla-fsd-korea": "2026-12-20",
   "tesla-car-tax": "2026-12-17",
   "used-model-y-checklist": "2026-12-20",
 };

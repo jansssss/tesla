@@ -37,7 +37,7 @@ const CHECKED = "2026-12-17";
 const SRC = {
   lawAcq: "https://www.law.go.kr/법령/지방세특례제한법/제66조",
   billAcq:
-    "https://pal.assembly.go.kr/napal/search/lgsltpaSearch/view.do?lgsltPaId=ARC_Z2M4X1J0Z3W1L1G7G1T3I0R6S5P1F9",
+    "https://opinion.lawmaking.go.kr/gcom/nsmLmSts/out/2221925/detailRP",
   lawExcise: "https://www.law.go.kr/법령/조세특례제한법/제109조",
   ev: "https://ev.or.kr",
 };
