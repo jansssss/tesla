@@ -11,6 +11,9 @@ const _m3perf = getTrimById("m3-perf");
 const _myrwd = getTrimById("my-rwd");
 const _myl = getTrimById("my-l-awd");
 const _man = (won) => `${(won / 10000).toLocaleString()}만원`;
+// 전비가 0.5km/kWh 낮을 때 1년(15,000km) 충전비 차이 — 천원 단위 반올림
+const _effGap =
+  Math.round(((15000 / (CALC_DEFAULTS.efficiency - 0.5) - 15000 / CALC_DEFAULTS.efficiency) * CALC_DEFAULTS.slowPrice) / 1000) * 1000;
 const _nationalSubsidy = (csvModel) => {
   const manwon = getNationalSubsidyManwon(csvModel);
   return manwon == null ? "-" : `${manwon.toLocaleString()}만원`;
@@ -77,7 +80,7 @@ const CHOICE_SECTIONS = [
       {
         type: "text",
         paragraphs: [
-          `연 15,000km를 달리고 충전 단가를 ${CALC_DEFAULTS.slowPrice}원/kWh로 가정할 때, 전비가 0.5km/kWh 차이 나면 연 충전비 차이는 대략 7만원 안팎입니다. 5년이면 35만원 정도입니다.`,
+          `연 15,000km를 달리고 충전 단가가 ${CALC_DEFAULTS.slowPrice}원/kWh일 때, 전비가 ${CALC_DEFAULTS.efficiency}km/kWh에서 ${CALC_DEFAULTS.efficiency - 0.5}km/kWh로 낮아지면 충전비가 1년에 ${_man(_effGap)}, 5년이면 ${_man(_effGap * 5)} 늘어납니다.`,
           "금액 자체는 차값 차이에 비하면 크지 않습니다. 다만 여기에 보험료 차이(차량가액 연동)와 타이어 비용 차이가 더해지면 무시하기 어려운 수준이 됩니다.",
           "정확한 금액은 충전비 계산기에서 전비를 각각 다르게 넣어 비교하거나, 모델 비교 계산기에서 두 모델의 5년 총비용을 한 표로 확인할 수 있습니다.",
         ],

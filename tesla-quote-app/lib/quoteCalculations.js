@@ -3,6 +3,9 @@
  * Handles all quote calculations, comparisons, and upgrade suggestions
  */
 
+/** 할부 금리 기본값(연 %). 모든 계산기가 같은 값에서 출발한다 — 가정값이며 실제 견적으로 바꿔 쓴다 */
+export const DEFAULT_LOAN_RATE = 4.9;
+
 export const MULTI_CHILD_BENEFIT_MAP = {
   0: 0,
   2: 1000000,

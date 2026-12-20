@@ -10,6 +10,7 @@ import RegionFAQ from "@/components/seo/RegionFAQ";
 import RegionInternalLinks from "@/components/seo/RegionInternalLinks";
 import RegionDecisionGuide from "@/components/seo/RegionDecisionGuide";
 import RegionDataInsight from "@/components/seo/RegionDataInsight";
+import { DEFAULT_LOAN_RATE } from "@/lib/quoteCalculations";
 import { buildMunicipalRows } from "@/lib/subsidyTable";
 import Link from "@/components/AppLink";
 import SubsidyStatusNotice from "@/components/SubsidyStatusNotice";
@@ -86,18 +87,18 @@ export default async function RegionSubsidyPage({ params }) {
   const presets = [
     {
       label: "Model 3 RWD · 기본 조건",
-      sublabel: "선수금 1,000만원 · 60개월 · 연 3.6% 가정",
-      url: `/subsidy?model=model3&trim=m3-rwd&region=${repCode}&downPayment=10000000&months=60&rate=3.6`,
+      sublabel: `선수금 1,000만원 · 60개월 · 연 ${DEFAULT_LOAN_RATE}% 가정`,
+      url: `/subsidy?model=model3&trim=m3-rwd&region=${repCode}&downPayment=10000000&months=60&rate=${DEFAULT_LOAN_RATE}`,
     },
     {
       label: "Model 3 Long Range · 60개월",
-      sublabel: "선수금 1,000만원 · 60개월 · 연 3.6% 가정",
-      url: `/subsidy?model=model3&trim=m3-lr&region=${repCode}&downPayment=10000000&months=60&rate=3.6`,
+      sublabel: `선수금 1,000만원 · 60개월 · 연 ${DEFAULT_LOAN_RATE}% 가정`,
+      url: `/subsidy?model=model3&trim=m3-lr&region=${repCode}&downPayment=10000000&months=60&rate=${DEFAULT_LOAN_RATE}`,
     },
     {
       label: "Model Y RWD · 선수금 1,500만",
-      sublabel: "선수금 1,500만원 · 60개월 · 연 3.6% 가정",
-      url: `/subsidy?model=modely&trim=my-rwd&region=${repCode}&downPayment=15000000&months=60&rate=3.6`,
+      sublabel: `선수금 1,500만원 · 60개월 · 연 ${DEFAULT_LOAN_RATE}% 가정`,
+      url: `/subsidy?model=modely&trim=my-rwd&region=${repCode}&downPayment=15000000&months=60&rate=${DEFAULT_LOAN_RATE}`,
     },
   ];
 

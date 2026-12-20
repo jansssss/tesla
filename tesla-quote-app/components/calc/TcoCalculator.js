@@ -5,12 +5,12 @@ import { calcTco, CALC_DEFAULTS } from "@/lib/calcExtra";
 import { formatWon } from "@/lib/quoteCalculations";
 import CalcField from "@/components/calc/CalcField";
 
-export default function TcoCalculator() {
+export default function TcoCalculator({ defaultSubsidy = 0, defaultCharging = 720000 }) {
   const [price, setPrice] = useState(49990000);
-  const [subsidy, setSubsidy] = useState(0);
+  const [subsidy, setSubsidy] = useState(defaultSubsidy);
   const [depreciationRate, setDepreciationRate] = useState(CALC_DEFAULTS.depreciationRate);
   const [insurance, setInsurance] = useState(CALC_DEFAULTS.insurancePerYear);
-  const [charging, setCharging] = useState(720000);
+  const [charging, setCharging] = useState(defaultCharging);
   const [years, setYears] = useState(5);
 
   // 내연기관 비교 가정
@@ -46,7 +46,7 @@ export default function TcoCalculator() {
         <CalcField label="차량 가격" suffix="원" value={price} onChange={(v) => setPrice(v)} step={1000000} />
         <CalcField label="보조금" suffix="원" value={subsidy} onChange={(v) => setSubsidy(v)} step={500000} />
         <p className="-mt-2 text-[11px] leading-relaxed text-slate-400">
-          지역별 보조금은 <a href="/subsidy" className="text-blue-600 hover:underline">보조금 계산기</a>에서 지역 선택 후 확인해 입력하세요.
+          처음 값은 서울 Model Y RWD 기준입니다. 내 지역 금액은 <a href="/subsidy" className="text-blue-600 hover:underline">보조금 계산기</a>에서 확인해 바꾸세요.
         </p>
         <CalcField label="연 감가상각률" suffix="%" value={depreciationRate} onChange={(v) => setDepreciationRate(v)} step={1} />
         <CalcField label="연 보험료" suffix="원" value={insurance} onChange={(v) => setInsurance(v)} step={50000} />

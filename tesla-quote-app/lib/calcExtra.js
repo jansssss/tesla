@@ -7,10 +7,56 @@
 // ─────────────────────────────────────────────
 // 기본 가정값 (2026년 기준, 사용자 조정 가능)
 // ─────────────────────────────────────────────
+/**
+ * 공공 충전요금(원/kWh) — 기후에너지환경부, 2026-08-01 시행.
+ * 기후부 공공충전기와 회원카드(ev이음) 로밍 결제에 적용된다. 민간 사업자 요금은 따로 정해진다.
+ * 확인: 파이낸셜뉴스 2026-07-01, 경향신문 2026-07-31 보도(확인일 2026-12-20)
+ */
+export const PUBLIC_CHARGE_RATES = {
+  effectiveFrom: "2026-08-01",
+  checkedAt: "2026-12-20",
+  tiers: [
+    { power: "30kW 미만 (완속)", price: 295.0, before: 324.4 },
+    { power: "30~50kW 미만", price: 307.2, before: 324.4 },
+    { power: "50~100kW 미만", price: 325.6, before: 324.4 },
+    { power: "100~200kW 미만", price: 348.4, before: 347.2 },
+    { power: "200kW 이상", price: 393.1, before: 347.2 },
+  ],
+};
+
+/** 전국 주유소 휘발유 평균(원/L) — 한국석유공사 오피넷, 2026년 12월 셋째 주(13~17일) */
+export const FUEL_PRICE = { gasoline: 1833.5, week: "2026년 12월 셋째 주", checkedAt: "2026-12-20" };
+
+/** 계산기 가정값의 출처 — 각 계산기 하단에 함께 표시한다 */
+export const ASSUMPTION_SOURCES = {
+  publicCharge: {
+    name: "파이낸셜뉴스 — 전기차 공공충전요금 5단계 개편(2026-07-01)",
+    url: "https://www.fnnews.com/news/202607010926433559",
+    note: "완속·급속 기본 단가의 근거. 기후에너지환경부 발표 보도",
+  },
+  fuel: {
+    name: "세계일보 — 12월 셋째 주 전국 주유소 휘발유 평균(2026-12-19)",
+    url: "https://www.segye.com/newsView/20261219503114",
+    note: "휘발유 단가의 근거. 한국석유공사 오피넷 집계 보도",
+  },
+  opinet: { name: "오피넷 — 지금의 전국 평균 유가", url: "https://www.opinet.co.kr", note: "이번 주 유가로 바꿔 넣을 때" },
+  subsidy: {
+    name: "무공해차 통합누리집 — 지자체 차종별 보조금",
+    url: "https://ev.or.kr/nportal/buySupprt/initPsLocalCarPirceAction.do",
+    note: "예시에 쓴 국비·지방비",
+  },
+  carTax: {
+    name: "국가법령정보센터 — 지방세법 제127조",
+    url: "https://www.law.go.kr/법령/지방세법/제127조",
+    note: "배기량이 없는 비영업용 승용차의 자동차세",
+  },
+  price: { name: "테슬라 코리아 — 차량 가격", url: "https://www.tesla.com/ko_kr", note: "출고가" },
+};
+
 export const CALC_DEFAULTS = {
-  // 충전 단가 (원/kWh)
-  slowPrice: 300, // 완속(가정용·공용 완속) 평균 가정
-  fastPrice: 400, // 급속(공공 급속) 평균 가정
+  // 충전 단가 (원/kWh) — PUBLIC_CHARGE_RATES에서 원 단위로 반올림
+  slowPrice: 295, // 공공 완속(30kW 미만)
+  fastPrice: 348, // 공공 급속(100~200kW 미만)
   // 전비 (km/kWh) — Model 3/Y 평균 가정
   efficiency: 5.5,
   // 연간 고정비 (원)
@@ -21,7 +67,7 @@ export const CALC_DEFAULTS = {
   // 내연기관 비교 가정
   ice: {
     fuelEfficiency: 12, // km/L (동급 가솔린차 가정)
-    fuelPrice: 1700, // 원/L (휘발유 가정)
+    fuelPrice: 1833, // 원/L — FUEL_PRICE(전국 평균)에서 원 단위로 내림
     maintenancePerYear: 600000, // 내연 정비·소모품(가정)
   },
 };

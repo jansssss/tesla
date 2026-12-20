@@ -3,13 +3,7 @@
 import { useState } from "react";
 import Link from "@/components/AppLink";
 import { CALC_DEFAULTS, calcCharging } from "@/lib/calcExtra";
-
-function monthlyPayment(principal, annualRatePct, months) {
-  if (months <= 0 || principal <= 0) return 0;
-  if (annualRatePct === 0) return principal / months;
-  const r = annualRatePct / 100 / 12;
-  return principal * (r * Math.pow(1 + r, months)) / (Math.pow(1 + r, months) - 1);
-}
+import { DEFAULT_LOAN_RATE, monthlyPayment } from "@/lib/quoteCalculations";
 
 function safeNum(val) {
   const n = Number(val);
@@ -26,7 +20,7 @@ const DEFAULT = {
   subsidy: 0,
   down: 10000000,
   months: 60,
-  rate: 4.9,
+  rate: DEFAULT_LOAN_RATE,
   monthlyKm: 1250,
   fastRatio: 20,
   slowRatio: 80,
@@ -57,8 +51,8 @@ function Field({ label, value, onChange, suffix, min, step = "1", note }) {
   );
 }
 
-export default function MonthlyRealCostCalculator({ dataDate }) {
-  const [v, setV] = useState(DEFAULT);
+export default function MonthlyRealCostCalculator({ dataDate, defaultSubsidy = 0 }) {
+  const [v, setV] = useState({ ...DEFAULT, subsidy: defaultSubsidy });
   const set = (k) => (val) => setV((prev) => ({ ...prev, [k]: val }));
 
   const principal = Math.max(0, v.price - v.subsidy - v.down);
@@ -85,7 +79,7 @@ export default function MonthlyRealCostCalculator({ dataDate }) {
           <Field label="출고가 (원)" value={v.price} onChange={set("price")} suffix="원" min={0} step="100000"
             note="테슬라 공식 홈페이지 기준. 변동될 수 있습니다." />
           <Field label="보조금 (원)" value={v.subsidy} onChange={set("subsidy")} suffix="원" min={0} step="100000"
-            note="지역별 보조금은 보조금 계산기에서 확인하세요." />
+            note="처음 값은 서울 Model Y RWD 기준입니다. 내 지역 금액으로 바꾸세요." />
           <Field label="선수금 (원)" value={v.down} onChange={set("down")} suffix="원" min={0} step="500000" />
           <div className="flex flex-col gap-1">
             <label className="text-xs font-semibold text-slate-600">할부 기간</label>

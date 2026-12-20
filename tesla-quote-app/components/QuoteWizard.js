@@ -15,6 +15,7 @@ import {
   calculateUpgradeSuggestions,
   calcConversionSubsidyWon,
   calcWithWithoutSubsidy,
+  DEFAULT_LOAN_RATE,
   formatWon,
   formatNumber,
   monthlyPayment
@@ -98,6 +99,9 @@ function formatDataDate(dataDate) {
   return `${m[1]}년 ${parseInt(m[2], 10)}월 ${parseInt(m[3], 10)}일`;
 }
 
+/** 주소의 region이 없을 때의 첫 지역. 해설의 예시와 같은 서울에서 시작한다 */
+const defaultRegion = (regions) => (regions.find((r) => r.code === "1100") ?? regions[0])?.code ?? "";
+
 export default function QuoteWizard({ rows, regions, dataDate }) {
   const searchParams = useSearchParams();
   const dataDateLabel = formatDataDate(dataDate);
@@ -128,7 +132,7 @@ export default function QuoteWizard({ rows, regions, dataDate }) {
     };
     const urlMultiChild = parseIntParam('multiChild', 0);
     const urlDownPayment = parseIntParam('downPayment', 10000000);
-    const urlRate = parseFloatParam('rate', 3.6);
+    const urlRate = parseFloatParam('rate', DEFAULT_LOAN_RATE);
     const urlMonths = parseIntParam('months', 60);
 
     return {
@@ -161,14 +165,14 @@ export default function QuoteWizard({ rows, regions, dataDate }) {
   const [trimIdB, setTrimIdB] = useState("my-rwd");
 
   // Shared state (used in both modes)
-  const [regionCode, setRegionCode] = useState(initialState?.regionCode || regions[0]?.code || "");
+  const [regionCode, setRegionCode] = useState(initialState?.regionCode || defaultRegion(regions));
   const [isYouthBenefit, setIsYouthBenefit] = useState(initialState?.isYouthBenefit || false);
   const [isLowIncomeBenefit, setIsLowIncomeBenefit] = useState(initialState?.isLowIncomeBenefit || false);
   const [isEvConversionBenefit, setIsEvConversionBenefit] = useState(initialState?.isEvConversionBenefit || false);
   const [multiChildCount, setMultiChildCount] = useState(initialState?.multiChildCount || 0);
   const [downPayment, setDownPayment] = useState(initialState?.downPayment ?? 10000000);
   const [downPaymentInput, setDownPaymentInput] = useState(formatNumber(initialState?.downPayment ?? 10000000));
-  const [rate, setRate] = useState(initialState?.rate ?? 3.6);
+  const [rate, setRate] = useState(initialState?.rate ?? DEFAULT_LOAN_RATE);
   const [months, setMonths] = useState(initialState?.months ?? 60);
   const [showScrollTop, setShowScrollTop] = useState(false);
   const [activeSection, setActiveSection] = useState("model");

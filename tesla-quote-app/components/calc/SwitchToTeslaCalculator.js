@@ -3,13 +3,7 @@
 import { useState } from "react";
 import Link from "@/components/AppLink";
 import { CALC_DEFAULTS } from "@/lib/calcExtra";
-
-function monthlyPayment(principal, annualRatePct, months) {
-  if (months <= 0 || principal <= 0) return 0;
-  if (annualRatePct === 0) return principal / months;
-  const r = annualRatePct / 100 / 12;
-  return principal * (r * Math.pow(1 + r, months)) / (Math.pow(1 + r, months) - 1);
-}
+import { DEFAULT_LOAN_RATE, monthlyPayment } from "@/lib/quoteCalculations";
 
 function fmt(n) {
   return Math.round(n).toLocaleString("ko-KR");
@@ -29,7 +23,7 @@ const EV_DEFAULT = {
   subsidy: 0,
   down: 10000000,
   months: 60,
-  rate: 4.9,
+  rate: DEFAULT_LOAN_RATE,
   efficiency: CALC_DEFAULTS.efficiency,
   slowPrice: CALC_DEFAULTS.slowPrice,
   fastPrice: CALC_DEFAULTS.fastPrice,
@@ -59,9 +53,9 @@ function Field({ label, value, onChange, suffix, min = 0, step = "1", note }) {
   );
 }
 
-export default function SwitchToTeslaCalculator({ dataDate }) {
+export default function SwitchToTeslaCalculator({ dataDate, defaultSubsidy = 0 }) {
   const [ice, setIce] = useState(ICE_DEFAULT);
-  const [ev, setEv] = useState(EV_DEFAULT);
+  const [ev, setEv] = useState({ ...EV_DEFAULT, subsidy: defaultSubsidy });
   const setI = (k) => (val) => setIce((p) => ({ ...p, [k]: val }));
   const setE = (k) => (val) => setEv((p) => ({ ...p, [k]: val }));
 

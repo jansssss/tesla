@@ -2,7 +2,7 @@
 
 import { useState, useMemo } from "react";
 import { TRIM_CATALOG } from "@/lib/regions";
-import { monthlyPayment, formatWon } from "@/lib/quoteCalculations";
+import { DEFAULT_LOAN_RATE, monthlyPayment, formatWon } from "@/lib/quoteCalculations";
 import { calcMaintenance, CALC_DEFAULTS } from "@/lib/calcExtra";
 import CalcField from "@/components/calc/CalcField";
 
@@ -64,7 +64,7 @@ export default function CompareCalculator() {
   const [m3Subsidy, setM3Subsidy] = useState(0);
   const [mySubsidy, setMySubsidy] = useState(0);
   const [downPayment, setDownPayment] = useState(10000000);
-  const [rate, setRate] = useState(3.6);
+  const [rate, setRate] = useState(DEFAULT_LOAN_RATE);
   const [months, setMonths] = useState(60);
   const [annualKm, setAnnualKm] = useState(15000);
 

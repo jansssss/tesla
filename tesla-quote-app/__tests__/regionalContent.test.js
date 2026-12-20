@@ -16,7 +16,7 @@ describe("지역 구매 안내 회귀 검사", () => {
       expect(url.pathname).toBe("/subsidy");
       expect(url.searchParams.get("region")).toBe("1100");
       expect(url.searchParams.get("months")).toBe("60");
-      expect(url.searchParams.get("rate")).toBe("3.6");
+      expect(url.searchParams.get("rate")).toBe("${DEFAULT_LOAN_RATE}"); // 모든 계산기가 같은 금리에서 출발한다
     }
     expect(regionPage).not.toContain("`/?");
     expect(source("components/seo/RegionDistrictSelector.js")).toContain("router.push(`/subsidy?region=${code}&model=model3&trim=m3-rwd`)");
