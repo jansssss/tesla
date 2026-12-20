@@ -1,5 +1,6 @@
 import { readFileSync, existsSync } from "node:fs";
 import { resolve } from "node:path";
+import { AWAITING_REVIEW, HUMAN_REVIEWED } from "../lib/contentStatus.js";
 
 const root = process.cwd();
 const failures = [];
@@ -49,13 +50,13 @@ requireText(
 );
 requireText(
   "app/about/page.js",
-  /AI[\s\S]*최종 대조/,
-  "AI 보조 범위와 사람의 최종 검수 책임이 명시되지 않았습니다.",
+  /AI 도구를 함께 사용[\s\S]*검수일을 표시/,
+  "AI 사용 사실과 검수일 표시 기준이 명시되지 않았습니다.",
 );
 requireText(
   "app/editorial-policy/page.js",
-  /운영자 jans가[\s\S]*직접 대조/,
-  "작성·검수 책임 주체가 명시되지 않았습니다.",
+  /운영자가 직접 검수한 글에만[\s\S]*검수일/,
+  "검수일 표시 기준이 명시되지 않았습니다.",
 );
 requireText(
   "app/editorial-policy/page.js",
@@ -63,11 +64,12 @@ requireText(
   "정정 절차가 명시되지 않았습니다.",
 );
 
-const guideRewrites = read("lib/guideRewrites.js");
-const originalAnalysisCount = (guideRewrites.match(/originalAnalysis:\s*{/g) || []).length;
-if (originalAnalysisCount < 5) {
-  failures.push(`대표 가이드 자체 분석이 5개 미만입니다: ${originalAnalysisCount}개`);
+// 검수일을 수정일이나 상수로 자동 채우는 코드가 다시 들어오지 않게 한다.
+for (const file of ["app/guides/[slug]/page.js", "app/answers/[slug]/page.js"]) {
+  requireText(file, /reviewedAt=\{getHumanReviewedAt\(path\)/, "검수일이 사람 검수 기록(HUMAN_REVIEWED)에서 오지 않습니다.");
 }
+
+const reviewedCount = Object.keys(HUMAN_REVIEWED).length;
 
 if (failures.length) {
   console.error("AdSense 재심사 준비 점검 실패");
@@ -77,5 +79,5 @@ if (failures.length) {
 
 console.log("AdSense 재심사 준비 점검 통과");
 console.log(`- 신뢰 페이지 ${trustPages.length}개 확인`);
-console.log(`- 자체 계산·분석 대표 가이드 ${originalAnalysisCount}개 확인`);
+console.log(`- 운영자 직접 검수 ${reviewedCount}편, 검수 대기 ${AWAITING_REVIEW.length}편`);
 console.log("- ads.txt 및 사이트 계정 메타 확인");

@@ -72,7 +72,7 @@ export default function HomeHero({ preview }) {
               href="/answers"
               className="inline-flex items-center gap-2 rounded-md border border-tesla-line bg-white px-6 py-3.5 text-sm font-bold text-tesla-ink transition hover:border-tesla-ink"
             >
-              구매 질문 30 보기
+              구매 질문 보기
             </Link>
           </div>
 

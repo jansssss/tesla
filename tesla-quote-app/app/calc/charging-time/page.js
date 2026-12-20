@@ -253,9 +253,9 @@ export default function ChargingTimePage() {
             desc: "충전 환경이 전기차 구매에 적합한지 5문항으로 점검합니다.",
           },
           {
-            href: "/answers/tesla-fast-charging-ccs",
-            label: "공공 급속충전 준비물",
-            desc: "CCS·CHAdeMO 호환 조건과 필요한 어댑터를 충전소에 가기 전에 확인합니다.",
+            href: "/answers/tesla-seoul-to-busan",
+            label: "서울–부산 장거리 충전 계획",
+            desc: "트림과 계절에 따라 중간 충전이 몇 번 필요한지 계산합니다.",
           },
         ]}
       />

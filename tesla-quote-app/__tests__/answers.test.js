@@ -6,6 +6,7 @@ import {
   JOURNEY_STOPS,
   getAnswer,
   getAnswerSlugs,
+  getServedAnswerSlugs,
   getNextStop,
   getPrevStop,
 } from "../lib/answers/index.js";
@@ -62,13 +63,13 @@ describe("답변 레지스트리 무결성", () => {
   });
 
   it("브레드크럼 라벨이 모든 slug에 대해 존재한다", () => {
-    for (const slug of getAnswerSlugs()) {
+    for (const slug of getServedAnswerSlugs()) {
       expect(ANSWER_BREADCRUMB_LABELS[slug], `${slug}: 브레드크럼 라벨 누락`).toBeTruthy();
     }
   });
 
   it("브레드크럼 라벨에 존재하지 않는 slug가 없다", () => {
-    const slugs = new Set(getAnswerSlugs());
+    const slugs = new Set(getServedAnswerSlugs());
     for (const slug of Object.keys(ANSWER_BREADCRUMB_LABELS)) {
       expect(slugs.has(slug), `${slug}: 답변에 없는 라벨`).toBe(true);
     }

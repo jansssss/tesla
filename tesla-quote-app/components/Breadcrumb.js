@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { ANSWER_BREADCRUMB_LABELS } from "@/lib/answerLabels";
 
 const LABELS = {
-  answers:              "구매 질문 30",
+  answers:              "구매 질문",
   ...ANSWER_BREADCRUMB_LABELS,
   models:               "모델",
   "model-3":            "Model 3",

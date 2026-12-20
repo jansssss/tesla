@@ -55,7 +55,7 @@ export default function AboutPage() {
                 <p>
                   "이걸 누구나 클릭 몇 번으로 확인할 수 있으면 좋겠다"는 생각에서 이 사이트를 시작했습니다.
                   최근의 AI·자동화 도구를 활용해 흩어진 보조금 공고 데이터를 모으고,
-                  지역별 실구매가를 바로 계산해주는 도구를 만들어 직접 검수하며 정리하고 있습니다.
+                  지역별 실구매가를 바로 계산해주는 도구를 만들어 정리하고 있습니다.
                 </p>
                 <p>
                   자동차 판매나 금융상품 중개를 하지 않으며 특정 선택을 정답처럼 권하지 않습니다.
@@ -73,7 +73,7 @@ export default function AboutPage() {
                 "구매자가 실제로 결정해야 할 질문을 먼저 정하고, 필요한 가격·자격·기한 항목을 나눕니다.",
                 "테슬라 공식 사이트, 무공해차 통합누리집, 지자체 공고 등 1차 출처를 우선 확인합니다.",
                 "출처에서 가져온 수치와 하우머치 테슬라가 계산한 예시를 분리하고 계산 조건을 함께 적습니다.",
-                "AI가 검색 질문 분류나 초안 구조화를 보조하더라도, 공개 전 출처·수치·조건·링크는 jans가 최종 대조합니다.",
+                "글 초안을 만들 때 AI 도구를 함께 사용합니다. jans가 직접 읽고 출처·수치·조건을 대조한 글에는 검수일을 표시합니다.",
               ].map((item, index) => (
                 <li key={item} className="flex items-start gap-3">
                   <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gray-900 text-xs font-bold text-white">
@@ -84,7 +84,7 @@ export default function AboutPage() {
               ))}
             </ol>
             <p className="mt-4 text-sm text-gray-600 leading-relaxed">
-              각 가이드에는 최종 검수일과 사용한 공식·공공 출처 수를 표시합니다. 세부 기준은{" "}
+              검수일이 없는 글은 아직 운영자의 직접 검수를 마치지 않은 글입니다. 세부 기준은{" "}
               <Link href="/editorial-policy" className="text-red-600 hover:underline">콘텐츠 정책</Link>,
               계산 가정은{" "}
               <Link href="/data-sources" className="text-red-600 hover:underline">데이터 출처 및 계산 기준</Link>에서 확인할 수 있습니다.
@@ -128,8 +128,8 @@ export default function AboutPage() {
               {[
                 { title: "공고 기반", desc: "계산 데이터는 공개된 공고문을 근거로 하며, 출처를 확인할 수 있습니다." },
                 { title: "정기 업데이트", desc: "보조금 공고가 나오면 데이터를 갱신하고, 업데이트 시점을 표기합니다." },
-                { title: "사람의 최종 검수", desc: "자동화 도구가 보조한 내용도 운영자가 공식 출처와 대조한 뒤 공개합니다." },
-                { title: "오류 수정", desc: "오류 제보는 영업일 기준 3일 안에 검토하고, 수정한 글에는 최신 검수일을 표시합니다." },
+                { title: "사람의 검수 표시", desc: "자동화 도구로 만든 새 글은 운영자가 검수하기 전까지 공개하지 않으며, 검수를 마친 글에만 검수일을 표시합니다." },
+                { title: "오류 수정", desc: "오류 제보는 영업일 기준 3일 안에 검토하고, 수정한 글에는 수정일을 표시합니다." },
               ].map(({ title, desc }) => (
                 <li key={title} className="flex items-start gap-2">
                   <span className="text-red-600 mt-0.5 font-bold flex-shrink-0">▸</span>

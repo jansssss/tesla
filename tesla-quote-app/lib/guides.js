@@ -1,4 +1,11 @@
 import { MERGED_SLUGS } from "./mergedGuides.js";
+import { isListed, isServed } from "./contentStatus.js";
+import {
+  affordabilitySections,
+  newVsUsedSections,
+  modelYTrimTable,
+  modelYTrimGap,
+} from "./priceGuides.js";
 import { rewriteGuide } from "./guideRewrites.js";
 
 const guides = [
@@ -96,7 +103,7 @@ const guides = [
     title: "FSD 구독 vs 일시불 매입: 손익분기점 계산과 상황별 선택 기준",
     description:
       "FSD를 월 구독으로 쓸지 한 번에 매입할지, 보유 기간·사용 빈도·중고 승계 여부를 기준으로 손익분기점을 계산해 판단하는 가이드입니다.",
-    publishedAt: "2026-06-14",
+    publishedAt: "2026-06-15",
     updatedAt: "2026-06-14",
     readTime: "8분",
     relatedSlugs: [
@@ -182,7 +189,7 @@ const guides = [
     title: "테슬라 HW3 vs HW4(AI4) 차이와 구매 시 체크포인트",
     description:
       "자율주행 연산을 담당하는 차량 컴퓨터 HW3와 HW4(AI4)의 카메라·연산 성능 차이, 구형 하드웨어의 한계, 신차·중고 구매 시 확인 방법을 정리했습니다.",
-    publishedAt: "2026-06-13",
+    publishedAt: "2026-06-15",
     updatedAt: "2026-06-13",
     readTime: "8분",
     relatedSlugs: [
@@ -267,7 +274,7 @@ const guides = [
     title: "FSD 실사용 한계와 국내 도로 후기: 무엇이 되고 무엇이 안 되나",
     description:
       "감독형 FSD가 한국 도로에서 실제로 어디까지 도움이 되고 어디서 한계를 보이는지, 과대 기대를 걷어내고 현실적인 사용 시나리오를 정리한 가이드입니다.",
-    publishedAt: "2026-06-12",
+    publishedAt: "2026-06-15",
     updatedAt: "2026-06-12",
     readTime: "7분",
     relatedSlugs: [
@@ -344,7 +351,7 @@ const guides = [
     title: "수도권과 지방의 전기차 보조금 차이, 서울 vs 전남 나주 비교",
     description:
       "서울과 전남 나주를 예시로 2026년 테슬라 보조금 차이, 예산 흐름, 신청 타이밍을 비교한 지역별 분석 가이드입니다.",
-    publishedAt: "2026-03-10",
+    publishedAt: "2026-03-12",
     updatedAt: "2026-11-25",
     readTime: "7분",
     sources: [
@@ -433,7 +440,7 @@ const guides = [
     title: "2026년 테슬라 모델3 vs 모델Y, 보조금 100% 기준 정리",
     description:
       "모델3와 모델Y의 가격대, 트림별 보조금 반영 차이, 실구매가 계산 시 주의점을 비교한 가이드입니다.",
-    publishedAt: "2026-03-03",
+    publishedAt: "2026-03-12",
     updatedAt: "2026-11-25",
     readTime: "8분",
     sources: [
@@ -516,7 +523,7 @@ const guides = [
     title: "보조금 외에 챙겨야 할 전기차 세제 혜택과 유지비 절약 팁",
     description:
       "취등록세, 자동차세, 충전비, 보험료까지 전기차 구매 후 실제 지출 구조를 정리한 유지비 가이드입니다.",
-    publishedAt: "2026-02-24",
+    publishedAt: "2026-03-12",
     updatedAt: "2026-02-24",
     readTime: "8분",
     sources: [
@@ -579,7 +586,7 @@ const guides = [
     title: "보조금 확정부터 차량 인도까지, 초보자를 위한 테슬라 구매 가이드",
     description:
       "처음 테슬라를 사는 사용자를 위해 보조금 조회, 계약, 접수, 출고, 인도까지 순서를 정리한 구매 프로세스 가이드입니다.",
-    publishedAt: "2026-02-14",
+    publishedAt: "2026-03-12",
     updatedAt: "2026-02-14",
     readTime: "9분",
     sources: [
@@ -642,7 +649,7 @@ const guides = [
     title: "청년 생애 첫차와 저소득층 추가 지원금, 중복 적용 전에 확인할 것",
     description:
       "청년 생애 첫차, 저소득층, 전기차 전환지원, 다자녀 혜택을 해석할 때 주의할 점을 정리한 가이드입니다.",
-    publishedAt: "2026-02-05",
+    publishedAt: "2026-03-12",
     updatedAt: "2026-02-05",
     readTime: "7분",
     sources: [
@@ -703,7 +710,7 @@ const guides = [
     title: "개인 구매와 법인 구매의 차이, 보조금과 세무 처리 포인트",
     description:
       "개인, 개인사업자, 법인 구매가 보조금 신청과 비용 처리에서 어떻게 달라지는지 정리한 가이드입니다.",
-    publishedAt: "2026-01-27",
+    publishedAt: "2026-03-12",
     updatedAt: "2026-01-27",
     readTime: "8분",
     sources: [
@@ -761,7 +768,7 @@ const guides = [
     title: "아파트 충전 환경이 구매 결정에 미치는 영향, 설치와 계약 체크리스트",
     description:
       "공동주택 거주자가 테슬라 구매 전에 반드시 확인해야 할 충전 환경과 설치 현실을 정리한 가이드입니다.",
-    publishedAt: "2026-01-19",
+    publishedAt: "2026-03-12",
     updatedAt: "2026-01-19",
     readTime: "7분",
     sources: [
@@ -825,7 +832,7 @@ const guides = [
     title: "보조금 예산 소진 전에 해야 할 일, 연초와 연말 신청 전략",
     description:
       "예산 소진 리스크를 줄이기 위해 연초, 상반기, 하반기마다 어떤 관점으로 접근해야 하는지 정리한 가이드입니다.",
-    publishedAt: "2026-01-08",
+    publishedAt: "2026-03-12",
     updatedAt: "2026-01-08",
     readTime: "7분",
     sources: [
@@ -887,7 +894,7 @@ const guides = [
     title: "선수금과 할부 조건에 따라 월 납입금이 달라지는 방식",
     description:
       "같은 차량이라도 선수금과 할부개월, 금리에 따라 체감 부담이 어떻게 달라지는지 설명한 가이드입니다.",
-    publishedAt: "2025-12-29",
+    publishedAt: "2026-03-12",
     updatedAt: "2025-12-29",
     readTime: "6분",
     sources: [
@@ -950,7 +957,7 @@ const guides = [
     title: "테슬라 구매 전 꼭 확인해야 할 지역별 공고문 읽는 법",
     description:
       "지자체 공고문에서 보조금 신청 자격, 제외 대상, 증빙 서류를 효율적으로 확인하는 방법을 정리한 가이드입니다.",
-    publishedAt: "2025-12-17",
+    publishedAt: "2026-03-12",
     updatedAt: "2025-12-17",
     readTime: "7분",
     sources: [
@@ -1012,7 +1019,7 @@ const guides = [
     title: "테슬라 구매 전에 많이 하는 실수 7가지와 예방법",
     description:
       "보조금, 충전, 보험, 일정 관리에서 초보 구매자가 자주 하는 실수를 정리한 체크리스트형 가이드입니다.",
-    publishedAt: "2025-12-08",
+    publishedAt: "2026-03-12",
     updatedAt: "2025-12-08",
     readTime: "6분",
     sources: [
@@ -1067,7 +1074,7 @@ const guides = [
     title: "중고 테슬라 vs 신차, 실비용과 보조금 차이 완전 비교",
     description:
       "중고 테슬라와 신차를 실비용, 보조금 적용 여부, 보증 조건, 감가 구조 측면에서 비교한 구매 판단 가이드입니다.",
-    publishedAt: "2025-11-24",
+    publishedAt: "2026-03-13",
     updatedAt: "2025-11-24",
     readTime: "7분",
     sources: [
@@ -1132,7 +1139,7 @@ const guides = [
     title: "모델Y RWD vs 롱레인지, 실사용 조건에서 어떤 차이가 나는가",
     description:
       "모델Y 두 트림의 가격·보조금·주행가능거리·실생활 차이를 비교해 자신에게 맞는 트림을 선택하도록 돕는 가이드입니다.",
-    publishedAt: "2025-11-10",
+    publishedAt: "2026-03-13",
     updatedAt: "2025-11-10",
     readTime: "6분",
     sources: [
@@ -1197,7 +1204,7 @@ const guides = [
     title: "오토파일럿과 FSD, 테슬라 소프트웨어 옵션 선택 가이드",
     description:
       "오토파일럿 기본 기능과 FSD의 차이, 구매 시 선택 여부와 사후 구매 가능성을 정리한 옵션 선택 가이드입니다.",
-    publishedAt: "2025-10-27",
+    publishedAt: "2026-03-13",
     updatedAt: "2025-10-27",
     readTime: "6분",
     sources: [
@@ -1252,7 +1259,7 @@ const guides = [
     title: "전기차 배터리 보증과 보험, 테슬라 구매 전 확인할 것",
     description:
       "테슬라 배터리 보증 조건, 전기차 보험 특성, 수리비와 보험료 구조까지 보증·보험 관련 핵심을 정리한 가이드입니다.",
-    publishedAt: "2025-10-13",
+    publishedAt: "2026-03-13",
     updatedAt: "2025-10-13",
     readTime: "7분",
     sources: [
@@ -1311,7 +1318,7 @@ const guides = [
     title: "이사 예정자의 보조금 전략, 주소 이전 시점이 결과를 바꾼다",
     description:
       "이사를 앞두고 테슬라 구매를 계획할 때 주소 이전 시점, 거주 요건, 지역별 보조금 차이를 어떻게 조율해야 하는지 정리한 가이드입니다.",
-    publishedAt: "2025-09-29",
+    publishedAt: "2026-03-13",
     updatedAt: "2025-09-29",
     readTime: "6분",
     sources: [
@@ -1366,7 +1373,7 @@ const guides = [
     title: "가족 명의와 본인 명의, 보조금과 세금에서 달라지는 것",
     description:
       "배우자 또는 가족 명의로 테슬라를 구매할 때 보조금 자격, 세금 처리, 보험 구조가 어떻게 달라지는지 정리한 가이드입니다.",
-    publishedAt: "2025-09-15",
+    publishedAt: "2026-03-13",
     updatedAt: "2025-09-15",
     readTime: "6분",
     sources: [
@@ -1421,7 +1428,7 @@ const guides = [
     title: "테슬라 슈퍼차저와 충전카드, 비용과 사용법 완전 정리",
     description:
       "테슬라 슈퍼차저 네트워크 특성, 충전 단가, 일반 급속 충전기와의 차이, 효율적인 이용 방법을 정리한 충전 가이드입니다.",
-    publishedAt: "2025-09-01",
+    publishedAt: "2026-03-13",
     updatedAt: "2025-09-01",
     readTime: "7분",
     sources: [
@@ -1480,7 +1487,7 @@ const guides = [
     title: "보조금 반납 조건과 의무 보유기간, 위반하면 어떻게 되나",
     description:
       "전기차 보조금을 받은 후 차량을 처분하거나 이전할 때 발생하는 반납 의무, 의무 보유기간, 예외 조항을 정리한 가이드입니다.",
-    publishedAt: "2025-08-18",
+    publishedAt: "2026-03-13",
     updatedAt: "2025-08-18",
     readTime: "7분",
     sources: [
@@ -1539,7 +1546,7 @@ const guides = [
     title: "테슬라 가격 변동 히스토리와 구매 타이밍 잡는 법",
     description:
       "테슬라 차량 가격이 어떤 패턴으로 변동해왔는지, 가격 인하를 기다리는 것이 유리한지 지금 구매가 유리한지 판단하는 가이드입니다.",
-    publishedAt: "2025-08-04",
+    publishedAt: "2026-03-13",
     updatedAt: "2025-08-04",
     readTime: "6분",
     sources: [
@@ -1594,7 +1601,7 @@ const guides = [
     category: "보조금 전략",
     title: "2026년 7월 보조금 개편: 달라진 내용과 대응 전략",
     description: "2026년 7월 전기차 보조금 개편으로 테슬라 트림별 국고보조금이 어떻게 바뀌었고, 하반기 구매 계획에 어떤 영향이 있는지 정리한 가이드입니다.",
-    publishedAt: "2026-05-14",
+    publishedAt: "2026-05-13",
     updatedAt: "2026-11-25",
     readTime: "9분",
     sources: [
@@ -1682,10 +1689,10 @@ const guides = [
   {
     slug: "model-y-trim-2026",
     category: "차량 비교",
-    title: "Model Y RWD vs LR vs 7인승: 트림별 실구매가와 선택 기준 2026",
+    title: "Model Y RWD·Long Range·L 트림별 차감 예상가와 선택 기준",
     description: "2026년 기준 Model Y 세 가지 트림의 보조금 적용 실구매가, 성능 차이, 그리고 상황별 선택 기준을 비교합니다.",
-    publishedAt: "2026-05-14",
-    updatedAt: "2026-05-14",
+    publishedAt: "2026-05-13",
+    updatedAt: "2026-12-20",
     readTime: "7분",
     sources: [
       { name: "테슬라 코리아 공식 주문 페이지", url: "https://www.tesla.com/ko_kr", accessedAt: "2026-05-13" },
@@ -1695,23 +1702,16 @@ const guides = [
     keyPoints: [
       "RWD는 보조금 적용 후 실구매가가 가장 낮아 진입 장벽이 낮다.",
       "LR은 주행거리와 AWD 안정성이 필요한 경우 가장 균형 잡힌 선택이다.",
-      "7인승은 패밀리카 수요에 맞지만 보조금 단가가 RWD·LR과 다를 수 있다."
+      "Model Y L은 3열이 필요할 때만 추가 금액의 이유가 생긴다."
     ],
     sections: [
       {
         title: "Model Y 트림 구조 한눈에 보기",
         paragraphs: [
-          "2026년 기준 Model Y는 RWD(후륜구동), Long Range AWD(사륜구동 장거리), 7인승(Long Range 기반 3열 추가) 세 가지 라인업으로 운영됩니다. 각 트림은 출고가, 주행거리, 구동 방식, 보조금 적용 단가가 모두 다르게 설정됩니다.",
-          "소비자 입장에서 중요한 것은 출고가 차이보다 보조금을 적용한 실구매가 차이입니다. 트림 간 출고가 차이가 크더라도, 보조금 단가가 다르게 적용되면 체감 비용 차이는 예상과 다를 수 있습니다."
+          "Model Y는 RWD(후륜구동), Long Range(사륜구동), 3열을 갖춘 Model Y L(사륜구동)로 나뉩니다. 트림마다 출고가와 주행거리, 보조금이 다릅니다.",
+          `${modelYTrimGap.basis}입니다. 보조금은 트림 사이의 가격 차이를 거의 줄여 주지 못합니다.`
         ],
-        table: {
-          headers: ["트림", "출고가(2026 기준)", "국고보조금", "서울 기준 실구매가", "주행거리(WLTP)"],
-          rows: [
-            ["RWD", "약 5,499만원", "170만원", "약 5,278만원", "약 455km"],
-            ["Long Range AWD", "약 6,399만원", "210만원", "약 6,126만원", "약 533km"],
-            ["7인승", "약 6,699만원", "210만원", "약 6,426만원", "약 516km"]
-          ]
-        }
+        table: modelYTrimTable
       },
       {
         title: "RWD: 가장 저렴한 진입점",
@@ -1721,7 +1721,7 @@ const guides = [
         ],
         bullets: [
           "도심·출퇴근 위주 사용자에게 가성비가 가장 높다.",
-          "보조금 적용 후 실구매가가 5천만 원대로 진입 허들이 낮다.",
+          "세 트림 가운데 차감 예상가가 가장 낮다.",
           "겨울철 안전 주행이 중요하다면 AWD 검토 필요."
         ]
       },
@@ -1729,24 +1729,23 @@ const guides = [
         title: "Long Range AWD: 가장 균형 잡힌 선택",
         paragraphs: [
           "LR AWD는 주행거리 500km 이상, 사륜구동, 더 빠른 가속 성능을 제공합니다. 장거리 여행을 자주 하거나 주행 안정성을 중시하는 경우 가장 선호되는 트림입니다.",
-          "출고가는 RWD보다 약 900만 원 높지만, 보조금 단가도 더 높게 적용될 수 있어 실제 차이는 줄어들 수 있습니다. 중고 시세도 RWD보다 안정적인 경향이 있어 향후 재판매 가치도 고려 대상입니다."
+          `출고가는 RWD보다 ${modelYTrimGap.lrOverRwd} 높습니다. 이 금액을 주행거리와 사륜구동에 쓸 이유가 있는지 먼저 따져보세요.`
         ],
         bullets: [
           "장거리 운전자와 가족 여행 수요에 적합하다.",
-          "보조금 단가 차이로 실제 추가 비용이 출고가 차이보다 작을 수 있다.",
-          "중고 시세 유지율이 RWD보다 높은 편이다."
+          "눈길·빗길 주행이 잦다면 사륜구동의 이점이 있다."
         ]
       },
       {
-        title: "7인승: 패밀리카 수요를 위한 선택",
+        title: "Model Y L: 3열이 필요할 때의 선택",
         paragraphs: [
-          "7인승은 LR AWD 기반에 3열 좌석을 추가한 옵션입니다. 3열은 성인 장거리 탑승보다는 어린이나 단거리용으로 적합한 크기입니다.",
-          "가격은 LR 대비 약 300만 원 높고, 보조금 단가는 LR과 동일하게 적용되는 경우가 많습니다. 3열이 반드시 필요한 경우라면 합리적이지만, 간헐적 필요라면 LR 선택 후 별도 이동수단을 고려하는 것이 더 경제적일 수 있습니다."
+          `Model Y L은 3열을 갖춘 ${modelYTrimGap.lSeats}인승입니다. 출고가는 Long Range보다 ${modelYTrimGap.lOverLr} 높습니다.`,
+          "3열을 가끔만 쓴다면 Long Range와 함께 시승해 좌석과 적재공간을 비교하고 결정하세요."
         ],
         bullets: [
           "유치원·초등학생 자녀 2명 이상의 패밀리카로 적합하다.",
           "3열 좌석 공간이 좁아 성인 장거리 탑승에는 불편할 수 있다.",
-          "7인승 여부로 보조금 단가가 달라지는 경우는 적으나 반드시 공고문 확인 필요."
+          "보조금은 트림마다 다르므로 공고문에서 인증 차종명을 확인한다."
         ]
       },
       {
@@ -1758,7 +1757,7 @@ const guides = [
         bullets: [
           "RWD: 도심·출퇴근 위주, 예산 우선, 겨울 적설 적은 지역.",
           "LR AWD: 장거리·고속도로, 가족 여행, AWD 안정성 필요.",
-          "7인승: 초등학생 이하 자녀 2명 이상 패밀리카.",
+          "Model Y L: 3열을 자주 쓰는 가족.",
           "공통: 하우머치 테슬라에서 내 지역 기준 실구매가 비교 필수."
         ]
       }
@@ -1943,7 +1942,7 @@ const guides = [
     category: "구매·금융",
     title: "테슬라 자동차보험 절약 완벽 가이드: 다이렉트·특약 비교",
     description: "테슬라 보험료가 비싼 이유와 다이렉트 보험, 수리비 특약으로 실제 보험료를 낮추는 방법을 정리한 가이드입니다.",
-    publishedAt: "2026-05-12",
+    publishedAt: "2026-05-13",
     updatedAt: "2026-05-12",
     readTime: "6분",
     sources: [
@@ -2025,7 +2024,7 @@ const guides = [
     category: "구매·금융",
     title: "테슬라 3년 총소유비용(TCO) 계산: 기름값 vs 전기값 실제 차이",
     description: "테슬라 구매 후 3년간 실제로 들어가는 비용을 유지비, 충전비, 보험료, 감가상각으로 나눠 계산한 가이드입니다.",
-    publishedAt: "2026-05-12",
+    publishedAt: "2026-05-13",
     updatedAt: "2026-05-12",
     readTime: "7분",
     sources: [
@@ -2111,7 +2110,7 @@ const guides = [
     category: "충전·인프라",
     title: "가정용 전기차 충전기 설치 완벽 가이드: 공동주택·단독주택",
     description: "아파트, 빌라, 단독주택에서 전기차 충전기를 설치하는 방법, 비용, 보조금을 정리한 실용 가이드입니다.",
-    publishedAt: "2026-05-11",
+    publishedAt: "2026-05-13",
     updatedAt: "2026-05-11",
     readTime: "7분",
     sources: [
@@ -2200,7 +2199,7 @@ const guides = [
     category: "지역별 보조금",
     title: "2026년 보조금 가장 많이 주는 지역 TOP 5",
     description: "2026년 전기차 보조금이 가장 많은 지역 5곳을 선정하고, 지역별 보조금 구조와 신청 조건을 비교한 가이드입니다.",
-    publishedAt: "2026-05-10",
+    publishedAt: "2026-05-13",
     updatedAt: "2026-11-25",
     readTime: "6분",
     sources: [
@@ -2281,7 +2280,7 @@ const guides = [
     category: "충전·인프라",
     title: "전기차 공공 급속충전 네트워크 비교: 어떤 카드가 가장 유리할까",
     description: "환경부, 한국전력, 민간 충전사의 급속충전 요금과 속도를 비교하고, 실제 충전 비용을 줄이는 방법을 정리합니다.",
-    publishedAt: "2026-05-10",
+    publishedAt: "2026-05-13",
     updatedAt: "2026-05-10",
     readTime: "6분",
     sources: [
@@ -2368,7 +2367,7 @@ const guides = [
     category: "보조금 전략",
     title: "전기차 보조금 신청 절차 완벽 가이드: 서류부터 지급까지",
     description: "전기차 구매 시 보조금 신청 방법, 필요 서류, 출고 후 지급까지 전체 프로세스를 단계별로 정리한 가이드입니다.",
-    publishedAt: "2026-05-09",
+    publishedAt: "2026-05-13",
     updatedAt: "2026-05-09",
     readTime: "7분",
     sources: [
@@ -2448,7 +2447,7 @@ const guides = [
     category: "구매·금융",
     title: "중고 테슬라 시세 분석 2026: 적정가 판단 기준과 주의 사항",
     description: "2026년 중고 테슬라 시세 수준과 구매 시 확인해야 할 배터리 상태, 주행거리, FSD 포함 여부를 정리한 가이드입니다.",
-    publishedAt: "2026-05-08",
+    publishedAt: "2026-05-13",
     updatedAt: "2026-05-08",
     readTime: "6분",
     sources: [
@@ -2537,7 +2536,7 @@ const guides = [
     category: "구매·금융",
     title: "테슬라 계약 취소·변경 완벽 가이드: 위약금과 조건 정리",
     description: "테슬라 주문 후 계약 취소, 트림 변경, 출고 지연 시 대응 방법을 정리한 실용 가이드입니다.",
-    publishedAt: "2026-05-08",
+    publishedAt: "2026-05-13",
     updatedAt: "2026-05-08",
     readTime: "5분",
     sources: [
@@ -2628,7 +2627,7 @@ const guides = [
     category: "구매·금융",
     title: "FSD 구독·양도·환불 완벽 가이드 2026",
     description: "테슬라 FSD(완전 자율주행) 구독과 일시불 구매, 차량 양도 시 FSD 처리 방법을 정리한 가이드입니다.",
-    publishedAt: "2026-05-07",
+    publishedAt: "2026-05-13",
     updatedAt: "2026-05-07",
     readTime: "5분",
     sources: [
@@ -2707,7 +2706,7 @@ const guides = [
     category: "보조금 전략",
     title: "노후 차량 폐차 후 전기차 전환 지원금 2026: 받는 방법과 조건",
     description: "노후 내연기관차를 폐차하고 전기차로 전환할 때 받을 수 있는 추가 지원금 종류와 신청 방법을 정리한 가이드입니다.",
-    publishedAt: "2026-05-06",
+    publishedAt: "2026-05-13",
     updatedAt: "2026-05-06",
     readTime: "6분",
     sources: [
@@ -2795,10 +2794,10 @@ const guides = [
   {
     slug: "tesla-vs-ioniq5-ev6-2026",
     category: "차량 비교",
-    title: "테슬라 Model Y vs 아이오닉5 vs EV6: 2026년 실구매가·성능 비교",
-    description: "2026년 기준 테슬라 Model Y, 현대 아이오닉5, 기아 EV6 세 모델의 보조금 후 실구매가, 주행거리, 충전 인프라를 비교합니다.",
-    publishedAt: "2026-05-06",
-    updatedAt: "2026-05-06",
+    title: "Model Y·아이오닉5·EV6를 비교할 때 볼 항목",
+    description: "Model Y, 아이오닉5, EV6를 같은 조건에서 비교하는 방법을 정리합니다.",
+    publishedAt: "2026-05-13",
+    updatedAt: "2026-12-20",
     readTime: "7분",
     sources: [
       { name: "무공해차 통합누리집 — 보조금 조회", url: "https://www.ev.or.kr", accessedAt: "2026-05-13" },
@@ -2806,77 +2805,17 @@ const guides = [
     ],
     relatedSlugs: ["model-y-trim-2026", "model3-trim-comparison", "subsidy-vs-tax-deduction"],
     keyPoints: [
-      "보조금 단가 차이로 아이오닉5·EV6가 Model Y보다 실구매가가 낮을 수 있다.",
-      "충전 인프라는 테슬라 슈퍼차저가 속도 면에서 앞서고, 아이오닉5·EV6는 국내 공공 충전망과 호환성이 높다.",
-      "소프트웨어·OTA 업데이트 측면에서는 테슬라가 강점을 보인다."
+      "출고가는 각 제조사 공식 페이지에서 같은 날 확인한다.",
+      "보조금은 차종과 지역에 따라 다르므로 무공해차 통합누리집에서 조회한다.",
+      "자주 가는 경로의 충전소와 서비스센터 거리를 비교한다."
     ],
     sections: [
       {
-        title: "세 모델 기본 비교",
+        title: "가격은 같은 날, 같은 지역 기준으로 맞추기",
         paragraphs: [
-          "테슬라 Model Y RWD, 현대 아이오닉5 RWD 스탠다드, 기아 EV6 스탠다드는 국내 전기차 시장에서 가장 많이 비교되는 모델입니다. 2026년 기준 출고가와 보조금 단가가 다르게 적용되므로 실구매가 비교가 중요합니다."
-        ],
-        table: {
-          headers: ["모델", "출고가(2026 참고)", "국고보조금", "서울 실구매가", "WLTP 주행거리"],
-          rows: [
-            ["Model Y RWD", "약 5,499만원", "170만원", "약 5,278만원", "약 455km"],
-            ["아이오닉5 RWD", "약 5,090만원", "360만원", "약 4,679만원", "약 446km"],
-            ["EV6 스탠다드", "약 4,990만원", "310만원", "약 4,629만원", "약 429km"]
-          ]
-        }
-      },
-      {
-        title: "보조금 차이: 국내차가 더 많이 받는 이유",
-        paragraphs: [
-          "아이오닉5와 EV6는 국내 생산 차량으로, 보조금 산정 기준에서 국내 생산 가산점이 적용되어 Model Y보다 높은 국고보조금이 책정됩니다. 서울 기준 실구매가는 아이오닉5·EV6가 Model Y보다 500~700만원 낮게 형성됩니다.",
-          "단, 지방 지역에서는 지방비 단가가 높아져 Model Y와의 실구매가 차이가 달라질 수 있습니다. 하우머치 테슬라 계산기에서 거주 지역별로 비교하는 것을 권장합니다."
-        ],
-        bullets: [
-          "국내 생산 차량(아이오닉5·EV6)이 보조금 단가에서 유리.",
-          "지역별 지방비 차이에 따라 가격 역전 가능성도 있다.",
-          "전 차종 동일 조건에서 내 지역 보조금을 비교 계산기로 확인할 것."
+          `Model Y RWD는 출고가 ${modelYTrimTable.rows[0][1]}, 서울 보조금을 뺀 예상가 ${modelYTrimTable.rows[0][3]}입니다. ${modelYTrimGap.basis}입니다.`,
+          "아이오닉5와 EV6의 가격과 보조금은 트림과 프로모션에 따라 자주 바뀝니다. 이 사이트는 두 차종의 금액을 확인해 관리하지 않으므로 여기에 적지 않습니다. 제조사 견적과 무공해차 통합누리집에서 거주지 금액을 확인하세요."
         ]
-      },
-      {
-        title: "충전 인프라 비교",
-        paragraphs: [
-          "테슬라 슈퍼차저는 최대 250kW 급속충전이 가능하고 전국 주요 도시와 고속도로 거점에 설치되어 있습니다. 다만 테슬라 전용이라 비테슬라 전기차는 이용할 수 없습니다.",
-          "아이오닉5와 EV6는 CCS2 방식 급속충전 호환으로 환경부, 한국전력, 민간 충전사 대부분의 충전기를 이용할 수 있습니다. 최대 800V 충전 아키텍처를 지원해 350kW급 충전기 연결 시 매우 빠른 충전이 가능합니다."
-        ],
-        bullets: [
-          "테슬라 슈퍼차저: 전용 네트워크, 장거리 여행 안정성 높음.",
-          "아이오닉5·EV6: 공공 충전망 광범위 호환, 350kW 초급속 충전 지원.",
-          "일상 충전은 국내 공공망을 주로 이용한다면 아이오닉5·EV6가 유연."
-        ]
-      },
-      {
-        title: "소프트웨어·OTA 업데이트",
-        paragraphs: [
-          "테슬라는 OTA(Over-the-Air) 업데이트를 통해 신형 기능이 구형 차량에도 지속적으로 추가됩니다. 이는 차량의 실질적인 기능 가치를 유지하고 중고 시세에 긍정적인 영향을 줍니다.",
-          "아이오닉5와 EV6도 OTA 업데이트를 지원하지만, 업데이트 빈도와 기능 확장 범위는 테슬라보다 제한적인 편입니다. 자동차 소프트웨어 발전을 중요하게 생각하는 구매자라면 테슬라의 강점이 두드러집니다."
-        ],
-        bullets: [
-          "테슬라: 연간 수십 회 OTA 업데이트, 기능 지속 추가.",
-          "아이오닉5·EV6: OTA 지원하나 업데이트 빈도 낮음.",
-          "FSD·오토파일럿 등 자율주행 보조 기능은 테슬라가 앞선다."
-        ]
-      },
-      {
-        title: "2026년 기준 어떤 차가 나에게 맞나",
-        paragraphs: [
-          "세 모델은 각자가 잘하는 것이 다릅니다. 아이오닉5와 EV6는 실구매가와 공공 충전 호환성에서 우위를 보이고, 테슬라 Model Y는 소프트웨어 완성도와 슈퍼차저 장거리 안정성에서 강점을 발휘합니다. 어느 쪽이 더 낫다고 단정하기보다는, 내 라이프스타일에 어떤 가치가 더 중요한지를 기준으로 판단해야 합니다.",
-          "보조금을 최대한 받고 초기 비용을 낮추는 것이 최우선이라면 국내 생산 차량이 유리합니다. 소프트웨어 업데이트, 슈퍼차저 네트워크, FSD 등 테슬라 특유의 경험을 중시한다면 실구매가 차이를 감수할 이유가 됩니다. 하우머치 테슬라에서 내 지역 기준으로 Model Y 실구매가를 직접 확인한 뒤 비교해보는 것이 출발점입니다."
-        ],
-        table: {
-          headers: ["비교 항목", "Model Y RWD", "아이오닉5 RWD", "EV6 스탠다드"],
-          rows: [
-            ["서울 실구매가", "약 5,278만원", "약 4,679만원", "약 4,629만원"],
-            ["공공 충전 호환", "슈퍼차저 전용", "CCS2 광범위", "CCS2 광범위"],
-            ["OTA 업데이트", "연간 수십 회", "제한적", "제한적"],
-            ["중고 시세 안정", "높은 편", "보통", "보통"],
-            ["국내 보조금 유리성", "낮음", "높음", "높음"]
-          ]
-        }
       }
     ]
   },
@@ -2885,7 +2824,7 @@ const guides = [
     category: "보조금 전략",
     title: "전기차 보조금 잔여 대수 확인하는 방법과 타이밍 전략",
     description: "내가 사는 지역의 전기차 보조금 잔여 대수를 실시간으로 확인하는 방법과 소진 전 신청하는 전략을 정리합니다.",
-    publishedAt: "2026-05-05",
+    publishedAt: "2026-05-13",
     updatedAt: "2026-05-05",
     readTime: "5분",
     sources: [
@@ -2968,7 +2907,7 @@ const guides = [
     category: "차량 비교",
     title: "신형 Model 3 Highland 2026: 변경사항과 실구매가 분석",
     description: "Model 3 Highland 리뉴얼 주요 변경사항과 2026년 보조금 적용 실구매가, 기존 모델과의 차이를 정리한 가이드입니다.",
-    publishedAt: "2026-05-04",
+    publishedAt: "2026-05-13",
     updatedAt: "2026-11-25",
     readTime: "6분",
     sources: [
@@ -3049,7 +2988,7 @@ const guides = [
     category: "차량 비교",
     title: "Model Y Juniper 2026: 변경사항과 기존 모델 대비 차이",
     description: "Model Y Juniper 주요 업데이트 내용과 2026년 실구매가, 이전 세대와의 체감 차이를 정리한 가이드입니다.",
-    publishedAt: "2026-05-04",
+    publishedAt: "2026-05-13",
     updatedAt: "2026-05-04",
     readTime: "6분",
     sources: [
@@ -3145,7 +3084,7 @@ const guides = [
     category: "구매·금융",
     title: "전기차 자동차 대출 완벽 가이드 2026: 금리·조건 비교",
     description: "2026년 전기차 구매 시 활용 가능한 정책 금융, 캐피탈 할부, 시중은행 대출의 금리와 조건을 비교한 가이드입니다.",
-    publishedAt: "2026-05-03",
+    publishedAt: "2026-05-13",
     updatedAt: "2026-05-03",
     readTime: "6분",
     sources: [
@@ -3249,8 +3188,8 @@ const guides = [
     category: "보조금 전략",
     title: "전기차 취득세·개소세 감면 완벽 정리: 세금 혜택 총정리 2026",
     description: "전기차 구매 시 보조금 외에 받을 수 있는 취득세·개소세 감면 혜택과 실제 절약액을 계산한 가이드입니다.",
-    publishedAt: "2026-05-02",
-    updatedAt: "2026-11-25",
+    publishedAt: "2026-05-13",
+    updatedAt: "2026-12-17",
     readTime: "6분",
     sources: [
       { name: "국세청 — 자동차 개별소비세 안내", url: "https://www.nts.go.kr", accessedAt: "2026-05-13" },
@@ -3410,11 +3349,11 @@ const guides = [
   {
     slug: "tesla-affordability-salary-guide",
     category: "구매 전략",
-    title: "실수령 월 300·400·500만원, 테슬라 할부 실제로 버거울까?",
+    title: "월 실수령액으로 보는 테슬라 구매 예산",
     description:
-      "소득 구간별 테슬라 할부 실질 부담을 구체적인 수치로 계산합니다. '살 수 있냐'보다 '살 때 삶이 어떻게 달라지냐'를 먼저 알아야 합니다.",
+      "할부금에 충전비·보험료·자동차세를 더한 월 비용을 트림별로 계산합니다.",
     publishedAt: "2026-05-20",
-    updatedAt: "2026-05-20",
+    updatedAt: "2026-12-20",
     readTime: "9분",
     sources: [
       { name: "테슬라 공식 사이트 — 차량 가격 및 할부 계산기", url: "https://www.tesla.com/ko_KR", accessedAt: "2026-05-20" },
@@ -3422,70 +3361,11 @@ const guides = [
     ],
     relatedSlugs: ["ev-auto-loan-guide-2026", "tesla-buy-now-or-wait-2026", "new-vs-used-tesla-2026"],
     keyPoints: [
-      "실수령 300만 원이면 Model 3 기본형은 '살 수 있지만 여유 없음' — 예비비 확보가 관건.",
-      "실수령 400만 원이면 Model Y RWD는 생활 패턴 조정 없이 유지 가능한 범위.",
-      "할부 원리금 외에 보험료·충전비·소모품 비용까지 포함한 '실질 월 부담'으로 판단해야 한다."
+      "연봉이 아닌 세후 잉여자금으로 판단",
+      "할부금에 충전비·보험료·자동차세를 더한 월 비용으로 계산",
+      "보조금을 못 받는 경우까지 시험"
     ],
-    sections: [
-      {
-        title: "먼저 솔직하게: '감당 가능한가'를 판단하는 기준",
-        paragraphs: [
-          "테슬라를 사고 싶은데 '내 소득으로 가능할까'를 고민하는 분들이 가장 많이 하는 실수가 있습니다. 할부 원리금만 보는 것입니다. 월 60만 원 할부면 괜찮겠지 싶지만, 실제로는 자동차 보험료(월 환산 6~9만 원), 충전비(월 3~6만 원), 소모품 교체비 등이 더해집니다. 테슬라의 경우 내연기관차보다 유지비가 낮긴 하지만, 처음 구매하는 분들이 예상치 못한 항목들이 있습니다.",
-          "이 글에서는 월 실수령 300만·400만·500만 원 세 구간별로, 보조금 적용 후 실구매가 기준 Model 3 기본형과 Model Y RWD의 월 실질 부담을 계산해드립니다. 숫자를 보시면 자신의 상황이 어느 쪽에 해당하는지 바로 판단이 서실 겁니다."
-        ]
-      },
-      {
-        title: "2026년 기준 차량별 실구매가 (보조금 반영)",
-        paragraphs: [
-          "계산의 전제를 먼저 공유합니다. 서울 기준 2026년 보조금 적용 후 예상 실구매가입니다. 지역별로 수십만 원 차이가 날 수 있으니 정확한 금액은 ev.or.kr에서 거주 지역 기준으로 확인하세요.",
-          "5년 할부, 금리 4.9% 기준 월 원리금을 계산하면: Model 3 기본형 실구매가 5,000만 원 기준 약 94만 원, Model Y RWD 5,200만 원 기준 약 98만 원 수준입니다. 여기에 초기 등록세·취득세가 별도로 발생하므로, 실제 자금 계획 시 총 취득 비용 기준으로 산정하는 것이 정확합니다."
-        ],
-        table: {
-          headers: ["차종", "출고가", "보조금 차감 후 실구매가 (서울 기준)"],
-          rows: [
-            ["Model 3 기본형 (RWD)", "약 5,699만 원", "약 4,900~5,100만 원"],
-            ["Model Y RWD", "약 5,999만 원", "약 5,100~5,400만 원"],
-            ["Model Y Long Range", "약 7,199만 원", "약 6,400~6,700만 원"]
-          ]
-        }
-      },
-      {
-        title: "소득 구간별 현실 판단",
-        paragraphs: [
-          "아래 표는 월 실수령 기준 각 소득 구간에서 테슬라 할부 시 실질 부담 비율과 생활 여건을 정리한 것입니다. '권장 소득 대비 할부 비율'은 통상 소득의 25% 이내를 안정권으로 봅니다."
-        ],
-        table: {
-          headers: ["월 실수령", "Model 3 기본형 할부+유지비", "부담 비율", "현실적 판단"],
-          rows: [
-            ["300만 원", "약 110~120만 원", "37~40%", "가능하나 빠듯함 — 비상금 여유 없으면 권장 안 함"],
-            ["350만 원", "약 110~120만 원", "31~34%", "가능 — 단, 다른 고정지출 규모에 따라 조정 필요"],
-            ["400만 원", "약 110~120만 원", "27~30%", "Model 3 기본형 또는 Y RWD 모두 안정권"],
-            ["500만 원 이상", "약 115~130만 원", "23~26%", "Model Y RWD 기준 여유로운 운용 가능"]
-          ]
-        },
-        callout: "월 실수령 300만 원대에서 테슬라를 구매한다면, 할부 외 보험·충전·비상금 라인을 미리 설계해두는 것이 핵심입니다. 무리하게 구매했다가 차를 '아끼느라' 못 쓰는 상황이 오히려 손해입니다."
-      },
-      {
-        title: "월 실수령 300만 원 — 테슬라가 가능하려면 이 조건이 필요합니다",
-        paragraphs: [
-          "300만 원대 실수령으로 테슬라를 구매한 분들의 경험을 들어보면 공통점이 있습니다. 가능한 경우의 공통 조건이 있고, 후회한 경우의 공통 조건이 있습니다.",
-          "가능한 케이스: 전세 거주 또는 주거비 부담 낮음, 피부양자 없음, 기존 차 없어서 유지비 상계 효과 있음, 충전은 직장·아파트에서 무료 또는 저렴하게 해결됨. 반면 후회한 케이스: 월세 70만 원 이상, 대출 이자 별도, 육아비 지출 있음, 충전이 외부 급속 위주로 비용 많이 발생."
-        ],
-        bullets: [
-          "주거비+할부+보험이 월 소득의 60%를 넘으면 일상이 압박받는다.",
-          "기존 차 유지비(주유비+정비비)가 월 20만 원 이상이라면 테슬라 전환 시 실질 증가분이 줄어든다.",
-          "회사 주차장에 충전기가 있으면 월 충전비를 사실상 0으로 만들 수 있다."
-        ]
-      },
-      {
-        title: "결론: '살 수 있냐'보다 '사고 나서 어떻게 살 것이냐'를 먼저 계산하세요",
-        paragraphs: [
-          "할부 한도는 은행이 결정해주지만, 삶의 질은 본인이 책임집니다. 대출 승인이 났다는 사실이 '감당 가능하다'는 의미는 아닙니다.",
-          "가장 현실적인 방법은: 지금 다니는 직장에서 퇴사하거나 소득이 줄어도 6개월 정도 버틸 수 있는 비상금을 갖고 있는지 확인하는 것입니다. 그 여유가 있다면 할부 비율이 다소 높더라도 감당 가능한 구매입니다. 그 여유가 없다면 6개월만 더 모은 다음 구매하는 것이 훨씬 나은 선택입니다."
-        ],
-        callout: "자동차 할부는 '이번 달 낼 수 있냐'가 아니라 '5년 내내 낼 수 있냐'의 문제입니다. 소득이 변동되는 상황을 상정하고 판단하세요."
-      }
-    ]
+    sections: affordabilitySections
   },
   {
     slug: "apartment-tesla-charging-reality",
@@ -3622,11 +3502,11 @@ const guides = [
   {
     slug: "new-vs-used-tesla-2026",
     category: "구매 전략",
-    title: "신차 vs 2년식 중고 테슬라: 가격 차 200만원이면 어떤 선택이 맞나",
+    title: "신차와 중고 테슬라 비교: 보조금을 뺀 신차 값이 기준",
     description:
-      "테슬라 신차와 2~3년식 중고차의 실질 가격 차이와 위험 요소를 비교합니다. 200만원 차이가 합리적인 선택인지 아닌지를 판단하는 기준을 알려드립니다.",
+      "보조금과 취득세를 반영한 신차 기준선을 계산하고 중고 매물 가격과 비교하는 방법을 정리합니다.",
     publishedAt: "2026-05-20",
-    updatedAt: "2026-05-20",
+    updatedAt: "2026-12-20",
     readTime: "8분",
     sources: [
       { name: "테슬라 공식 인증 중고차 (Tesla Certified Pre-Owned)", url: "https://www.tesla.com/ko_KR/used", accessedAt: "2026-05-20" },
@@ -3634,70 +3514,11 @@ const guides = [
     ],
     relatedSlugs: ["tesla-affordability-salary-guide", "tesla-buy-now-or-wait-2026", "ev-auto-loan-guide-2026"],
     keyPoints: [
-      "중고 테슬라는 보조금을 받지 못하므로 신차와 '보조금 차감 후 실구매가' 기준으로 비교해야 한다.",
-      "2~3년식 중고의 핵심 위험은 배터리 열화와 OTA 업데이트 지원 여부다.",
-      "200만원 차이라면 신차가 유리한 경우가 많다 — 단, 특정 조건에서는 중고가 더 나은 선택이다."
+      "중고 매물은 보조금을 뺀 신차 값과 비교",
+      "보조금을 못 받으면 비교 기준선이 올라감",
+      "남은 보증은 연식과 주행거리를 함께 확인"
     ],
-    sections: [
-      {
-        title: "중고 테슬라를 볼 때 가장 많이 하는 실수",
-        paragraphs: [
-          "중고차 플랫폼에서 테슬라를 검색하면 신차 대비 200~500만원 저렴한 매물들이 눈에 들어옵니다. 얼핏 보면 매력적입니다. 하지만 이 가격 비교가 의미 있으려면, 중고차는 보조금이 적용되지 않는다는 사실을 전제해야 합니다.",
-          "신차를 사면 받을 수 있는 600~800만원의 보조금이 중고차에는 없습니다. 그러면 실제 비교 기준이 달라집니다. 예를 들어, 신차 Model Y RWD 출고가 5,999만원 - 보조금 700만원 = 실구매가 5,299만원. 중고 2023년식 Model Y RWD 매물가 5,100만원. 차이가 199만원입니다. 이 200만원 차이가 정말 중고차를 선택할 이유가 될 수 있을까요?"
-        ]
-      },
-      {
-        title: "200만원 차이로 무엇을 포기하는가",
-        paragraphs: [
-          "200만원 차이를 선택한다면, 중고차로 얻는 것이 무엇이고 잃는 것이 무엇인지 정확히 알아야 합니다.",
-          "배터리 보증이 특히 중요합니다. 테슬라는 배터리 보증을 8년 또는 주행거리 기준으로 제공합니다. 신차는 이 보증이 새로 시작되지만, 2~3년식 중고는 이미 보증 기간이 줄어 있습니다. 배터리 교체 비용이 수백만 원에 달한다는 점에서, 이 차이는 단순한 숫자가 아닙니다."
-        ],
-        table: {
-          headers: ["항목", "신차", "2~3년식 중고"],
-          rows: [
-            ["보조금", "600~800만원 수령 가능", "없음"],
-            ["제조사 보증", "4년/8만km 배터리 보증 신규 시작", "잔여 보증만 적용"],
-            ["배터리 상태", "100% (저하 없음)", "5~15% 저하 가능성"],
-            ["OTA 업데이트", "최신 소프트웨어 지원 확실", "구형 하드웨어는 일부 미지원"],
-            ["취득세 감면", "전기차 감면 적용", "중고차 취득세 별도 적용"],
-            ["실구매가", "보조금 반영 기준 산정", "표시 금액 = 실부담"]
-          ]
-        }
-      },
-      {
-        title: "중고차가 더 유리한 경우",
-        paragraphs: [
-          "그럼에도 중고 테슬라가 더 나은 선택인 경우가 있습니다. 가장 명확한 케이스는 두 가지입니다.",
-          "첫째, 보조금 예산이 이미 소진된 경우입니다. 신차를 사도 보조금을 받지 못한다면, 신차와 중고차의 실질 가격 비교가 달라집니다. 보조금 없이 신차 5,999만원 vs 중고 5,100만원이면 차이가 900만원으로 벌어지고, 이 경우 중고 선택이 합리적일 수 있습니다.",
-          "둘째, 테슬라 공식 인증 중고차(Certified Pre-Owned)를 구매하는 경우입니다. 테슬라가 직접 검수하고 1년 보증을 추가 제공하는 공식 중고차는 일반 중고차와 다른 조건이 됩니다."
-        ],
-        bullets: [
-          "보조금 소진 후 신차 구매 → 중고차가 가격 우위를 가져감.",
-          "테슬라 공식 CPO(인증 중고) → 배터리 상태 확인 + 1년 추가 보증 포함.",
-          "주행거리가 2만km 이하이고 배터리 리포트를 확인할 수 있는 개인 매물 → 위험도 낮음."
-        ]
-      },
-      {
-        title: "중고차를 살 때 반드시 확인해야 할 것들",
-        paragraphs: [
-          "중고 테슬라를 구매할 때는 일반 중고차와 다른 체크 포인트가 있습니다. 엔진오일 같은 기계적 이슈보다 배터리와 소프트웨어 호환성이 핵심입니다."
-        ],
-        bullets: [
-          "배터리 현재 용량: 차량 설정 메뉴에서 에너지 통계로 확인 가능 — 최대 충전 용량이 신차 대비 90% 이상인지 확인.",
-          "하드웨어 버전: HW3 이상 여부 확인 — HW2.5 이하는 일부 FSD 기능 지원 안 됨.",
-          "사고 이력: 카히스토리 조회 + 차체 갭 육안 확인.",
-          "OTA 업데이트 이력: 소프트웨어 버전이 현재 최신 버전에서 크게 뒤처지지 않는지 확인."
-        ],
-        callout: "테슬라 중고차는 배터리 상태와 하드웨어 버전이 핵심입니다. 이 두 가지를 확인할 수 없는 매물은 피하는 것이 안전합니다."
-      },
-      {
-        title: "결론: 가격 차 200만원이면 대부분 신차가 낫습니다",
-        paragraphs: [
-          "보조금을 받을 수 있는 상황이라면, 200만원 차이는 신차를 선택할 충분한 이유가 됩니다. 배터리 보증, 최신 하드웨어, OTA 업데이트 호환성, 초기 이력 없음 — 이 모든 것이 포함된 신차가 200만원 더 비싼 것은 합리적인 가격입니다.",
-          "단, 보조금 소진 이후 구매해야 하거나, 초기 자금이 확실히 부족한 상황이라면 공식 인증 중고차를 중심으로 탐색해보는 것이 현실적인 대안입니다. 어느 쪽을 선택하든, 배터리 상태와 충전 환경은 반드시 먼저 확인하세요."
-        ]
-      }
-    ]
+    sections: newVsUsedSections
   },
   {
     slug: "tesla-subsidy-apply-guide",
@@ -4270,48 +4091,32 @@ const guides = [
   }
 ];
 
-// 30개 대표 글은 편집 기준을 적용하고, 통합 대상은 공개 목록과 정적 생성에서 제외한다.
-// 원문 57개는 이 파일에 보관해 기존 URL과 변경 이력을 추적할 수 있게 한다.
+// 공개 여부는 contentStatus.js가 정한다. 통합된 글(MERGED_REDIRECTS)과 초안은 페이지를 만들지 않는다.
+// 원문은 이 파일에 보관해 기존 URL과 변경 이력을 추적할 수 있게 한다.
+const guidePath = (guide) => `/guides/${guide.slug}`;
 const rewrittenGuides = guides.map(rewriteGuide);
-const visibleGuides = rewrittenGuides.filter((g) => !MERGED_SLUGS.has(g.slug));
+const servedGuides = rewrittenGuides.filter((g) => !MERGED_SLUGS.has(g.slug) && isServed(guidePath(g)));
+const listedGuides = servedGuides.filter((g) => isListed(guidePath(g)));
 
-/**
- * 품질 감사와 통합을 통과한 정적 대표 글을 공개한다.
- * MERGED_REDIRECTS에 등록된 27개 원문은 301로 대표 글에 연결되며,
- * 나머지 30개만 목록·사이트맵·홈·관련 글에 노출된다.
- */
+/** 정적 글 전체를 내리는 스위치 */
 export const STATIC_GUIDES_ARCHIVED = false;
 
-/**
- * 대표 글 30편과 향후 품질 게이트를 통과한 정적 글을 공개한다.
- */
+/** 가이드 섹션(목록·홈·사이트맵) 공개 여부 */
 export const GUIDES_SECTION_PUBLIC = true;
 
-const STATIC_SLUGS = new Set(guides.map((g) => g.slug));
-
-/** 해당 slug가 archived된 정적 가이드인지 (상세 페이지 404 판단용) */
-export function isArchivedStaticSlug(slug) {
-  return STATIC_GUIDES_ARCHIVED && STATIC_SLUGS.has(slug);
-}
-
-/** 목록·사이트맵·홈·관련글 노출용 — archived면 빈 배열 */
+/** 목록·사이트맵·홈·관련글 노출용 — 내린 글은 포함하지 않는다 */
 export function getAllGuides() {
-  return STATIC_GUIDES_ARCHIVED ? [] : [...visibleGuides];
+  return STATIC_GUIDES_ARCHIVED ? [] : [...listedGuides];
 }
 
-/** 정적 페이지 생성용 — archived면 빈 배열(정적 생성/서빙 안 함) */
+/** 정적 페이지 생성용 — noindex로 열어 두는 내린 글도 포함한다 */
 export function getAllStaticGuides() {
-  return STATIC_GUIDES_ARCHIVED ? [] : [...visibleGuides];
+  return STATIC_GUIDES_ARCHIVED ? [] : [...servedGuides];
 }
 
+/** 페이지를 만드는 정적 글만 돌려준다. 통합된 글과 초안은 undefined. */
 export function getGuideBySlug(slug) {
-  return rewrittenGuides.find((guide) => guide.slug === slug);
-}
-
-export function getFeaturedGuides() {
-  if (STATIC_GUIDES_ARCHIVED) return [];
-  const step = Math.floor(visibleGuides.length / 4);
-  return [visibleGuides[0], visibleGuides[step], visibleGuides[step * 2], visibleGuides[step * 3]];
+  return getAllStaticGuides().find((guide) => guide.slug === slug);
 }
 
 export default rewrittenGuides;

@@ -1,5 +1,5 @@
 /**
- * 공개 가이드 30편의 편집 기준.
+ * 가이드 편집 기준.
  *
  * 기존 원문에서 검색 의도가 겹치는 글은 통합하고, 남길 글에는
  * 독자의 질문·확인 시점·판단 기준·실행 체크리스트를 보강한다.
@@ -7,116 +7,117 @@
  * 공식 출처에서 다시 확인하도록 안내한다.
  */
 
-const REVIEW_DATE = "2026-08-28";
-const FSD_LITE_REVIEW_DATE = "2026-09-11";
-const REAPPLY_REVIEW_DATE = "2026-09-23";
-const DELIVERY_REVIEW_DATE = "2026-09-28";
+// 글을 고친 날. 사람이 검수한 날이 아니며, 검수일은 contentStatus.js의 HUMAN_REVIEWED로만 표시한다.
+const EDIT_DATE = "2026-08-28";
+const FSD_LITE_EDIT_DATE = "2026-09-11";
+const REAPPLY_EDIT_DATE = "2026-09-23";
+const DELIVERY_EDIT_DATE = "2026-09-28";
 
 const SOURCES = {
   teslaSupport: {
     name: "Tesla 지원 대한민국 — 차량·충전·서비스 안내",
     url: "https://www.tesla.com/ko_kr/support",
-    accessedAt: REVIEW_DATE,
+    accessedAt: EDIT_DATE,
   },
   teslaModel3: {
     name: "Tesla 대한민국 — Model 3 공식 사양 및 주문 페이지",
     url: "https://www.tesla.com/ko_kr/model3",
-    accessedAt: REVIEW_DATE,
+    accessedAt: EDIT_DATE,
   },
   teslaModelY: {
     name: "Tesla 대한민국 — Model Y 공식 사양 및 주문 페이지",
     url: "https://www.tesla.com/ko_kr/modely",
-    accessedAt: REVIEW_DATE,
+    accessedAt: EDIT_DATE,
   },
   teslaWarranty: {
     name: "Tesla 지원 대한민국 — 차량 제한 보증",
     url: "https://www.tesla.com/ko_kr/support/vehicle-warranty",
-    accessedAt: REVIEW_DATE,
+    accessedAt: EDIT_DATE,
   },
   teslaCharging: {
     name: "Tesla 지원 대한민국 — 수퍼차저 이용 안내",
     url: "https://www.tesla.com/ko_kr/support/charging/supercharging",
-    accessedAt: REVIEW_DATE,
+    accessedAt: EDIT_DATE,
   },
   teslaRange: {
     name: "Tesla 지원 대한민국 — 주행 가능 거리와 배터리 관리",
     url: "https://www.tesla.com/ko_kr/support/range",
-    accessedAt: REVIEW_DATE,
+    accessedAt: EDIT_DATE,
   },
   teslaAutopilot: {
     name: "Tesla 대한민국 — 오토파일럿 및 운전자 보조 기능",
     url: "https://www.tesla.com/ko_kr/autopilot",
-    accessedAt: REVIEW_DATE,
+    accessedAt: EDIT_DATE,
   },
   teslaFsd: {
     name: "Tesla 대한민국 — 풀 셀프 드라이빙(감독형)",
     url: "https://www.tesla.com/ko_kr/fsd",
-    accessedAt: FSD_LITE_REVIEW_DATE,
+    accessedAt: FSD_LITE_EDIT_DATE,
   },
   teslaFsdSubscription: {
     name: "Tesla 지원 대한민국 — 풀 셀프 드라이빙(감독형) 구독",
     url: "https://www.tesla.com/ko_kr/support/full-self-driving-subscriptions",
-    accessedAt: FSD_LITE_REVIEW_DATE,
+    accessedAt: FSD_LITE_EDIT_DATE,
   },
   teslaQ22026: {
     name: "Tesla Investor Relations — 2026년 2분기 업데이트",
     url: "https://ir.tesla.com/_flysystem/s3/sec/000162828026049213/tsla-20260722-gen.pdf",
-    accessedAt: FSD_LITE_REVIEW_DATE,
+    accessedAt: FSD_LITE_EDIT_DATE,
   },
   molitFsdActivation: {
     name: "국토교통부 — 테슬라 FSD 기능 무단 활성화 관련 안내",
     url: "https://www.molit.go.kr/USR/NEWS/m_72/dtl.jsp?id=95091847",
-    accessedAt: FSD_LITE_REVIEW_DATE,
+    accessedAt: FSD_LITE_EDIT_DATE,
   },
   teslaTestDrive: {
     name: "Tesla 지원 대한민국 — 시승 및 주문 준비 안내",
     url: "https://www.tesla.com/ko_kr/support/test-drive",
-    accessedAt: REVIEW_DATE,
+    accessedAt: EDIT_DATE,
   },
   teslaDeliveryDay: {
     name: "Tesla 지원 대한민국 — 인도일 준비와 일정 예약",
     url: "https://www.tesla.com/ko_kr/support/delivery-day",
-    accessedAt: DELIVERY_REVIEW_DATE,
+    accessedAt: DELIVERY_EDIT_DATE,
   },
   teslaOrderFaq: {
     name: "Tesla 지원 대한민국 — 주문·인도 FAQ",
     url: "https://www.tesla.com/ko_kr/support/faq",
-    accessedAt: DELIVERY_REVIEW_DATE,
+    accessedAt: DELIVERY_EDIT_DATE,
   },
   teslaApp: {
     name: "Tesla 지원 대한민국 — Tesla 앱",
     url: "https://www.tesla.com/ko_kr/support/tesla-app",
-    accessedAt: DELIVERY_REVIEW_DATE,
+    accessedAt: DELIVERY_EDIT_DATE,
   },
   evPortal: {
     name: "무공해차 통합누리집 — 구매보조금 지원 대상·지자체 공고·잔여 물량",
     url: "https://www.ev.or.kr/nportal/main.do",
-    accessedAt: REVIEW_DATE,
+    accessedAt: EDIT_DATE,
   },
   environment: {
     name: "기후에너지환경부 — 무공해차 보급 정책 및 업무처리지침",
     url: "https://www.mcee.go.kr/home/web/main.do",
-    accessedAt: REAPPLY_REVIEW_DATE,
+    accessedAt: REAPPLY_EDIT_DATE,
   },
   fss: {
     name: "금융감독원 금융상품통합비교공시 — 자동차 금융 비교",
     url: "https://finlife.fss.or.kr/finlife/main/main.do",
-    accessedAt: REVIEW_DATE,
+    accessedAt: EDIT_DATE,
   },
   nts: {
     name: "국세청 — 차량 관련 세금 및 사업용 차량 안내",
     url: "https://www.nts.go.kr/nts/main.do",
-    accessedAt: REVIEW_DATE,
+    accessedAt: EDIT_DATE,
   },
   car365: {
     name: "자동차365 — 중고차 이력·등록·매매 정보",
     url: "https://www.car365.go.kr/",
-    accessedAt: REVIEW_DATE,
+    accessedAt: EDIT_DATE,
   },
   law: {
     name: "국가법령정보센터 — 자동차관리법·소비자 관련 법령",
     url: "https://www.law.go.kr/",
-    accessedAt: REVIEW_DATE,
+    accessedAt: EDIT_DATE,
   },
 };
 
@@ -134,10 +135,10 @@ const R = {
     keyPoints: ["출고 일정은 Tesla 계정과 공식 연락에서 확인", "예상 시점과 확정 인도일을 구분", "확정 연락 뒤 보험·등록·결제 일정을 맞춤"],
     rows: [["진행 확인", "주문에 사용한 Tesla 계정의 인도 세부 정보", "미완료 항목과 공식 안내를 우선"], ["일정 판단", "모델·지역·생산·입항·물류 변수", "예상일을 고정 약속으로 보지 않음"], ["인도 준비", "보험·등록·잔금·보조금 서류", "예약된 인도일에 맞춰 완료"]],
     checklist: ["주문에 사용한 이메일로 Tesla 계정에 로그인한다", "인도 장소·등록·결제 등 계정의 미완료 항목을 확인한다", "비공식 예상표보다 Tesla 계정과 어드바이저 안내를 우선한다", "거주지 공고의 보조금 접수·출고 기한을 별도로 기록한다", "인도일이 확정된 뒤 보험 개시일·등록·잔금 일정을 맞춘다", "인도 전 공식 Tesla 앱을 설치하고 계정 로그인을 확인한다"],
-    relatedSlugs: ["tesla-buying-mistakes-checklist", "tesla-subsidy-apply-guide", "tesla-contract-cancel"],
+    relatedSlugs: ["tesla-subsidy-apply-guide", "tesla-affordability-salary-guide", "subsidy-vs-tax-deduction"],
     answerSlugs: ["model-y-worth-buying", "tesla-without-home-charger"],
     sourceKeys: ["teslaDeliveryDay", "teslaOrderFaq", "teslaApp", "evPortal"],
-    updatedAt: DELIVERY_REVIEW_DATE,
+    updatedAt: DELIVERY_EDIT_DATE,
     originalAnalysis: {
       title: "출고 예상은 어디서 확인하고 언제 확정되는가",
       paragraphs: [
@@ -238,7 +239,7 @@ const R = {
     keyPoints: ["표시 가격 대신 3년 지출로 비교", "보증 잔여기간과 사고·정비 이력 확인", "신차 보조금과 중고 금융 금리를 함께 반영"],
     rows: [["신차", "보조금·전체 보증·최신 사양", "출고 대기와 초기 가격 감수"], ["중고", "즉시 인도·낮은 가격 가능", "상태 확인과 잔여 보증 중요"], ["공통", "보험·타이어·충전 준비", "동일 조건으로 총비용 계산"]],
     checklist: ["차대번호로 리콜과 정비 이력을 확인한다", "배터리·구동장치와 기본 보증의 잔여기간을 계산한다", "타이어 네 짝과 휠 손상 비용을 견적에 넣는다", "신차 보조금 적용 후 가격과 비교한다", "중고차 금융 금리와 현금 구매의 기회비용을 비교한다"],
-    relatedSlugs: ["used-tesla-price-2026", "ev-battery-warranty-insurance-guide", "tesla-3year-cost"],
+    relatedSlugs: ["tesla-affordability-salary-guide", "fsd-korea-status-2026", "tesla-subsidy-apply-guide"],
     answerSlugs: ["used-model-y-checklist", "tesla-battery-warranty"],
     sourceKeys: ["car365", "teslaWarranty", "evPortal"],
   },
@@ -272,7 +273,7 @@ const R = {
     keyPoints: ["연봉이 아닌 세후 잉여자금으로 판단", "월납입금 외 반복 비용과 교체비 적립 포함", "비상자금과 저축을 먼저 보존"],
     rows: [["필수지출", "주거·생활·기존 대출", "차량 구매 뒤에도 변동 없이 지불"], ["차량지출", "할부·보험·충전·주차", "월 잉여자금 안에서 감당"], ["안전망", "저축·비상예비비", "차량 때문에 중단하지 않음"]],
     checklist: ["최근 3개월 세후 수입의 평균을 구한다", "고정지출과 비정기 지출을 월평균으로 바꾼다", "보험료와 타이어 비용을 월 적립액으로 계산한다", "금리가 1%포인트 오르는 경우도 시험한다", "구매 뒤에도 유지할 저축액을 먼저 빼놓는다"],
-    relatedSlugs: ["tesla-monthly-payment-guide", "ev-auto-loan-guide-2026", "tesla-3year-cost"],
+    relatedSlugs: ["subsidy-vs-tax-deduction", "new-vs-used-tesla-2026", "tesla-purchase-process-for-beginners"],
     answerSlugs: ["tesla-insurance-cost", "tesla-car-tax"],
     sourceKeys: ["fss", "teslaModel3", "teslaModelY"],
   },
@@ -309,7 +310,7 @@ const R = {
     relatedSlugs: ["ev-auto-loan-guide-2026", "tesla-affordability-salary-guide", "tesla-3year-cost"],
     answerSlugs: [],
     sourceKeys: ["fss", "teslaModel3", "teslaModelY"],
-    updatedAt: REAPPLY_REVIEW_DATE,
+    updatedAt: REAPPLY_EDIT_DATE,
     originalAnalysis: {
       title: "같은 4,000만원 대출도 기간에 따라 달라지는 금액",
       paragraphs: [
@@ -360,7 +361,7 @@ const R = {
     relatedSlugs: ["tesla-affordability-salary-guide", "tesla-ev-maintenance-cost", "tesla-insurance-guide"],
     answerSlugs: ["tesla-insurance-cost", "tesla-tire-replacement"],
     sourceKeys: ["teslaSupport", "fss", "evPortal"],
-    updatedAt: REAPPLY_REVIEW_DATE,
+    updatedAt: REAPPLY_EDIT_DATE,
     originalAnalysis: {
       title: "3년 총비용에서 중고가 가정이 만드는 차이",
       paragraphs: [
@@ -425,10 +426,10 @@ const R = {
     keyPoints: ["주문과 보조금 선정은 별도 절차", "거주지·차량·출고 기한을 동시에 확인", "판매사와 지자체의 담당 단계를 구분"],
     rows: [["구매자", "자격·주소·서류 확인", "공고 기준을 충족"], ["판매사", "지원 신청·차량 출고 협의", "기한 안에 처리 가능"], ["지자체", "대상자 선정·지급", "잔여 예산과 절차 확인"]],
     checklist: ["거주지 지자체의 최신 공고 원문을 연다", "차량이 지원 대상 목록에 있는지 확인한다", "판매 담당자에게 접수 주체와 예정일을 묻는다", "대상자 선정과 출고·등록 기한을 달력에 적는다", "변경사항은 통화 내용보다 공고와 서면 안내로 남긴다"],
-    relatedSlugs: ["tesla-subsidy-required-docs", "subsidy-budget-timing-strategy", "how-to-read-local-subsidy-notice"],
-    answerSlugs: [],
+    relatedSlugs: ["tesla-purchase-process-for-beginners", "subsidy-vs-tax-deduction", "tesla-affordability-salary-guide"],
+    answerSlugs: ["tesla-car-tax"],
     sourceKeys: ["evPortal", "environment", "teslaSupport"],
-    updatedAt: REAPPLY_REVIEW_DATE,
+    updatedAt: REAPPLY_EDIT_DATE,
     originalAnalysis: {
       title: "주문·신청·선정·출고를 분리한 상태표",
       paragraphs: [
@@ -528,7 +529,7 @@ const R = {
     keyPoints: ["보조금과 세금 감면의 적용 단계 구분", "견적에 이미 반영된 혜택의 중복 차감 방지", "개인과 사업자의 세무 처리를 분리"],
     rows: [["차량 견적", "출고가와 포함 세금", "혜택 반영 여부 표시"], ["등록", "취득 관련 세금·공채", "등록지와 시점 기준 확인"], ["보조금", "국고·지방·추가지원", "선정 확정 금액만 반영"]],
     checklist: ["주문 견적에서 세전·세후 표시를 확인한다", "등록 대행 비용과 세금을 분리한다", "보조금은 예상액과 확정액을 따로 적는다", "혜택의 적용 종료일과 차량 등록일을 비교한다", "사업자는 비용처리와 세액 문제를 세무 전문가에게 확인한다"],
-    relatedSlugs: ["tesla-subsidy-apply-guide", "tesla-affordability-salary-guide", "tesla-3year-cost"],
+    relatedSlugs: ["tesla-subsidy-apply-guide", "tesla-affordability-salary-guide", "tesla-purchase-process-for-beginners"],
     answerSlugs: ["tesla-car-tax"],
     sourceKeys: ["nts", "evPortal", "environment"],
   },
@@ -565,7 +566,7 @@ const R = {
     relatedSlugs: ["home-charger-guide", "ev-public-charger-network", "tesla-supercharger-charging-guide"],
     answerSlugs: ["tesla-without-home-charger", "ev-charging-card"],
     sourceKeys: ["teslaSupport", "evPortal", "environment"],
-    updatedAt: REAPPLY_REVIEW_DATE,
+    updatedAt: REAPPLY_EDIT_DATE,
     originalAnalysis: {
       title: "월 1,200km 운전자에게 필요한 충전 시간을 먼저 계산하기",
       paragraphs: [
@@ -680,10 +681,10 @@ const R = {
     answer: "FSD v14 Lite는 오래된 HW3 차량에 의미 있는 기능 갱신이지만 차의 연식, 배터리, 보증과 사고 이력을 지워주지는 않습니다. 실제 대상 여부와 활성 기능을 차량 화면에서 확인하고, 감독형이라는 한계를 받아들일 수 있을 때만 별도 가치를 인정하는 편이 안전합니다.",
     why: "이번 배포는 구형 하드웨어의 소프트웨어 수명이 끝나지 않았다는 신호인 동시에, 생산지와 하드웨어에 따라 같은 차종의 기능이 갈리는 한국 시장의 특수성을 드러냈습니다. 화제성과 매물 가치를 같은 것으로 보면 과도한 프리미엄을 지불하기 쉽습니다.",
     keyPoints: ["AI4 v14의 주행 행동을 AI3에 맞춘 공식 소프트웨어 배포", "대상 여부는 생산지·하드웨어·FSD 활성 상태를 함께 확인", "감독형 보조 기능의 효용과 중고차 기본 상태를 분리해 평가"],
-    relatedSlugs: ["tesla-hw3-vs-hw4-buying-guide", "fsd-subscription-vs-purchase", "new-vs-used-tesla-2026"],
-    answerSlugs: ["tesla-fsd-korea", "used-model-y-checklist"],
+    relatedSlugs: ["new-vs-used-tesla-2026", "tesla-purchase-process-for-beginners", "tesla-affordability-salary-guide"],
+    answerSlugs: ["used-model-y-checklist", "tesla-battery-warranty"],
     sourceKeys: ["teslaFsd", "teslaFsdSubscription", "teslaQ22026", "molitFsdActivation"],
-    updatedAt: FSD_LITE_REVIEW_DATE,
+    updatedAt: FSD_LITE_EDIT_DATE,
     readTime: "9분",
     format: "column",
     columnParagraphs: [
@@ -801,7 +802,8 @@ export function rewriteGuide(guide) {
     category: spec.category,
     title: spec.title,
     description: spec.description,
-    updatedAt: spec.updatedAt || REVIEW_DATE,
+    // 편집 기준 적용일과 원문 수정일 중 나중 날짜
+    updatedAt: [spec.updatedAt || EDIT_DATE, guide.updatedAt || ""].sort().at(-1),
     readTime: spec.readTime || "10분",
     ...(spec.format ? { format: spec.format } : {}),
     ...(spec.columnParagraphs ? { columnParagraphs: spec.columnParagraphs } : {}),

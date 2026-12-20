@@ -2,21 +2,24 @@ import Link from "@/components/AppLink";
 import { notFound } from "next/navigation";
 import AnswerArticle from "@/components/answers/AnswerArticle";
 import AuthorBio from "@/components/AuthorBio";
+import RetiredNotice from "@/components/RetiredNotice";
 import {
   getAnswer,
-  getAnswerSlugs,
+  getAnswerUpdatedAt,
+  getServedAnswerSlugs,
   getNextStop,
   getPrevStop,
   getStopPosition,
   answersByGroup,
   ANSWER_GROUPS,
-  ANSWERS_UPDATED_AT,
+  ANSWERS_PUBLISHED_AT,
 } from "@/lib/answers";
+import { getHumanReviewedAt, getRetiredTarget, isRetired } from "@/lib/contentStatus";
 
 const BASE = "https://www.paytesla.kr";
 
 export function generateStaticParams() {
-  return getAnswerSlugs().map((slug) => ({ slug }));
+  return getServedAnswerSlugs().map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }) {
@@ -38,6 +41,8 @@ export async function generateMetadata({ params }) {
       type: "article",
     },
     alternates: { canonical: url },
+    // 내린 답변은 URL만 열어 두고 색인하지 않는다.
+    ...(isRetired(`/answers/${slug}`) ? { robots: { index: false, follow: true } } : {}),
   };
 }
 
@@ -46,6 +51,8 @@ export default async function AnswerPage({ params }) {
   const answer = getAnswer(slug);
   if (!answer) notFound();
 
+  const path = `/answers/${slug}`;
+  const updatedAt = getAnswerUpdatedAt(slug);
   const nextStop = getNextStop(slug);
   const prevStop = getPrevStop(slug);
   const position = getStopPosition(slug);
@@ -76,7 +83,8 @@ export default async function AnswerPage({ params }) {
         "@type": "Article",
         headline: answer.question,
         description: answer.description,
-        dateModified: ANSWERS_UPDATED_AT,
+        datePublished: ANSWERS_PUBLISHED_AT,
+        dateModified: updatedAt,
         inLanguage: "ko-KR",
         isAccessibleForFree: true,
         mainEntityOfPage: `${BASE}/answers/${answer.slug}`,
@@ -122,14 +130,16 @@ export default async function AnswerPage({ params }) {
               href="/answers"
               className="inline-flex rounded-md bg-tesla-blueSoft px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-tesla-blue transition hover:bg-tesla-blue hover:text-white"
             >
-              구매 질문 {position ? `${position.n}` : ""}
+              구매 질문 {position?.index ?? ""}
             </Link>
             {groupLabel ? (
               <span className="inline-flex rounded-md bg-tesla-mist px-2.5 py-1 text-[11px] font-bold text-tesla-ink70">
                 {groupLabel}
               </span>
             ) : null}
-            <span className="text-[11px] text-slate-400">최종 갱신 {ANSWERS_UPDATED_AT}</span>
+            <span className="text-[11px] text-slate-400">
+              발행 {ANSWERS_PUBLISHED_AT} · 수정 {updatedAt}
+            </span>
           </div>
           <h1 className="text-2xl font-black leading-snug tracking-tight text-tesla-ink md:text-3xl">
             {answer.question}
@@ -141,7 +151,8 @@ export default async function AnswerPage({ params }) {
       </section>
 
       {/* 핵심 답변 — 스크롤 없이 결론부터 */}
-      <div className="mx-auto max-w-3xl px-4 pb-6 pt-8 md:px-8">
+      <div className="mx-auto max-w-3xl space-y-6 px-4 pb-6 pt-8 md:px-8">
+        {isRetired(path) ? <RetiredNotice to={getRetiredTarget(path)} /> : null}
         <div className="rounded-2xl border border-tesla-line border-l-[3px] border-l-tesla-blue bg-white p-6 md:p-8">
           <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-tesla-blue">짧은 답</p>
           <p className="mt-3 text-sm leading-8 text-tesla-ink md:text-base">{answer.answer}</p>
@@ -157,7 +168,7 @@ export default async function AnswerPage({ params }) {
       />
       <div className="mx-auto max-w-3xl px-4 pb-16 md:px-8">
         <AuthorBio
-          reviewedAt={ANSWERS_UPDATED_AT}
+          reviewedAt={getHumanReviewedAt(path)}
           sourceCount={(answer.sources || []).length}
         />
       </div>

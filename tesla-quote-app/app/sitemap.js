@@ -1,8 +1,8 @@
-import { METRO_REGIONS, calcMetroSubsidyStats } from '@/lib/regions';
+import { METRO_REGIONS, calcMetroSubsidyStats, isIndexedRegion } from '@/lib/regions';
 import { loadSubsidySnapshot } from '@/lib/subsidy';
 import { getAllGuides, GUIDES_SECTION_PUBLIC } from "@/lib/guides";
 import { fetchAllGuidesMeta } from "@/lib/supabase-server";
-import { getAnswerSlugs, ANSWERS_UPDATED_AT } from "@/lib/answers";
+import { getAnswerSlugs, getAnswerUpdatedAt, ANSWERS_UPDATED_AT } from "@/lib/answers";
 
 export default async function sitemap() {
   const baseUrl = 'https://www.paytesla.kr';
@@ -38,13 +38,11 @@ export default async function sitemap() {
     { url: `${baseUrl}/data-sources`,            lastModified: now, changeFrequency: 'monthly', priority: 0.4 },
   ];
 
-  // 지역별 보조금 페이지 — 광역시/특별시(si) 중 보조금 데이터가 있는 페이지만 색인.
-  //  - '도(do)': 시/군/구 위임형 얇은 템플릿 → 제외
-  //  - 데이터 없는(수치 0) 지역: draft 취급 → 제외
+  // 지역별 보조금 페이지 — 그 지역만의 내용이 있고 보조금 수치가 있는 페이지만 넣는다(noindex 기준과 동일).
   const subsidySnapshot = loadSubsidySnapshot();
   const regionPages = METRO_REGIONS
     .filter((r) => {
-      if (r.type !== 'si') return false;
+      if (!isIndexedRegion(r)) return false;
       const stats = calcMetroSubsidyStats(subsidySnapshot.rows, r);
       return stats.statsByModel.some((s) => (s.max || 0) > 0);
     })
@@ -82,10 +80,10 @@ export default async function sitemap() {
     guidePages = [...supabaseGuidePages, ...staticGuidePages];
   }
 
-  // 구매 질문 답변 페이지 — 정적 생성되는 22개.
+  // 구매 질문 답변 페이지 — 내린 답변은 getAnswerSlugs에 없다.
   const answerPages = getAnswerSlugs().map((slug) => ({
     url: `${baseUrl}/answers/${slug}`,
-    lastModified: ANSWERS_UPDATED_AT,
+    lastModified: getAnswerUpdatedAt(slug),
     changeFrequency: 'monthly',
     priority: 0.85,
   }));

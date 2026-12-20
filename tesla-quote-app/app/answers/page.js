@@ -10,12 +10,12 @@ import {
 const BASE = "https://www.paytesla.kr";
 
 export const metadata = {
-  title: "테슬라 구매 질문 30 — 살까부터 중고·FSD까지 순서대로",
+  title: "테슬라 구매 질문 — 살까 고민부터 중고차까지 순서대로",
   description:
-    "테슬라를 사기 전후로 이어서 궁금해지는 질문 30개를 검색 순서대로 묶었습니다. 모델 선택·보조금·충전·주행거리·배터리·수리비·중고차까지, 각 질문마다 계산기로 바로 이어집니다.",
+    "테슬라를 사기 전후로 이어서 궁금해지는 질문을 순서대로 묶었습니다. 모델 선택·보조금·충전·장거리·배터리·수리비·중고차까지, 각 질문마다 계산기로 바로 이어집니다.",
   openGraph: {
-    title: "테슬라 구매 질문 30 — 순서대로 확인하기",
-    description: "모델 선택부터 중고차·FSD까지, 구매 의사결정 순서대로 정리한 질문 30개.",
+    title: "테슬라 구매 질문 — 순서대로 확인하기",
+    description: "모델 선택부터 중고차까지, 구매 의사결정 순서대로 정리한 질문.",
     url: `${BASE}/answers`,
     siteName: "하우머치 테슬라",
     locale: "ko_KR",
@@ -29,7 +29,7 @@ const jsonLd = {
   "@graph": [
     {
       "@type": "ItemList",
-      name: "테슬라 구매 질문 30",
+      name: "테슬라 구매 질문",
       itemListElement: JOURNEY_STOPS.map((s, i) => ({
         "@type": "ListItem",
         position: i + 1,
@@ -65,13 +65,13 @@ export default function AnswersHubPage() {
             구매 의사결정 순서
           </span>
           <h1 className="mt-4 text-2xl font-black leading-tight tracking-tight text-tesla-ink md:text-4xl">
-            테슬라 구매 질문 30
+            테슬라 구매 질문
             <span className="mt-2 block text-base font-normal text-tesla-ink70 md:text-xl">
-              살까 고민부터 중고차·FSD까지, 검색하는 순서대로
+              살까 고민부터 중고차까지, 실제로 궁금해지는 순서대로
             </span>
           </h1>
           <p className="mt-5 text-xs text-slate-400">
-            답변 페이지 {answerCount}개 · 계산기·비교 페이지 {externalCount}개 · 최종 갱신{" "}
+            답변 페이지 {answerCount}개 · 계산기·비교 페이지 {externalCount}개 · 수정{" "}
             {ANSWERS_UPDATED_AT}
           </p>
         </div>

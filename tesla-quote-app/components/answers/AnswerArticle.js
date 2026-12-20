@@ -195,9 +195,11 @@ export default function AnswerArticle({
 
       {/* 여정 이동 */}
       <section className="rounded-2xl border border-tesla-line bg-white p-6 md:p-8">
-        <h2 className="text-lg font-black tracking-tight text-tesla-ink md:text-xl">
-          다음으로 많이 확인하는 내용
-        </h2>
+        {nextStop ? (
+          <h2 className="text-lg font-black tracking-tight text-tesla-ink md:text-xl">
+            다음으로 많이 확인하는 내용
+          </h2>
+        ) : null}
         {nextStop ? (
           <Link
             href={nextStop.href}

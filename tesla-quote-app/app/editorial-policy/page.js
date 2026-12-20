@@ -33,9 +33,9 @@ export default function EditorialPolicyPage() {
             <section>
               <h2 className="text-2xl font-bold text-gray-800 mb-4">작성 및 책임 주체</h2>
               <p className="text-gray-700 leading-relaxed">
-                운영자 <strong>jans</strong>가 가이드와 답변의 주제를 선정하고 최종 내용을 검수합니다.
+                운영자 <strong>jans</strong>가 가이드와 답변의 주제를 선정하고 내용에 책임을 집니다.
                 자동차 제조사·판매사·금융사로부터 작성 지시를 받지 않으며, 광고 게재 여부와 관계없이
-                같은 출처·검수 기준을 적용합니다. 글 하단에는 최종 검수일과 대조한 공식·공공 출처 수를 표시합니다.
+                같은 출처·검수 기준을 적용합니다. 운영자가 직접 검수한 글에만 하단에 검수일을 표시합니다. 검수일이 없는 글은 아직 직접 검수를 마치지 않은 글입니다.
               </p>
             </section>
 
@@ -68,7 +68,7 @@ export default function EditorialPolicyPage() {
                 <li>공식 1차 자료에서 가격, 지원 자격, 기한과 예외 조건을 확인합니다.</li>
                 <li>공식 수치와 사이트의 계산 예시를 구분하고, 계산식·가정·한계를 함께 적습니다.</li>
                 <li>출처 링크, 숫자, 단정 표현, 관련 페이지 연결을 자동 검사합니다.</li>
-                <li>운영자 jans가 원문과 최종 화면을 직접 대조한 뒤 공개합니다.</li>
+                <li>운영자 jans가 원문과 최종 화면을 직접 대조한 글에 검수일을 표시합니다. 자동화 도구로 만든 새 글은 이 검수를 마치기 전까지 공개하지 않습니다.</li>
               </ol>
             </section>
 
@@ -121,7 +121,7 @@ export default function EditorialPolicyPage() {
                 </li>
                 <li className="flex items-start">
                   <span className="mr-2">•</span>
-                  <span><strong>자동화 사용 공개</strong> — 검색 질문 분류와 초안 구조화에 AI·자동화 도구를 보조적으로 사용합니다. 도구가 작성·검수 책임을 대신하지 않으며, 공식 1차 출처, 수치, 조건, 과장 표현, 내부링크를 검사한 뒤 운영자가 최종 확인합니다.</span>
+                  <span><strong>자동화 사용 공개</strong> — 검색 질문 분류와 초안 구조화에 AI·자동화 도구를 보조적으로 사용합니다. 도구가 작성·검수 책임을 대신하지 않습니다. 자동 검사는 출처 링크, 과장 표현, 내부 링크를 확인하는 보조 수단이며 사람의 검수로 표시하지 않습니다.</span>
                 </li>
                 <li className="flex items-start">
                   <span className="mr-2">•</span>
@@ -138,7 +138,7 @@ export default function EditorialPolicyPage() {
               <h2 className="text-2xl font-bold text-gray-800 mb-4">정정 및 이의 제기</h2>
               <p className="text-gray-700 leading-relaxed mb-3">
                 출처와 다른 수치, 오래된 조건, 계산 오류가 확인되면 영향을 받는 계산기와 관련 글을 함께 점검합니다.
-                오류 제보는 영업일 기준 3일 이내에 검토하며, 수정이 필요한 글은 내용을 고치고 최종 검수일을 갱신합니다.
+                오류 제보는 영업일 기준 3일 이내에 검토하며, 수정이 필요한 글은 내용을 고치고 수정일을 갱신합니다.
               </p>
               <p className="text-gray-600 text-sm">
                 단순 문구 수정이 아니라 구매 판단에 영향을 주는 변경이면 출처를 다시 확인하고 계산 예시도 재검산합니다.

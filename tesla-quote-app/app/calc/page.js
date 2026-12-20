@@ -71,14 +71,14 @@ const FLOW = [
 
 const DECISION_GUIDES = [
   {
-    href: "/guides/tesla-monthly-payment-guide",
-    label: "월납입금 계산 전에 볼 금융 조건",
-    desc: "선수금·금리·기간이 월 부담과 총이자에 미치는 차이를 먼저 확인합니다.",
+    href: "/guides/tesla-affordability-salary-guide",
+    label: "월 잉여자금으로 정하는 구매 예산",
+    desc: "할부금에 충전비·보험료·자동차세를 더한 월 비용을 실수령액과 비교합니다.",
   },
   {
-    href: "/guides/tesla-ev-maintenance-cost",
-    label: "유지비에서 빠뜨리기 쉬운 항목",
-    desc: "보험·자동차세·타이어·충전비를 월 비용으로 바꾸는 기준을 봅니다.",
+    href: "/answers/tesla-maintenance-items",
+    label: "정비·소모품에서 빠뜨리기 쉬운 항목",
+    desc: "엔진오일 대신 무엇을 점검하고 교체하는지 유지비를 넣기 전에 확인합니다.",
   },
   {
     href: "/guides/tesla-subsidy-apply-guide",
@@ -86,8 +86,8 @@ const DECISION_GUIDES = [
     desc: "예상 보조금과 실제 지급액이 달라지는 자격·접수·출고 조건을 확인합니다.",
   },
   {
-    href: "/guides/apartment-charging-checklist",
-    label: "아파트 충전 환경 체크리스트",
+    href: "/answers/tesla-without-home-charger",
+    label: "집 충전기가 없을 때의 충전 환경",
     desc: "계산기에 단가를 넣기 전에 실제로 쓸 수 있는 충전 장소와 시간을 점검합니다.",
   },
 ];
@@ -243,7 +243,7 @@ export default function CalcIndexPage() {
               { href: "/compare/model-3-vs-model-y", label: "Model 3 vs Model Y" },
               { href: "/compare/rwd-vs-awd", label: "RWD vs AWD" },
               { href: "/subsidy/seoul", label: "서울 보조금" },
-              { href: "/subsidy/busan", label: "부산 보조금" },
+              { href: "/subsidy/jeju", label: "제주 보조금" },
               { href: "/data-sources", label: "데이터 출처" },
             ].map((l) => (
               <Link

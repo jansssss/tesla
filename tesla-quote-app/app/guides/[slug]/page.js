@@ -4,13 +4,13 @@ import {
   getAllGuides,
   getAllStaticGuides,
   getGuideBySlug,
-  isArchivedStaticSlug,
   GUIDES_SECTION_PUBLIC,
 } from "@/lib/guides";
-import { isArchivedSupabaseSlug } from "@/lib/archivedGuides";
-import { fetchGuideBySlug } from "@/lib/supabase-server";
+import { getHumanReviewedAt, getRetiredTarget, isListed, isRetired } from "@/lib/contentStatus";
+import { fetchAllGuidesMeta, fetchGuideBySlug } from "@/lib/supabase-server";
 import AdminEditButton from "@/components/AdminEditButton";
 import AuthorBio from "@/components/AuthorBio";
+import RetiredNotice from "@/components/RetiredNotice";
 import { calcCtaForCategory } from "@/lib/calcLinks";
 import { normalizeCategory } from "@/lib/categories";
 import { getAnswer } from "@/lib/answers";
@@ -19,16 +19,12 @@ import { getAnswer } from "@/lib/answers";
 const SITE_URL = "https://www.paytesla.kr";
 
 /**
- * 가이드 공개 여부 판단 (단일 기준).
- *  - 정적 guides.js 글: archived면 비공개(현재 전부 archived)
- *  - Supabase 글: status='published'만 공개. status 컬럼 부재(마이그레이션 전)면
- *    레거시(content_html 존재 - 차단목록)로 폴백.
+ * 글을 찾는다. 공개할 수 없는 글은 null.
+ *  - 정적 글: lib/contentStatus.js에 올라 있는 글만 getGuideBySlug가 돌려준다.
+ *  - Supabase 글: 공개(published)이면서 사람이 검수한(reviewed) 글만 fetchGuideBySlug가 돌려준다.
  */
-function isPublishedGuide(staticGuide, guide, slug) {
-  if (!guide) return false;
-  if (staticGuide) return !isArchivedStaticSlug(slug);
-  if (guide.status) return guide.status === "published";
-  return !!guide.contentHtml && !isArchivedSupabaseSlug(slug);
+async function findGuide(slug) {
+  return getGuideBySlug(slug) ?? (await fetchGuideBySlug(slug));
 }
 
 function formatDate(dateStr) {
@@ -61,46 +57,19 @@ function ChevronRight() {
 }
 
 export async function generateStaticParams() {
-  // 품질 감사를 통과한 정적 대표 글과 published Supabase 글을 함께 생성한다.
-  const staticParams = getAllStaticGuides().map((guide) => ({ slug: guide.slug }));
-  try {
-    const SUPABASE_URL = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
-    const SUPABASE_ANON_KEY = process.env.SUPABASE_ANON_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-    if (SUPABASE_URL && SUPABASE_ANON_KEY) {
-      const headers = { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` };
-      const base = `${SUPABASE_URL}/rest/v1/guides?select=slug&order=created_at.desc`;
-      const res = await fetch(`${base}&status=eq.published`, { headers });
-      if (res.ok) {
-        const rows = await res.json();
-        return Array.from(
-          new Set([...staticParams.map((item) => item.slug), ...rows.map((r) => r.slug)])
-        ).map((itemSlug) => ({ slug: itemSlug }));
-      }
-      // 폴백
-      const legacy = await fetch(`${base}&content_html=not.is.null`, { headers });
-      if (legacy.ok) {
-        const rows = await legacy.json();
-        const legacySlugs = rows
-          .filter((r) => !isArchivedSupabaseSlug(r.slug))
-          .map((r) => r.slug);
-        return Array.from(
-          new Set([...staticParams.map((item) => item.slug), ...legacySlugs])
-        ).map((itemSlug) => ({ slug: itemSlug }));
-      }
-    }
-  } catch {}
-
-  return staticParams;
+  const slugs = new Set([
+    ...getAllStaticGuides().map((guide) => guide.slug),
+    ...(await fetchAllGuidesMeta()).map((guide) => guide.slug),
+  ]);
+  return [...slugs].map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  const staticGuide = getGuideBySlug(slug);
-  const guide = staticGuide ?? await fetchGuideBySlug(slug);
+  const guide = await findGuide(slug);
 
-  // 공개 기준: status='published' 인 Supabase 글 + (정적 guides.js는 전부 archived).
-  // 그 외(draft/archived/자동생성)는 404+noindex.
-  if (!isPublishedGuide(staticGuide, guide, slug)) {
+  // 초안·미검수 글은 404 + noindex.
+  if (!guide) {
     return {
       title: "가이드를 찾을 수 없습니다 - 하우머치 테슬라",
       robots: { index: false, follow: false },
@@ -112,8 +81,8 @@ export async function generateMetadata({ params }) {
     title: `${guide.title} - 하우머치 테슬라`,
     description: guide.description,
     alternates: { canonical: canonicalUrl },
-    // 가이드 섹션 비노출 기간에는 개별 글도 색인하지 않는다(URL은 유지).
-    ...(GUIDES_SECTION_PUBLIC ? {} : { robots: { index: false, follow: false } }),
+    // 내린 글은 URL만 열어 두고 색인하지 않는다.
+    ...(GUIDES_SECTION_PUBLIC && !isRetired(`/guides/${slug}`) ? {} : { robots: { index: false, follow: true } }),
     openGraph: {
       title: guide.title,
       description: guide.description,
@@ -129,14 +98,11 @@ export async function generateMetadata({ params }) {
 
 export default async function GuideDetailPage({ params }) {
   const { slug } = await params;
-  const staticGuide = getGuideBySlug(slug);
-  const guide = staticGuide ?? await fetchGuideBySlug(slug);
-  const isColumn = guide?.format === "column";
+  const guide = await findGuide(slug);
+  if (!guide) notFound();
 
-  // 공개 기준: status='published'(Supabase) 또는 비-archived 정적 글만. 그 외 404.
-  if (!isPublishedGuide(staticGuide, guide, slug)) {
-    notFound();
-  }
+  const path = `/guides/${slug}`;
+  const isColumn = guide.format === "column";
 
   // 관련글: 공개 가이드(getAllGuides)만 — archived 글로는 링크하지 않는다.
   const allGuides = getAllGuides();
@@ -162,6 +128,7 @@ export default async function GuideDetailPage({ params }) {
   // 카테고리에 맞는 계산기로 연결하는 맥락 딥링크 CTA
   const calcCta = calcCtaForCategory(guide.category);
   const relatedAnswers = (guide.answerSlugs || [])
+    .filter((answerSlug) => isListed(`/answers/${answerSlug}`))
     .map((answerSlug) => getAnswer(answerSlug))
     .filter(Boolean)
     .slice(0, 3);
@@ -215,7 +182,10 @@ export default async function GuideDetailPage({ params }) {
             </div>
             <div className="mt-6 flex flex-wrap items-center gap-3 text-xs font-bold uppercase tracking-[0.22em] text-blue-200">
               <span className="rounded-full border border-white/20 bg-white/10 px-3 py-1">{normalizeCategory(guide.category)}</span>
-              <span className="text-blue-300">{formatDate(guide.updatedAt)}</span>
+              {guide.publishedAt ? <span className="text-blue-300">발행 {formatDate(guide.publishedAt)}</span> : null}
+              {guide.updatedAt && guide.updatedAt !== guide.publishedAt ? (
+                <span className="text-blue-300">수정 {formatDate(guide.updatedAt)}</span>
+              ) : null}
               <span className="text-blue-300">{guide.readTime}</span>
             </div>
             <h1 className="mt-6 text-3xl font-black leading-tight tracking-tight md:text-5xl">
@@ -227,6 +197,7 @@ export default async function GuideDetailPage({ params }) {
           </header>
 
           <div className="grid gap-8 px-6 py-8 md:px-10 md:py-10">
+            {isRetired(path) ? <RetiredNotice to={getRetiredTarget(path)} /> : null}
             {guide.readerNeed && !isColumn ? (
               <section className="rounded-2xl border border-slate-200 bg-slate-50 p-5 md:p-6" aria-labelledby="reader-need-title">
                 <div className="grid gap-5 md:grid-cols-[1.4fr_0.6fr] md:items-start">
@@ -396,9 +367,6 @@ export default async function GuideDetailPage({ params }) {
                       >
                         {source.name}
                       </a>
-                      {source.accessedAt ? (
-                        <span className="text-slate-400">({formatDate(source.accessedAt)} 기준)</span>
-                      ) : null}
                     </li>
                   ))}
                 </ul>
@@ -425,7 +393,7 @@ export default async function GuideDetailPage({ params }) {
         </article>
 
         <AuthorBio
-          reviewedAt={guide.updatedAt}
+          reviewedAt={getHumanReviewedAt(path) ?? guide.reviewedAt}
           sourceCount={(guide.sources || []).length}
         />
 

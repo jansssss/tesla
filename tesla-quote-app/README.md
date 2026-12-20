@@ -74,7 +74,8 @@ for(const k of [...new Set([...Object.keys(a),...Object.keys(b)])].sort())consol
 - 2026-11-25: `Model 3 Premium Long Range RWD(5999만원)` 지방비 0원 10곳(영월·철원·양양·보령·청양·전주·정읍·무주·임실·봉화). 같은 지역의 가격 표기 없는 항목에는 지방비가 있어, 신규 항목에 지자체 금액이 아직 입력되지 않은 것으로 추정.
 
 ### 6. 하드코딩된 금액 점검
-가이드 본문(`lib/guides.js`)에는 보조금 수치가 직접 적힌 표·문장이 있다. 국고가 바뀐 트림의 금액으로 검색해 함께 고친다.
+구매 예산·신차와 중고 비교 글의 금액은 `lib/priceGuides.js`가 차량 데이터와 CSV에서 읽어 만들므로 따로 고치지 않는다.
+나머지 가이드 본문(`lib/guides.js`)에는 보조금 수치가 직접 적힌 표·문장이 있다. 국고가 바뀐 트림의 금액으로 검색해 함께 고친다.
 ```bash
 cd ../tesla-quote-app
 grep -n "<이전 금액>만" lib/guides.js
@@ -127,3 +128,17 @@ git push
 5. Deploy
 
 배포 시에도 `npm run build` 안에서 `npm run prepare:data`가 먼저 실행됩니다.
+
+## 글 공개와 검수 표시
+
+가이드·답변의 공개 상태는 `lib/contentStatus.js` 한 곳에서 정한다.
+
+- 글을 직접 읽고 출처·수치를 대조했으면 `AWAITING_REVIEW`에서 그 경로를 지우고 `HUMAN_REVIEWED`에 검수한 날짜와 함께 적는다. 검수일은 이 목록에 있는 글에만 표시된다.
+- 새 글은 검수를 마친 뒤 `HUMAN_REVIEWED`에 추가해야 공개된다. 어느 목록에도 없으면 404다.
+- 글을 내릴 때는 `RETIRED_CONTENT`로 옮긴다. URL은 noindex로 열리고 목록·사이트맵·내부 링크에서 빠진다.
+
+가이드 생성 파이프라인(`python -m scripts.main`)은 초안만 만든다. Supabase 글은 관리자 화면에서 검수 확인란을 켠 경우에만 공개되며, 이 기능을 쓰려면 `supabase/migration-reviewed.sql`을 먼저 실행해야 한다.
+
+```bash
+python -m unittest discover -s scripts/tests -t .   # 파이프라인이 초안만 저장하는지 확인
+```

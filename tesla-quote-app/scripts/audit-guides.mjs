@@ -1,5 +1,6 @@
 import { getAllGuides } from "../lib/guides.js";
 import { MERGED_REDIRECTS } from "../lib/mergedGuides.js";
+import { AWAITING_REVIEW, HUMAN_REVIEWED, RETIRED_CONTENT, isListed, isRetired } from "../lib/contentStatus.js";
 
 const guides = getAllGuides();
 const slugs = new Set(guides.map((guide) => guide.slug));
@@ -34,10 +35,7 @@ const HYPE_PATTERN = /(완벽\s*가이드|완전\s*정리|무조건|반드시\s*
 const FAKE_EXPERIENCE_PATTERN = /(제가\s*(직접|타보|구매)|저는\s*(직접|구매|운전)|타면서\s*느꼈|솔직히\s*말하면)/;
 const FLAGSHIP_ANALYSIS_SLUGS = new Set([
   "tesla-purchase-process-for-beginners",
-  "tesla-monthly-payment-guide",
-  "tesla-3year-cost",
   "tesla-subsidy-apply-guide",
-  "apartment-charging-checklist",
 ]);
 
 function articleText(guide) {
@@ -63,8 +61,10 @@ function fail(slug, message) {
   errors.push(`${slug}: ${message}`);
 }
 
-if (guides.length < 30) {
-  errors.push(`공개 대표 글은 최소 30편이어야 합니다. 현재 ${guides.length}편입니다.`);
+// contentStatus.js에 올린 가이드가 실제로 모두 있는지 확인한다(오타·누락 방지).
+for (const path of [...AWAITING_REVIEW, ...Object.keys(HUMAN_REVIEWED)]) {
+  const slug = path.match(/^\/guides\/(.+)$/)?.[1];
+  if (slug && !slugs.has(slug)) errors.push(`공개 목록에 있지만 글이 없습니다: ${path}`);
 }
 
 if (slugs.size !== guides.length) {
@@ -131,12 +131,10 @@ const redirectSources = new Set();
 for (const redirect of MERGED_REDIRECTS) {
   if (redirectSources.has(redirect.from)) errors.push(`리다이렉트 출발 slug 중복: ${redirect.from}`);
   redirectSources.add(redirect.from);
-  if (!slugs.has(redirect.to)) errors.push(`리다이렉트 목적지가 공개 대표 글이 아닙니다: ${redirect.to}`);
+  if (/^\/(guides|answers)\//.test(redirect.to) ? !isListed(redirect.to) : isRetired(redirect.to)) {
+    errors.push(`리다이렉트 목적지가 공개 중인 페이지가 아닙니다: ${redirect.to}`);
+  }
   if (slugs.has(redirect.from)) errors.push(`공개 대표 글을 다시 리다이렉트하고 있습니다: ${redirect.from}`);
-}
-
-if (MERGED_REDIRECTS.length !== 27) {
-  errors.push(`통합 대상은 27개여야 합니다. 현재 ${MERGED_REDIRECTS.length}개입니다.`);
 }
 
 const titleWords = new Map();
@@ -152,7 +150,7 @@ if (errors.length) {
   process.exit(1);
 }
 
-console.log(`[content:audit] 통과: 대표 글 ${guides.length}편, 통합 리다이렉트 ${MERGED_REDIRECTS.length}개`);
+console.log(`[content:audit] 통과: 공개 가이드 ${guides.length}편, 내린 글 ${RETIRED_CONTENT.length}편, 통합 리다이렉트 ${MERGED_REDIRECTS.length}개`);
 if (warnings.length) {
   console.log(`[content:audit] 참고 ${warnings.length}건`);
   for (const warning of warnings) console.log(`- ${warning}`);
