@@ -1,180 +1,121 @@
-import Link from '@/components/AppLink';
+import { ArticleBody, DataHeader, Section, SOURCE_URL, TextLink, TextTable, dateKo } from "@/components/data/DataPageParts";
+import { ACQ_TAX_SOURCES } from "@/lib/acquisitionTax";
+import { FUEL_PRICE, PUBLIC_CHARGE_RATES } from "@/lib/calcExtra";
+import { SNAPSHOTS } from "@/lib/subsidyHistory";
+import { VEHICLE_DATA_VERIFIED_AT } from "@/lib/vehicleData";
+import statusData from "@/data/subsidy-status.json";
+
+const STATUS_CHECKED_AT = Object.values(statusData.regions).map((r) => r.checkedAt).sort().at(-1);
+const shortDate = (iso) => `${Number(iso.slice(5, 7))}월 ${Number(iso.slice(8))}일`;
 
 export const metadata = {
-  title: '콘텐츠 정책',
-  description: '하우머치 테슬라의 정보 출처, 업데이트 방침, 콘텐츠 신뢰도 기준을 안내합니다.',
-  alternates: { canonical: 'https://www.paytesla.kr/editorial-policy' },
+  title: "콘텐츠 정책",
+  description: "하우머치 테슬라가 근거로 쓰는 자료, 글을 공개하기 전에 확인하는 것, 작성일·수정일·검수일의 뜻, 자료를 다시 모으는 때와 오류를 고치는 절차입니다.",
+  alternates: { canonical: "https://www.paytesla.kr/editorial-policy" },
 };
 
 export default function EditorialPolicyPage() {
   return (
-    <main className="min-h-screen bg-gray-50 py-12">
-      <div className="max-w-4xl mx-auto px-4">
-        <div className="mb-8">
-          <Link href="/" className="text-red-600 hover:text-red-700 text-sm font-medium">
-            ← 홈으로 돌아가기
-          </Link>
-        </div>
+    <main className="page bg-tesla-mist/40">
+      <DataHeader title="콘텐츠 정책">
+        <p>
+          차값과 보조금은 몇 만원만 틀려도 구매 예산이 어긋납니다. 그래서 금액마다 어디에서 가져왔는지, 언제 확인했는지를 적고, 확인하지 못한
+          것은 비워 둡니다.
+        </p>
+      </DataHeader>
 
-        <article className="bg-white rounded-lg shadow-md p-8 md:p-12">
-          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">콘텐츠 정책</h1>
+      <ArticleBody>
+        <Section id="responsibility" title="누가 쓰고 책임지나">
+          <p>
+            운영자 <strong className="text-tesla-ink">jans</strong>가 주제를 정하고 내용에 책임을 집니다. 자동차 제조사, 판매사, 금융사의 요청을 받아
+            글을 쓰지 않습니다. 광고를 싣더라도 계산 결과와 글의 결론은 바꾸지 않습니다. 운영자가 어떤 사람인지는{" "}
+            <TextLink href="/about">사이트 소개</TextLink>에 있습니다.
+          </p>
+          <p>
+            이 사이트는 Tesla, Inc. 및 테슬라코리아와 무관한 독립 정보 사이트입니다.
+          </p>
+        </Section>
 
-          <div className="prose prose-lg max-w-none space-y-8">
+        <Section id="sources" title="무엇을 근거로 쓰나">
+          <TextTable
+            caption="항목별 근거 자료와 마지막 확인일"
+            head={["항목", "근거", "마지막 확인"]}
+            rows={[
+              ["국비·지방비", <TextLink key="a" href={SOURCE_URL} external>무공해차 통합누리집 지자체 차종별 보조금</TextLink>, dateKo(SNAPSHOTS.at(-1).date)],
+              ["접수·마감 여부", "시청 공고 원문을 확인한 지역만 표시", dateKo(STATUS_CHECKED_AT)],
+              ["출고가·주행거리", <TextLink key="b" href="https://www.tesla.com/ko_kr" external>테슬라 코리아 공식 홈페이지</TextLink>, dateKo(VEHICLE_DATA_VERIFIED_AT)],
+              ["취득세·자동차세", <TextLink key="c" href={ACQ_TAX_SOURCES[1].url} external>국가법령정보센터의 지방세 관련 법령</TextLink>, "2026년 12월 17일"],
+              ["충전 단가", "기후에너지환경부 공공충전요금", dateKo(PUBLIC_CHARGE_RATES.checkedAt)],
+              ["휘발유 단가", "한국석유공사 오피넷 전국 평균", dateKo(FUEL_PRICE.checkedAt)],
+            ]}
+          />
+          <p>
+            정부 발표를 언론 보도로 확인한 경우에는 보도를 출처로 적습니다. 커뮤니티 후기나 블로그 글은 금액의 근거로 쓰지 않습니다.
+          </p>
+        </Section>
 
-            <section>
-              <h2 className="text-2xl font-bold text-gray-800 mb-4">정보 제공 목적</h2>
-              <p className="text-gray-700 leading-relaxed">
-                하우머치 테슬라는 한국에서 테슬라 전기차 구매를 고려하는 소비자에게
-                보조금·세제 혜택·지역별 실구매가를 정확하게 안내하기 위해 운영합니다.
-                복잡한 보조금 구조를 계산기와 가이드로 쉽게 이해할 수 있도록 돕는 것이 목표입니다.
-              </p>
-            </section>
+        <Section id="process" title="글을 공개하기 전에 하는 일">
+          <ol className="list-decimal space-y-2 pl-5">
+            <li>구매자가 결정해야 할 질문 하나를 정합니다. 이미 답한 글이나 계산기가 있으면 새로 쓰지 않고 그쪽을 고칩니다.</li>
+            <li>법령, 정부 안내, 지자체 공고, 제조사 페이지에서 조건과 예외를 확인합니다.</li>
+            <li>금액은 사이트의 보조금 자료와 계산식으로 만들고, 어떤 조건으로 계산했는지 함께 적습니다.</li>
+            <li>출처 링크가 있는지, 내부 링크가 깨지지 않았는지, 과장된 표현이 없는지 프로그램으로 검사합니다.</li>
+            <li>운영자가 화면에 나온 글을 처음부터 끝까지 읽고 출처와 대조합니다. 이 단계를 마친 글에 검수일을 적습니다.</li>
+          </ol>
+          <p>
+            초안을 만들 때 AI 도구를 씁니다. 4번의 자동 검사는 사람의 검수로 치지 않으며, 자동화 도구로 만든 새 글은 5번을 마치기 전까지 공개하지
+            않습니다.
+          </p>
+        </Section>
 
-            <section>
-              <h2 className="text-2xl font-bold text-gray-800 mb-4">작성 및 책임 주체</h2>
-              <p className="text-gray-700 leading-relaxed">
-                운영자 <strong>jans</strong>가 가이드와 답변의 주제를 선정하고 내용에 책임을 집니다.
-                자동차 제조사·판매사·금융사로부터 작성 지시를 받지 않으며, 광고 게재 여부와 관계없이
-                같은 출처·검수 기준을 적용합니다. 운영자가 직접 검수한 글에만 하단에 검수일을 표시합니다. 검수일이 없는 글은 아직 직접 검수를 마치지 않은 글입니다.
-              </p>
-            </section>
+        <Section id="dates" title="글에 적힌 날짜의 뜻">
+          <TextTable
+            caption="작성일, 수정일, 검수일의 뜻"
+            head={["날짜", "뜻"]}
+            rows={[
+              ["작성일", "글을 처음 공개한 날입니다. 나중에 고쳐도 바꾸지 않습니다."],
+              ["수정일", "내용이나 금액 기준을 마지막으로 고친 날입니다."],
+              ["검수일", "운영자가 직접 읽고 출처와 대조한 날입니다. 검수일이 없는 글은 아직 직접 검수를 마치지 않은 글입니다."],
+            ]}
+          />
+        </Section>
 
-            <section>
-              <h2 className="text-2xl font-bold text-gray-800 mb-4">정보 출처</h2>
-              <ul className="space-y-3 text-gray-700">
-                <li className="flex items-start">
-                  <span className="text-red-600 mr-2 mt-1">✓</span>
-                  <span><strong>무공해차 통합누리집</strong> — 환경부 공식 사이트의 보조금 공고문을 기준으로 데이터를 수집합니다.</span>
-                </li>
-                <li className="flex items-start">
-                  <span className="text-red-600 mr-2 mt-1">✓</span>
-                  <span><strong>지자체 공고문</strong> — 각 시·도·군·구의 전기차 보조금 공고문을 직접 확인하여 반영합니다.</span>
-                </li>
-                <li className="flex items-start">
-                  <span className="text-red-600 mr-2 mt-1">✓</span>
-                  <span><strong>환경부 고시</strong> — 국비 보조금 단가 및 지원 기준은 환경부 고시를 따릅니다.</span>
-                </li>
-                <li className="flex items-start">
-                  <span className="text-red-600 mr-2 mt-1">✓</span>
-                  <span><strong>테슬라 공식 차량 가격</strong> — 차량 기본 가격은 테슬라 공식 사이트의 공개 가격을 사용합니다.</span>
-                </li>
-              </ul>
-            </section>
+        <Section id="update" title="자료를 다시 모으는 때">
+          <p>
+            2026년에는 보조금 자료를 {SNAPSHOTS.length}번 모았습니다({SNAPSHOTS.map((s) => shortDate(s.date)).join(", ")}). 모을 때마다 지난 자료와 비교해{" "}
+            <TextLink href="/subsidy/changes">변경 이력</TextLink>에 남깁니다.
+          </p>
+          <ul className="list-disc space-y-2 pl-5">
+            <li>연초에 새해 업무처리지침이 나오고 지자체 금액이 올라올 때</li>
+            <li>추가경정예산이나 하반기 공고로 금액과 물량이 바뀔 때</li>
+            <li>테슬라가 판매가나 트림을 바꿀 때</li>
+            <li>방문자가 공고와 다른 금액을 알려 줄 때</li>
+          </ul>
+          <p>표와 계산기에는 자료를 모은 날짜가 함께 나옵니다. 날짜가 오래됐다면 누리집 금액을 먼저 믿으세요.</p>
+        </Section>
 
-            <section>
-              <h2 className="text-2xl font-bold text-gray-800 mb-4">작성·검수 절차</h2>
-              <ol className="space-y-3 text-gray-700 list-decimal pl-6">
-                <li>검색 질문이 실제 구매 결정의 어느 단계에 필요한지 정의합니다.</li>
-                <li>공식 1차 자료에서 가격, 지원 자격, 기한과 예외 조건을 확인합니다.</li>
-                <li>공식 수치와 사이트의 계산 예시를 구분하고, 계산식·가정·한계를 함께 적습니다.</li>
-                <li>출처 링크, 숫자, 단정 표현, 관련 페이지 연결을 자동 검사합니다.</li>
-                <li>운영자 jans가 원문과 최종 화면을 직접 대조한 글에 검수일을 표시합니다. 자동화 도구로 만든 새 글은 이 검수를 마치기 전까지 공개하지 않습니다.</li>
-              </ol>
-            </section>
+        <Section id="never" title="하지 않는 것">
+          <ul className="list-disc space-y-2 pl-5">
+            <li>공식 발표 전의 보조금이나 차값을 예상해서 적지 않습니다.</li>
+            <li>겪지 않은 일을 사용 후기처럼 쓰지 않습니다. 운영자가 겪은 일은 사이트 소개에 따로 적습니다.</li>
+            <li>확인하지 못한 지역의 금액이나 접수 상태를 짐작해서 채우지 않습니다.</li>
+            <li>내용이 낡았거나 다른 글과 겹치는 글을 그대로 두지 않습니다. 검색과 목록에서 내리고, 같은 질문에 답하는 페이지로 안내합니다.</li>
+          </ul>
+        </Section>
 
-            <section>
-              <h2 className="text-2xl font-bold text-gray-800 mb-4">업데이트 방침</h2>
-              <p className="text-gray-700 leading-relaxed mb-4">
-                전기차 보조금 정책은 연도별·지역별로 수시 변경될 수 있습니다. 다음 기준으로 정보를 최신화합니다.
-              </p>
-              <ul className="space-y-3 text-gray-700">
-                <li className="flex items-start">
-                  <span className="mr-2">•</span>
-                  <span><strong>연간 보조금 공고</strong> — 매년 초 환경부 및 지자체 공고 확인 후 즉시 반영</span>
-                </li>
-                <li className="flex items-start">
-                  <span className="mr-2">•</span>
-                  <span><strong>예산 소진·추경</strong> — 중간 변경 공고 발표 시 확인 후 가능한 빨리 업데이트</span>
-                </li>
-                <li className="flex items-start">
-                  <span className="mr-2">•</span>
-                  <span><strong>차량 가격 변동</strong> — 테슬라 공식 가격 변경 시 반영</span>
-                </li>
-                <li className="flex items-start">
-                  <span className="mr-2">•</span>
-                  <span><strong>오류 신고</strong> — 사용자 신고 오류는 영업일 기준 3일 이내 검토</span>
-                </li>
-              </ul>
-              <p className="text-gray-600 text-sm mt-4">
-                각 계산기 페이지 하단에 데이터 기준일이 표시되어 있습니다.
-              </p>
-            </section>
-
-            <section>
-              <h2 className="text-2xl font-bold text-gray-800 mb-4">콘텐츠 작성 기준</h2>
-              <ul className="space-y-3 text-gray-700">
-                <li className="flex items-start">
-                  <span className="mr-2">•</span>
-                  <span><strong>공식 자료 우선</strong> — 추정치나 비공식 정보는 사용하지 않습니다.</span>
-                </li>
-                <li className="flex items-start">
-                  <span className="mr-2">•</span>
-                  <span><strong>예측·전망 배제</strong> — 공식 공고 전 예상 보조금이나 가격 전망은 제공하지 않으며, 공식 발표 후 이전 기준과의 변경점만 분석합니다.</span>
-                </li>
-                <li className="flex items-start">
-                  <span className="mr-2">•</span>
-                  <span><strong>지역별 차이 명시</strong> — 지자체 보조금은 지역마다 다르므로 반드시 지역을 선택하여 확인하도록 안내합니다.</span>
-                </li>
-                <li className="flex items-start">
-                  <span className="mr-2">•</span>
-                  <span><strong>광고와 정보 분리</strong> — 광고 게재 여부가 계산 결과나 가이드 내용에 영향을 주지 않습니다.</span>
-                </li>
-                <li className="flex items-start">
-                  <span className="mr-2">•</span>
-                  <span><strong>자동화 사용 공개</strong> — 검색 질문 분류와 초안 구조화에 AI·자동화 도구를 보조적으로 사용합니다. 도구가 작성·검수 책임을 대신하지 않습니다. 자동 검사는 출처 링크, 과장 표현, 내부 링크를 확인하는 보조 수단이며 사람의 검수로 표시하지 않습니다.</span>
-                </li>
-                <li className="flex items-start">
-                  <span className="mr-2">•</span>
-                  <span><strong>가상 경험 금지</strong> — 확인할 수 없는 1인칭 사용 후기나 소유 경험을 만들지 않습니다. 경험이 아닌 자료 분석 글은 조건과 출처를 중심으로 작성합니다.</span>
-                </li>
-                <li className="flex items-start">
-                  <span className="mr-2">•</span>
-                  <span><strong>독립 운영</strong> — 이 사이트는 테슬라(Tesla, Inc.)와 공식적인 관계가 없는 독립 정보 제공 사이트입니다.</span>
-                </li>
-              </ul>
-            </section>
-
-            <section>
-              <h2 className="text-2xl font-bold text-gray-800 mb-4">정정 및 이의 제기</h2>
-              <p className="text-gray-700 leading-relaxed mb-3">
-                출처와 다른 수치, 오래된 조건, 계산 오류가 확인되면 영향을 받는 계산기와 관련 글을 함께 점검합니다.
-                오류 제보는 영업일 기준 3일 이내에 검토하며, 수정이 필요한 글은 내용을 고치고 수정일을 갱신합니다.
-              </p>
-              <p className="text-gray-600 text-sm">
-                단순 문구 수정이 아니라 구매 판단에 영향을 주는 변경이면 출처를 다시 확인하고 계산 예시도 재검산합니다.
-              </p>
-            </section>
-
-            <section className="bg-red-50 border border-red-100 p-6 rounded-lg">
-              <h2 className="text-2xl font-bold text-red-900 mb-4">면책 사항</h2>
-              <p className="text-red-800 leading-relaxed">
-                본 사이트에서 제공하는 모든 계산 결과와 보조금 정보는 <strong>참고용</strong>입니다.
-                실제 보조금 수령 금액은 지자체 예산 상황, 접수 시점, 신청 자격에 따라 달라질 수 있습니다.
-                최종 구매 결정 전 반드시 <strong>무공해차 통합누리집</strong>과 해당 지자체 공고문을 확인하세요.
-              </p>
-              <p className="mt-3">
-                <Link href="/disclaimer" className="text-red-700 font-medium hover:underline">
-                  자세한 면책조항 보기 →
-                </Link>
-              </p>
-            </section>
-
-            <section className="bg-gray-50 p-6 rounded-lg">
-              <h2 className="text-2xl font-bold text-gray-800 mb-3">오류 신고 및 문의</h2>
-              <p className="text-gray-700 leading-relaxed">
-                보조금 데이터 오류, 계산 오류, 콘텐츠 개선 제안은 아래로 문의하세요.
-              </p>
-              <p className="mt-3 text-gray-700">
-                이메일:{' '}
-                <a href="mailto:goooods@naver.com" className="text-red-600 hover:underline">
-                  goooods@naver.com
-                </a>
-              </p>
-            </section>
-
-          </div>
-        </article>
-      </div>
+        <Section id="corrections" title="틀린 내용을 고치는 절차">
+          <p>
+            <a href="mailto:goooods@naver.com" className="font-semibold text-tesla-blue underline underline-offset-4 hover:text-tesla-blueDark">
+              goooods@naver.com
+            </a>
+            으로 알려 주시면 영업일 기준 3일 안에 출처와 대조합니다. 틀렸다면 그 금액을 쓰는 계산기와 글을 함께 고치고 수정일을 바꿉니다.
+          </p>
+          <p>
+            계산 결과는 참고용입니다. 실제 보조금은 예산과 신청 자격, 접수 시점에 따라 달라지므로 계약 전에 무공해차 통합누리집과 지자체 공고를
+            확인하세요. 책임의 범위는 <TextLink href="/disclaimer">면책조항</TextLink>에 있습니다.
+          </p>
+        </Section>
+      </ArticleBody>
     </main>
   );
 }

@@ -202,7 +202,7 @@ export const newVsUsedSections = [
 // 내린 글이 아직 열려 있는 동안 쓰는 표
 // ─────────────────────────────────────────────
 export const modelYTrimTable = {
-  headers: ["트림", "출고가", "보조금(서울)", "차감 예상가", "주행거리(환경부 복합)"],
+  headers: ["트림", "출고가", "보조금(서울)", "차감 예상가", "주행거리(복합 인증)"],
   rows: [my, myLr, myL].map((t) => [...priceRow(t), `${t.rangeKm}km`]),
 };
 export const modelYTrimGap = {

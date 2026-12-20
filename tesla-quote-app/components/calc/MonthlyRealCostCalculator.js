@@ -92,7 +92,7 @@ export default function MonthlyRealCostCalculator({ dataDate, defaultSubsidy = 0
             </select>
           </div>
           <Field label="할부 금리 (%)" value={v.rate} onChange={set("rate")} suffix="%" min={0} step="0.1"
-            note="정확한 금리는 금융사·딜러에서 확인하세요." />
+            note="금융사에서 받은 승인 금리로 바꿔 넣으세요." />
         </div>
       </div>
 
@@ -145,7 +145,7 @@ export default function MonthlyRealCostCalculator({ dataDate, defaultSubsidy = 0
             보조금은 지역에 따라 다릅니다 — <Link href="/subsidy" className="text-blue-600 underline">보조금 계산기</Link>에서 지역 선택 후 확인하세요.
           </p>
           {dataDate && (
-            <p className="text-[11px] text-slate-400">데이터 기준일: {dataDate}. 결과는 참고용이며 실제 조건은 딜러·금융사에서 확인하세요.</p>
+            <p className="text-[11px] text-slate-400">데이터 기준일: {dataDate}. 결과는 참고용이며 실제 조건은 금융사와 보험사에서 확인하세요.</p>
           )}
         </div>
       </div>

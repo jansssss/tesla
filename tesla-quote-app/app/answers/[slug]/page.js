@@ -138,7 +138,7 @@ export default async function AnswerPage({ params }) {
               </span>
             ) : null}
             <span className="text-[11px] text-slate-400">
-              발행 {ANSWERS_PUBLISHED_AT} · 수정 {updatedAt}
+              작성 {ANSWERS_PUBLISHED_AT} · 수정 {updatedAt}
             </span>
           </div>
           <h1 className="text-2xl font-black leading-snug tracking-tight text-tesla-ink md:text-3xl">

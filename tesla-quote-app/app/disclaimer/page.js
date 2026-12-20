@@ -67,7 +67,7 @@ export default function DisclaimerPage() {
               <ul className="space-y-2 text-gray-700">
                 <li className="flex items-start">
                   <span className="mr-2">•</span>
-                  <span>환경부 및 각 지방자치단체가 공개한 전기차 보조금 정책</span>
+                  <span>기후에너지환경부 및 각 지방자치단체가 공개한 전기차 보조금 정책</span>
                 </li>
                 <li className="flex items-start">
                   <span className="mr-2">•</span>

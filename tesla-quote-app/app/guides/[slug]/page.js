@@ -182,7 +182,7 @@ export default async function GuideDetailPage({ params }) {
             </div>
             <div className="mt-6 flex flex-wrap items-center gap-3 text-xs font-bold uppercase tracking-[0.22em] text-blue-200">
               <span className="rounded-full border border-white/20 bg-white/10 px-3 py-1">{normalizeCategory(guide.category)}</span>
-              {guide.publishedAt ? <span className="text-blue-300">발행 {formatDate(guide.publishedAt)}</span> : null}
+              {guide.publishedAt ? <span className="text-blue-300">작성 {formatDate(guide.publishedAt)}</span> : null}
               {guide.updatedAt && guide.updatedAt !== guide.publishedAt ? (
                 <span className="text-blue-300">수정 {formatDate(guide.updatedAt)}</span>
               ) : null}

@@ -144,7 +144,7 @@ export default async function RegionSubsidyPage({ params }) {
             </div>
             <div className="flex gap-2">
               <dt className="w-28 shrink-0 font-semibold text-slate-500">국고보조금 출처</dt>
-              <dd>환경부 무공해차 통합누리집</dd>
+              <dd>무공해차 통합누리집(기후에너지환경부)</dd>
             </div>
             <div className="flex gap-2">
               <dt className="w-28 shrink-0 font-semibold text-slate-500">지방보조금 출처</dt>

@@ -118,7 +118,7 @@ const SECTIONS = [
             `+${myL.seats - myLr.seats}석`,
           ],
         ],
-        note: `가격·주행거리·가속은 테슬라 공식 홈페이지 기준, 확인일 ${VEHICLE_DATA_VERIFIED_AT}. 주행거리는 환경부 복합 인증 기준입니다. Model Y L은 2026년 4월 국내 출시된 3열 ${myL.seats}인승(2+2+2) 구성입니다. 적재 용량은 아래 표에 좌석 구성별로 정리했습니다.`,
+        note: `가격·주행거리·가속은 테슬라 공식 홈페이지 기준, 확인일 ${VEHICLE_DATA_VERIFIED_AT}. 주행거리는 국내 복합 인증 기준입니다. Model Y L은 2026년 4월 국내 출시된 3열 ${myL.seats}인승(2+2+2) 구성입니다. 적재 용량은 아래 표에 좌석 구성별로 정리했습니다.`,
       },
     ],
   },
@@ -305,7 +305,7 @@ export default function ModelYLPage() {
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {[
               { label: "출고가", value: formatWon(myL.priceKrw), sub: "보조금 적용 전" },
-              { label: "주행거리", value: `${myL.rangeKm} km`, sub: "환경부 복합 인증" },
+              { label: "주행거리", value: `${myL.rangeKm} km`, sub: "국내 복합 인증" },
               { label: "0→100 km/h", value: `${myL.zeroToHundred} 초`, sub: "공식 사양" },
               { label: "구동 방식", value: myL.driveType, sub: "사륜 구동" },
             ].map((s) => (

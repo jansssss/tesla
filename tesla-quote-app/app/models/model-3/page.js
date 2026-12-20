@@ -22,7 +22,7 @@ const M3_SECTIONS = [
           [_lr.trim, _won(_lr.priceKrw), `${_lr.rangeKm}km`, `${_lr.zeroToHundred}초`, "긴 주행거리 — 장거리·충전 불편 해소"],
           [_perf.trim, _won(_perf.priceKrw), `${_perf.rangeKm}km`, `${_perf.zeroToHundred}초`, "가속 성능과 AWD"],
         ],
-        note: `테슬라 공식 홈페이지 기준, 확인일 ${VEHICLE_DATA_VERIFIED_AT}. 주행거리는 환경부 복합 인증 기준이며 실제 주행거리는 계절·속도·공조 사용에 따라 달라집니다.`,
+        note: `테슬라 공식 홈페이지 기준, 확인일 ${VEHICLE_DATA_VERIFIED_AT}. 주행거리는 국내 복합 인증 기준이며 실제 주행거리는 계절·속도·공조 사용에 따라 달라집니다.`,
       },
       {
         type: "text",

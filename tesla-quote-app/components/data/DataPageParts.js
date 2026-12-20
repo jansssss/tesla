@@ -31,6 +31,15 @@ export function DataHeader({ title, children }) {
   );
 }
 
+/** 글 위주 페이지의 본문 틀. DataHeader와 왼쪽 선을 맞추고 글줄 길이만 줄인다 */
+export function ArticleBody({ children }) {
+  return (
+    <div className="mx-auto max-w-5xl px-4 py-10 md:px-8 md:py-14">
+      <div className="max-w-3xl space-y-14">{children}</div>
+    </div>
+  );
+}
+
 export function Section({ id, title, children }) {
   return (
     <section id={id} className="scroll-mt-24">
@@ -44,7 +53,7 @@ export function Section({ id, title, children }) {
 export function PlainTable({ caption, head, rows }) {
   return (
     <div className="relative overflow-x-auto rounded-xl border border-tesla-line bg-white" tabIndex={0} role="region" aria-label={caption}>
-      <table className="w-full min-w-[480px] text-sm leading-6">
+      <table className={`w-full text-sm leading-6 ${head.length > 3 ? "min-w-[480px]" : ""}`}>
         <caption className="sr-only">{caption}</caption>
         <thead className="bg-slate-50">
           <tr>
@@ -65,6 +74,44 @@ export function PlainTable({ caption, head, rows }) {
                   </th>
                 ) : (
                   <td key={i} className="px-4 py-2.5 text-right tabular-nums text-tesla-ink70">
+                    {c}
+                  </td>
+                )
+              )}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+/** 글이 들어가는 표. 모든 열을 왼쪽에 맞추고, 좁은 화면에서는 행마다 쌓아 가로 스크롤을 만들지 않는다 */
+export function TextTable({ caption, head, rows }) {
+  return (
+    <div className="overflow-hidden rounded-xl border border-tesla-line bg-white">
+      <table className="block w-full text-[15px] leading-7 md:table">
+        <caption className="sr-only">{caption}</caption>
+        <thead className="sr-only bg-slate-50 md:not-sr-only md:table-header-group">
+          <tr>
+            {head.map((h) => (
+              <th key={h} scope="col" className="px-4 py-2.5 text-left text-sm font-semibold text-tesla-ink">
+                {h}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody className="block md:table-row-group">
+          {rows.map((cells) => (
+            <tr key={cells[0]} className="block border-t border-slate-100 px-4 py-3 first:border-t-0 md:table-row md:p-0 md:first:border-t">
+              {cells.map((c, i) =>
+                i === 0 ? (
+                  <th key={i} scope="row" className="block text-left font-semibold text-tesla-ink md:table-cell md:w-44 md:px-4 md:py-3 md:align-top">
+                    {c}
+                  </th>
+                ) : (
+                  <td key={i} className="block text-tesla-ink70 md:table-cell md:px-4 md:py-3 md:align-top">
+                    {head.length > 2 ? <span aria-hidden="true" className="mr-2 text-sm text-slate-600 md:hidden">{head[i]}</span> : null}
                     {c}
                   </td>
                 )

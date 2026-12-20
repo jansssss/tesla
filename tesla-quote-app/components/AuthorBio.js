@@ -20,8 +20,8 @@ export default function AuthorBio({ reviewedAt, sourceCount = 0 }) {
             <span className="ml-1.5 text-xs font-medium text-slate-400">· 운영자</span>
           </p>
           <p className="mt-1.5 text-xs leading-6 text-slate-600 md:text-sm">
-            전기차 구매 과정에서 확인한 공고와 비용 항목을 바탕으로 계산기를 만든 운영자입니다.
-            글 초안을 만들 때 AI 도구를 함께 사용합니다. 운영자가 직접 읽고 출처와 수치를 대조한 글에는 검수일을 따로 적습니다.
+            전기차를 직접 사서 타는 직장인입니다. 글 초안을 만들 때 AI 도구를 함께 씁니다.
+            직접 읽고 출처와 대조한 글에만 검수일을 적습니다.
           </p>
           {reviewedAt || sourceCount > 0 ? (
             <p className="mt-2 text-[11px] font-medium text-slate-500">

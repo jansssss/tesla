@@ -112,7 +112,7 @@ export default function QuoteWizard({ rows, regions, dataDate }) {
 
     const urlModelId = searchParams.get('model') || "model3";
     const urlTrimId = searchParams.get('trim') || "m3-rwd";
-    const urlRegion = searchParams.get('region') || regions[0]?.code || "";
+    const urlRegion = searchParams.get('region') || defaultRegion(regions);
     const urlYouth = searchParams.get('youth') === '1';
     const urlLowIncome = searchParams.get('lowIncome') === '1';
     const urlEvConversion = searchParams.get('evConversion') === '1';
