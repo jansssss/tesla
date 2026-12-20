@@ -1,8 +1,8 @@
-name: Auto Guide Publisher
+name: Auto Guide Draft
 
 on:
-  # 정기 판단은 로컬 paytesla AI 운영체제가 3일마다 GSC를 읽고 수행한다.
-  # 이 워크플로는 장애 시 한 편만 수동 생성하는 복구 수단으로 유지한다.
+  # 초안 한 편만 수동으로 만든다. 저장소에 쓰기 권한이 없으며 커밋·푸시·공개를 하지 않는다.
+  # 결과는 실행 화면의 아티팩트로 내려받아 운영자가 직접 검수한다.
   workflow_dispatch:
     inputs:
       count:
@@ -19,37 +19,28 @@ on:
           - "true"
 
 jobs:
-  publish:
+  draft:
     runs-on: ubuntu-latest
     permissions:
-      contents: write
+      contents: read
     concurrency:
-      group: paytesla-static-content
+      group: paytesla-guide-draft
       cancel-in-progress: false
 
     steps:
       - name: Checkout
         uses: actions/checkout@v4
         with:
-          fetch-depth: 0
+          persist-credentials: false
 
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
 
-      - name: Set up Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: "22"
-          cache: npm
-          cache-dependency-path: tesla-quote-app/package-lock.json
-
       - name: Install dependencies
         working-directory: tesla-quote-app
-        run: |
-          python -m pip install -r scripts/requirements.txt
-          npm ci
+        run: python -m pip install -r scripts/requirements.txt
 
       - name: Run pipeline
         working-directory: tesla-quote-app
@@ -65,23 +56,11 @@ jobs:
             python -m scripts.main --file --count 1
           fi
 
-      - name: Verify content and build
+      - name: Upload draft
         if: github.event.inputs.dry_run != 'true'
-        working-directory: tesla-quote-app
-        run: |
-          npm run content:audit
-          npm test
-          npm run build
-
-      - name: Commit and push static guide
-        if: github.event.inputs.dry_run != 'true'
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add tesla-quote-app/lib/guides.js
-          if git diff --cached --quiet; then
-            echo "정적 가이드 변경 없음"
-          else
-            git commit -m "content: publish reviewed static guide $(date +'%Y-%m-%d')"
-            git push
-          fi
+        uses: actions/upload-artifact@v4
+        with:
+          name: guide-draft
+          path: tesla-quote-app/content-drafts/*.json
+          if-no-files-found: error
+          retention-days: 14

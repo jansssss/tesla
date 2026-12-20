@@ -16,14 +16,13 @@ from urllib.error import HTTPError
 from urllib.parse import urlparse
 
 
+# 색인 중인 가이드(lib/contentStatus.js)만 관련 글로 쓴다
 CANONICAL_RELATED = {
-    "보조금": ["tesla-subsidy-apply-guide", "how-to-read-local-subsidy-notice", "subsidy-remaining-check"],
-    "충전": ["apartment-charging-checklist", "tesla-supercharger-charging-guide", "ev-public-charger-network"],
-    "비교": ["model-y-trim-2026", "model3-trim-comparison", "tesla-vs-ioniq5-ev6-2026"],
-    "금융": ["tesla-affordability-salary-guide", "tesla-monthly-payment-guide", "tesla-3year-cost"],
-    "유지비": ["tesla-3year-cost", "tesla-insurance-guide", "tesla-ev-maintenance-cost"],
-    "FSD": ["fsd-korea-status-2026", "fsd-subscription-vs-purchase", "tesla-hw3-vs-hw4-buying-guide"],
-    "구매": ["tesla-purchase-process-for-beginners", "tesla-buying-mistakes-checklist", "tesla-contract-cancel"],
+    "보조금": ["tesla-subsidy-apply-guide", "subsidy-vs-tax-deduction", "tesla-purchase-process-for-beginners"],
+    "금융": ["tesla-affordability-salary-guide", "subsidy-vs-tax-deduction", "new-vs-used-tesla-2026"],
+    "유지비": ["tesla-affordability-salary-guide", "subsidy-vs-tax-deduction", "new-vs-used-tesla-2026"],
+    "FSD": ["fsd-korea-status-2026", "new-vs-used-tesla-2026", "tesla-purchase-process-for-beginners"],
+    "구매": ["tesla-purchase-process-for-beginners", "tesla-affordability-salary-guide", "new-vs-used-tesla-2026"],
 }
 
 OFFICIAL_SOURCE_HOSTS = {

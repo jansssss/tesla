@@ -1,22 +1,18 @@
 import { NextResponse } from 'next/server'
 import { revalidatePath } from 'next/cache'
 import { createClient } from '@supabase/supabase-js'
+import {
+  isMissingColumnError,
+  MIGRATION_REQUIRED_MESSAGE,
+  publicationFields,
+  todayInSeoul,
+} from '@/lib/guidePublishing'
 
 const SUPABASE_URL = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL
 const SUPABASE_SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY
 
 function getAdminClient() {
   return createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY)
-}
-
-// source/status 컬럼 미존재(마이그레이션 전) 에러 판별
-function isUnknownColumnError(error) {
-  if (!error) return false
-  return (
-    error.code === '42703' ||
-    error.code === 'PGRST204' ||
-    /column .* does not exist|find the '(status|source)' column/i.test(error.message || '')
-  )
 }
 
 async function checkAuth(request) {
@@ -38,11 +34,11 @@ export async function GET(request) {
   const baseCols = 'id,slug,title,category,description,read_time,published_at,updated_at,content_html'
   let { data, error } = await supabase
     .from('guides')
-    .select(`${baseCols},status,source`)
+    .select(`${baseCols},status,source,reviewed`)
     .order('created_at', { ascending: false })
 
-  // 마이그레이션 전(status/source 컬럼 부재) 폴백
-  if (error && isUnknownColumnError(error)) {
+  // 마이그레이션 전이면 있는 컬럼만으로 목록을 보여 준다(공개 여부에는 영향 없음)
+  if (isMissingColumnError(error)) {
     ;({ data, error } = await supabase
       .from('guides')
       .select(baseCols)
@@ -84,15 +80,12 @@ export async function POST(request) {
     return NextResponse.json({ error: '제목, 카테고리, 요약은 필수입니다.' }, { status: 400 })
   }
 
-  const now = new Date()
-  const y = now.getFullYear()
-  const m = String(now.getMonth() + 1).padStart(2, '0')
-  const d = String(now.getDate()).padStart(2, '0')
+  const today = todayInSeoul()
 
   let slug = (body.slug || '').trim().toLowerCase().replace(/[^a-z0-9가-힣-]+/g, '-').replace(/^-+|-+$/g, '')
   if (!slug) {
     const base = slugifyAscii(title)
-    slug = `${y}${m}${d}-${base || Math.random().toString(36).slice(2, 8)}`
+    slug = `${today.replaceAll('-', '')}-${base || Math.random().toString(36).slice(2, 8)}`
   }
 
   const insertData = {
@@ -104,23 +97,21 @@ export async function POST(request) {
     key_points: Array.isArray(body.key_points) ? body.key_points : [],
     sources: Array.isArray(body.sources) ? body.sources : [],
     content_html: typeof body.content_html === 'string' ? body.content_html : null,
-    published_at: `${y}-${m}-${d}`,
-    // 관리자 에디터에서 직접 작성·발행 → manual_editor / published
+    published_at: today,
     source: 'manual_editor',
-    status: 'published',
+    // 검수 확인란을 켠 글만 공개, 나머지는 초안
+    ...publicationFields(body.reviewed, today),
   }
 
   const supabase = getAdminClient()
-  let { data, error } = await supabase
+  const { data, error } = await supabase
     .from('guides')
     .insert(insertData)
     .select()
     .single()
 
-  // 마이그레이션 전(source/status 컬럼 부재)이면 해당 필드 빼고 재시도
-  if (error && isUnknownColumnError(error)) {
-    const { source, status, ...rest } = insertData
-    ;({ data, error } = await supabase.from('guides').insert(rest).select().single())
+  if (isMissingColumnError(error)) {
+    return NextResponse.json({ error: MIGRATION_REQUIRED_MESSAGE }, { status: 500 })
   }
 
   if (error) {

@@ -10,6 +10,7 @@ class AppConfig:
     project_root: Path
     prompt_path: Path
     guides_js_path: Path
+    drafts_dir: Path
     openai_api_key: str | None
     openai_model: str
     tavily_api_key: str | None
@@ -39,6 +40,7 @@ def load_config() -> AppConfig:
         project_root=project_root,
         prompt_path=scripts_root / "prompts" / "ev_guide_writer.txt",
         guides_js_path=project_root / "lib" / "guides.js",
+        drafts_dir=project_root / "content-drafts",
         openai_api_key=os.getenv("OPENAI_API_KEY") or None,
         openai_model=os.getenv("OPENAI_MODEL", "gpt-5.4-mini"),
         tavily_api_key=os.getenv("TAVILY_API_KEY") or None,

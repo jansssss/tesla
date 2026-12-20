@@ -1,22 +1,18 @@
 import { NextResponse } from 'next/server'
 import { revalidatePath } from 'next/cache'
 import { createClient } from '@supabase/supabase-js'
+import {
+  isMissingColumnError,
+  MIGRATION_REQUIRED_MESSAGE,
+  publicationFields,
+  todayInSeoul,
+} from '@/lib/guidePublishing'
 
 const SUPABASE_URL = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL
 const SUPABASE_SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY
 
 function getAdminClient() {
   return createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY)
-}
-
-// source/status 컬럼 미존재(마이그레이션 전) 에러 판별
-function isUnknownColumnError(error) {
-  if (!error) return false
-  return (
-    error.code === '42703' ||
-    error.code === 'PGRST204' ||
-    /column .* does not exist|find the '(status|source)' column/i.test(error.message || '')
-  )
 }
 
 async function checkAuth(request) {
@@ -55,30 +51,28 @@ export async function PATCH(request, { params }) {
   const { id } = await params
   const body = await request.json()
 
-  const allowed = ['content_html', 'title', 'description', 'category', 'read_time', 'slug', 'key_points', 'sources', 'status', 'source']
+  const allowed = ['content_html', 'title', 'description', 'category', 'read_time', 'slug', 'key_points', 'sources']
   const updateData = {}
   for (const key of allowed) {
     if (key in body && body[key] !== undefined) updateData[key] = body[key]
   }
+  // 공개 상태는 검수 표시로만 바꾼다. status를 직접 보내도 무시한다.
+  if ('reviewed' in body) Object.assign(updateData, publicationFields(body.reviewed, todayInSeoul()))
 
   if (!Object.keys(updateData).length) {
     return NextResponse.json({ error: 'No valid fields' }, { status: 400 })
   }
 
   const supabase = getAdminClient()
-  let { data, error } = await supabase
+  const { data, error } = await supabase
     .from('guides')
     .update(updateData)
     .eq('id', id)
     .select()
     .single()
 
-  // 마이그레이션 전(source/status 컬럼 부재)이면 해당 필드 빼고 재시도
-  if (error && isUnknownColumnError(error)) {
-    const { source, status, ...rest } = updateData
-    if (Object.keys(rest).length) {
-      ;({ data, error } = await supabase.from('guides').update(rest).eq('id', id).select().single())
-    }
+  if (isMissingColumnError(error)) {
+    return NextResponse.json({ error: MIGRATION_REQUIRED_MESSAGE }, { status: 500 })
   }
 
   if (error) {

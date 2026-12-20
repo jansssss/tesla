@@ -290,6 +290,7 @@ function AdminEditorContent() {
   const [category, setCategory] = useState('테슬라')
   const [readTime, setReadTime] = useState('1분')
   const [content, setContent] = useState('')
+  const [reviewed, setReviewed] = useState(false) // 켜야 공개된다. 글을 열 때마다 꺼진 상태로 시작한다.
   const [slugTouched, setSlugTouched] = useState(false) // 슬러그 수동 편집 여부(자동 채움 중단용)
 
   // UI
@@ -399,15 +400,13 @@ function AdminEditorContent() {
             slug: finalSlug || undefined,
             key_points: [],
             content_html: html,
-            // 에디터에서 직접 작성·발행 → 사람 작성 + 공개
-            source: 'manual_editor',
-            status: 'published',
+            reviewed,
           }),
         })
         const data = await res.json()
         if (!res.ok) { alert(`저장 실패: ${data.error || ''}`); return }
         setContent(html)
-        setSavedMsg('저장 완료!')
+        setSavedMsg(reviewed ? '공개 저장 완료!' : '초안 저장 완료 (비공개)')
         setTimeout(() => setSavedMsg(''), 2500)
         if (data.slug) {
           fetch('/api/admin/revalidate', {
@@ -428,9 +427,7 @@ function AdminEditorContent() {
             slug: finalSlug || undefined,
             key_points: [],
             content_html: html,
-            // 에디터에서 직접 작성·발행 → 사람 작성 + 공개
-            source: 'manual_editor',
-            status: 'published',
+            reviewed,
           }),
         })
         const data = await res.json()
@@ -438,7 +435,7 @@ function AdminEditorContent() {
         setEditId(data.id)
         setSlug(data.slug)
         setContent(html)
-        setSavedMsg('발행 완료!')
+        setSavedMsg(reviewed ? '발행 완료!' : '초안 저장 완료 (비공개)')
         setTimeout(() => setSavedMsg(''), 2500)
         // URL을 편집 모드로 교체 (새로고침해도 같은 글)
         router.replace(`/admin/editor?id=${data.id}`)
@@ -469,9 +466,13 @@ function AdminEditorContent() {
         </div>
         <div className="flex flex-shrink-0 items-center gap-2">
           {savedMsg && <span className="text-xs font-semibold text-emerald-400">{savedMsg}</span>}
+          <label className="flex items-center gap-1.5 text-xs font-semibold text-slate-200">
+            <input type="checkbox" checked={reviewed} onChange={e => setReviewed(e.target.checked)} />
+            출처·수치를 직접 검수함
+          </label>
           <button onClick={() => setShowPreview(true)} className="rounded-lg border border-slate-700 px-3 py-1.5 text-xs font-semibold text-slate-200 hover:bg-slate-800">👁 미리보기</button>
           <button onClick={handleSave} disabled={saving} className="rounded-lg bg-blue-600 px-4 py-1.5 text-xs font-bold text-white hover:bg-blue-500 disabled:opacity-60">
-            {saving ? '저장 중…' : (isEditMode ? '저장' : '발행')}
+            {saving ? '저장 중…' : (reviewed ? '공개' : '초안 저장')}
           </button>
           <button onClick={handleLogout} className="rounded-lg border border-slate-700 px-3 py-1.5 text-xs text-slate-400 hover:bg-slate-800">로그아웃</button>
         </div>

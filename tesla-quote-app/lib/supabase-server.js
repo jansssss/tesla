@@ -1,13 +1,12 @@
 /**
  * 서버 전용 Supabase REST 유틸
- * anon key로 공개 데이터 조회 (RLS: SELECT 전체 허용)
+ * anon key로 공개 데이터 조회
  *
- * 공개 모델: status='published' 인 글만 노출.
- * 마이그레이션 전(status 컬럼 부재)에는 레거시(content_html 존재 - 차단목록)로 폴백해
- * 라이브 노출이 끊기지 않게 한다.
+ * 공개 모델: status='published'이면서 reviewed=true인 글만 노출한다.
+ * 조회가 실패하거나 컬럼이 없으면 빈 결과를 돌려준다. 다른 조건으로 다시 조회하지 않는다.
  */
 
-import { isArchivedSupabaseSlug } from "./archivedGuides.js";
+import { PUBLIC_GUIDE_FILTER } from "./guidePublishing.js";
 
 const SUPABASE_URL = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
 const SUPABASE_ANON_KEY = process.env.SUPABASE_ANON_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
@@ -17,34 +16,25 @@ function authHeaders() {
 }
 
 /**
- * status='published' 글만 조회. status 컬럼이 없으면(마이그레이션 전)
- * 레거시(content_html 존재 - 차단목록)로 폴백.
- * @param {string} query  select/order/limit 등 ? 뒤 쿼리 문자열 (status 필터는 내부에서 부착)
+ * 공개 글만 조회.
+ * @param {string} query  select/order/limit 등 ? 뒤 쿼리 문자열 (공개 필터는 내부에서 부착)
  */
 async function fetchPublishedGuides(query) {
   if (!SUPABASE_URL || !SUPABASE_ANON_KEY) return [];
-  const base = `${SUPABASE_URL}/rest/v1/guides?${query}`;
   try {
-    const res = await fetch(`${base}&status=eq.published`, {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/guides?${query}&${PUBLIC_GUIDE_FILTER}`, {
       headers: authHeaders(),
       next: { revalidate: 3600 },
     });
-    if (res.ok) return await res.json();
-    // 폴백: status 컬럼 부재 등 → content_html 존재 글에서 차단목록 제외
-    const legacy = await fetch(`${base}&content_html=not.is.null`, {
-      headers: authHeaders(),
-      next: { revalidate: 3600 },
-    });
-    if (!legacy.ok) return [];
-    return (await legacy.json()).filter((g) => !isArchivedSupabaseSlug(g.slug));
+    return res.ok ? await res.json() : [];
   } catch {
     return [];
   }
 }
 
 /**
- * slug로 가이드 + 섹션 조회 → 정적 guides.js 포맷으로 변환
- * (공개 여부 판단은 호출부에서 status/source로 처리)
+ * slug로 공개 가이드 + 섹션 조회 → 정적 guides.js 포맷으로 변환
+ * 초안이거나 검수하지 않은 글은 null.
  * @param {string} slug
  * @returns {Promise<object|null>}
  */
@@ -54,15 +44,8 @@ export async function fetchGuideBySlug(slug) {
   try {
     const headers = authHeaders();
 
-    // 가이드 메타 조회 (content_html·status·source 포함)
-    const guideRes = await fetch(
-      `${SUPABASE_URL}/rest/v1/guides?slug=eq.${encodeURIComponent(slug)}&select=*&limit=1`,
-      { headers, next: { revalidate: 3600 } }
-    );
-    if (!guideRes.ok) return null;
-    const guideRows = await guideRes.json();
-    if (!guideRows.length) return null;
-    const g = guideRows[0];
+    const [g] = await fetchPublishedGuides(`slug=eq.${encodeURIComponent(slug)}&select=*&limit=1`);
+    if (!g) return null;
 
     // 섹션 조회
     const secRes = await fetch(
@@ -83,8 +66,7 @@ export async function fetchGuideBySlug(slug) {
       keyPoints: g.key_points ?? [],
       sources: g.sources ?? [],
       contentHtml: g.content_html ?? null,
-      status: g.status ?? null,   // 마이그레이션 전이면 null
-      source: g.source ?? null,
+      reviewedAt: g.reviewed_at ?? null,
       sections: secRows.map((s) => ({
         title: s.title,
         paragraphs: s.paragraphs ?? [],

@@ -21,11 +21,15 @@ CREATE TABLE guides (
   updated_at   TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   created_at   TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   content_html TEXT,                                    -- 관리자 HTML 편집 콘텐츠 (있으면 sections 대신 렌더링)
-  -- 공개 모델: status='published' 인 글만 노출. 파이프라인 insert는 status 미지정 → DEFAULT 'draft'(비공개).
+  -- 공개 모델: status='published'이고 reviewed=true인 글만 노출. 파이프라인은 항상 draft로 저장한다.
   source       TEXT        NOT NULL DEFAULT 'automated_pipeline'
                  CHECK (source IN ('manual_editor', 'automated_pipeline')),
   status       TEXT        NOT NULL DEFAULT 'draft'
-                 CHECK (status IN ('draft', 'published', 'archived'))
+                 CHECK (status IN ('draft', 'published', 'archived')),
+  reviewed     BOOLEAN     NOT NULL DEFAULT FALSE,       -- 운영자가 직접 검수했는지
+  reviewed_at  DATE,                                     -- 직접 검수한 날짜
+  CONSTRAINT guides_published_requires_review
+    CHECK (status <> 'published' OR (reviewed AND reviewed_at IS NOT NULL))
 );
 
 CREATE INDEX idx_guides_slug        ON guides(slug);
@@ -72,12 +76,17 @@ CREATE TRIGGER trg_guides_updated_at
 ALTER TABLE guides         ENABLE ROW LEVEL SECURITY;
 ALTER TABLE guide_sections ENABLE ROW LEVEL SECURITY;
 
--- 누구나 읽기 가능
+-- 공개 글만 누구나 읽기 가능 (초안은 service_role만)
 CREATE POLICY "public read guides"
-  ON guides FOR SELECT USING (true);
+  ON guides FOR SELECT USING (status = 'published' AND reviewed);
 
 CREATE POLICY "public read guide_sections"
-  ON guide_sections FOR SELECT USING (true);
+  ON guide_sections FOR SELECT USING (
+    EXISTS (
+      SELECT 1 FROM guides g
+      WHERE g.id = guide_sections.guide_id AND g.status = 'published' AND g.reviewed
+    )
+  );
 
 -- service_role(파이프라인)만 쓰기 가능
 -- service role key는 RLS를 자동 우회하므로 별도 INSERT 정책 불필요.

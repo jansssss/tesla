@@ -150,7 +150,7 @@ export default function AdminPostsPage() {
         <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h1 className="text-2xl font-black text-slate-900">정보성 가이드</h1>
-            <p className="mt-1 text-sm text-slate-500">전체 {guides.length}개 · 작성한 글이 /guides 목록에 노출됩니다</p>
+            <p className="mt-1 text-sm text-slate-500">전체 {guides.length}개 · 직접 검수했다고 표시한 글만 /guides에 공개됩니다</p>
           </div>
           <Link href="/admin/editor" className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-blue-500">
             ✏️ 새 글 작성

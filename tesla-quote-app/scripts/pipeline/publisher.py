@@ -1,12 +1,14 @@
 """
-Supabase REST API로 guides + guide_sections 테이블에 발행
-- service role key 사용 (RLS 우회)
-- fallback: lib/guides.js 파일에 직접 prepend (SUPABASE 설정 없을 때)
+생성한 가이드를 초안으로 저장한다. 이 모듈은 글을 공개하지 않는다.
+- Supabase: guides + guide_sections에 status='draft', reviewed=false로 저장
+- 파일: content-drafts/<slug>.json (사이트 빌드에 포함되지 않음)
+공개는 운영자가 관리자 화면에서 직접 검수한 뒤에만 할 수 있다.
 """
 from __future__ import annotations
 
 import json
 import re
+from dataclasses import asdict
 from pathlib import Path
 from urllib import request
 from urllib.error import HTTPError
@@ -14,11 +16,19 @@ from urllib.error import HTTPError
 from .writer import Guide
 
 
+# 초안 표시. 두 저장 방식이 같은 값을 쓴다.
+DRAFT_FIELDS = {
+    "source": "automated_pipeline",
+    "status": "draft",
+    "reviewed": False,
+}
+
+
 # ─────────────────────────────────────────────
-# Supabase 발행
+# Supabase 초안 저장
 # ─────────────────────────────────────────────
 
-class SupabasePublisher:
+class SupabaseDraftStore:
     def __init__(self, supabase_url: str, service_role_key: str) -> None:
         self.base_url = supabase_url.rstrip("/")
         self._headers = {
@@ -65,8 +75,8 @@ class SupabasePublisher:
             suffix += 1
         return slug
 
-    def publish(self, guide: Guide) -> str:
-        """guides + guide_sections 테이블에 insert, slug 반환"""
+    def save_draft(self, guide: Guide) -> str:
+        """guides + guide_sections 테이블에 초안으로 insert, slug 반환"""
         slug = self._unique_slug(guide.slug)
 
         # 1. guides 테이블 insert
@@ -79,6 +89,7 @@ class SupabasePublisher:
             "key_points": guide.key_points,
             "sources": guide.sources,
             "published_at": guide.published_at,
+            **DRAFT_FIELDS,
         }
         raw_body = json.dumps(guide_row).encode("utf-8")
         req = request.Request(
@@ -128,16 +139,17 @@ class SupabasePublisher:
 
 
 # ─────────────────────────────────────────────
-# 파일 발행 (Supabase 없을 때 fallback)
+# 파일 초안 저장
 # ─────────────────────────────────────────────
 
-class FilePublisher:
-    def __init__(self, guides_js_path: Path) -> None:
-        self.path = guides_js_path
+class FileDraftStore:
+    def __init__(self, guides_js_path: Path, drafts_dir: Path) -> None:
+        self.guides_js_path = guides_js_path  # 중복 주제 확인용으로 읽기만 한다
+        self.drafts_dir = drafts_dir
 
     def fetch_published_titles(self, limit: int = 60) -> list[str]:
         """slug: 다음에 오는 title: 만 추출 (섹션 title 제외)"""
-        text = self.path.read_text(encoding="utf-8")
+        text = self.guides_js_path.read_text(encoding="utf-8")
         titles = re.findall(
             r'slug:\s*"[^"]+",\s*\n(?:\s+\w+:[^\n]+\n)*?\s+title:\s*"([^"]+)"',
             text,
@@ -146,13 +158,14 @@ class FilePublisher:
 
     def fetch_recent_categories(self, limit: int = 10) -> list[str]:
         """guides.js에서 최근 category 목록 추출"""
-        text = self.path.read_text(encoding="utf-8")
+        text = self.guides_js_path.read_text(encoding="utf-8")
         categories = re.findall(r'category:\s*"([^"]+)"', text)
         return categories[:limit]
 
     def _slug_exists(self, slug: str) -> bool:
-        text = self.path.read_text(encoding="utf-8")
-        return f'slug: "{slug}"' in text
+        if (self.drafts_dir / f"{slug}.json").exists():
+            return True
+        return f'slug: "{slug}"' in self.guides_js_path.read_text(encoding="utf-8")
 
     def _unique_slug(self, base_slug: str) -> str:
         slug = base_slug
@@ -162,99 +175,11 @@ class FilePublisher:
             suffix += 1
         return slug
 
-    def publish(self, guide: Guide) -> str:
+    def save_draft(self, guide: Guide) -> str:
         slug = self._unique_slug(guide.slug)
-        js_block = _guide_to_js(guide, slug)
-
-        text = self.path.read_text(encoding="utf-8")
-        marker = "const guides = ["
-        idx = text.find(marker)
-        if idx == -1:
-            raise RuntimeError("guides.js에서 'const guides = [' 를 찾을 수 없습니다.")
-
-        insert_pos = idx + len(marker)
-        new_text = text[:insert_pos] + "\n" + js_block + "," + text[insert_pos:]
-        self.path.write_text(new_text, encoding="utf-8")
-        return slug
-
-
-# ─────────────────────────────────────────────
-# JS 직렬화 유틸 (FilePublisher용)
-# ─────────────────────────────────────────────
-
-def _js_str(value: str) -> str:
-    escaped = value.replace("\\", "\\\\").replace('"', '\\"')
-    return f'"{escaped}"'
-
-
-def _guide_to_js(guide: Guide, slug: str) -> str:
-    pad = "  "
-    today = guide.published_at
-
-    lines: list[str] = []
-    lines.append(f"{pad}{{")
-    lines.append(f'{pad}  slug: {_js_str(slug)},')
-    lines.append(f'{pad}  category: {_js_str(guide.category)},')
-    lines.append(f'{pad}  title: {_js_str(guide.title)},')
-    lines.append(f'{pad}  description: {_js_str(guide.description)},')
-    lines.append(f'{pad}  publishedAt: {_js_str(today)},')
-    lines.append(f'{pad}  updatedAt: {_js_str(today)},')
-    lines.append(f'{pad}  readTime: {_js_str(guide.read_time)},')
-    lines.append(f'{pad}  isNew: true,')
-
-    reader = guide.reader_need
-    lines.append(f'{pad}  readerNeed: {{')
-    lines.append(f'{pad}    question: {_js_str(reader.get("question", ""))},')
-    lines.append(f'{pad}    stage: {_js_str(reader.get("stage", ""))},')
-    lines.append(f'{pad}    needLevel: {_js_str(reader.get("needLevel", ""))},')
-    lines.append(f'{pad}    intent: {_js_str(reader.get("intent", ""))},')
-    lines.append(f'{pad}  }},')
-
-    related_items = ", ".join(_js_str(slug) for slug in guide.related_slugs)
-    answer_items = ", ".join(_js_str(slug) for slug in guide.answer_slugs)
-    lines.append(f'{pad}  relatedSlugs: [{related_items}],')
-    lines.append(f'{pad}  answerSlugs: [{answer_items}],')
-
-    source_items = []
-    for s in guide.sources:
-        source_items.append(
-            f'{pad}    {{ name: {_js_str(s["name"])}, url: {_js_str(s["url"])}, accessedAt: {_js_str(s.get("accessedAt", today))} }}'
+        draft = {**asdict(guide), "slug": slug, "created_at": guide.published_at, **DRAFT_FIELDS}
+        self.drafts_dir.mkdir(parents=True, exist_ok=True)
+        (self.drafts_dir / f"{slug}.json").write_text(
+            json.dumps(draft, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
         )
-    sources_str = "[\n" + ",\n".join(source_items) + f"\n{pad}  ]"
-    lines.append(f'{pad}  sources: {sources_str},')
-
-    kp_items = ",\n".join(f'{pad}    {_js_str(kp)}' for kp in guide.key_points)
-    lines.append(f'{pad}  keyPoints: [\n{kp_items}\n{pad}  ],')
-
-    section_strs = []
-    for sec in guide.sections:
-        sl: list[str] = []
-        sl.append(f'{pad}    {{')
-        sl.append(f'{pad}      title: {_js_str(sec.title)},')
-        para_items = ",\n".join(f'{pad}        {_js_str(p)}' for p in sec.paragraphs)
-        sl.append(f'{pad}      paragraphs: [\n{para_items}\n{pad}      ],')
-        if sec.bullets:
-            bullet_items = ",\n".join(f'{pad}        {_js_str(b)}' for b in sec.bullets)
-            sl.append(f'{pad}      bullets: [\n{bullet_items}\n{pad}      ],')
-        if sec.callout:
-            sl.append(f'{pad}      callout: {_js_str(sec.callout)},')
-        if sec.table:
-            headers_str = ", ".join(_js_str(h) for h in sec.table["headers"])
-            row_strs = []
-            for row in sec.table["rows"]:
-                cells_str = ", ".join(_js_str(c) for c in row)
-                row_strs.append(f'{pad}          [{cells_str}]')
-            rows_block = ",\n".join(row_strs)
-            sl.append(
-                f'{pad}      table: {{\n'
-                f'{pad}        headers: [{headers_str}],\n'
-                f'{pad}        rows: [\n{rows_block}\n{pad}        ]\n'
-                f'{pad}      }},'
-            )
-        sl.append(f'{pad}    }}')
-        section_strs.append("\n".join(sl))
-
-    sections_block = ",\n".join(section_strs)
-    lines.append(f'{pad}  sections: [\n{sections_block}\n{pad}  ]')
-    lines.append(f'{pad}}}')
-    return "\n".join(lines)
+        return slug

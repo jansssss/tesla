@@ -3,3 +3,6 @@ node_modules
 .vercel
 *.log
 .omc/
+
+# 자동 생성 초안 — 검수 전에는 저장소에 올리지 않는다
+content-drafts/
