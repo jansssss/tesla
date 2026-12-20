@@ -3,6 +3,7 @@ import Link from "@/components/AppLink";
 import QuoteWizard from "@/components/QuoteWizard";
 import QuoteWizardSkeleton from "@/components/QuoteWizardSkeleton";
 import HomeCalcLinks from "@/components/HomeCalcLinks";
+import SubsidyCalcGuide from "@/components/SubsidyCalcGuide";
 import { loadSubsidySnapshot } from "@/lib/subsidy";
 
 /**
@@ -48,7 +49,7 @@ const jsonLd = {
         {
           "@type": "ListItem",
           position: 2,
-          name: "보조금 확인",
+          name: "보조금 계산기",
           item: "https://www.paytesla.kr/subsidy",
         },
       ],
@@ -68,7 +69,7 @@ export default function SubsidyCalculatorPage() {
       <div className="mx-auto max-w-[1400px] px-4 pt-5 md:px-8 md:pt-10">
         <div className="space-y-2 text-center">
           <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-[#3457dc]">
-            보조금 확인
+            보조금 계산기
           </p>
           <h1 className="text-2xl font-black tracking-tight text-[#171a20] md:text-4xl lg:text-5xl">
             테슬라 실구매가·보조금·월납입금 계산기
@@ -88,6 +89,9 @@ export default function SubsidyCalculatorPage() {
         <Link href="/subsidy/data" className="underline">전국 보조금 표</Link>
         <Link href="/subsidy/changes" className="underline">보조금 변경 이력</Link>
       </nav>
+      <div className="pt-6">
+        <SubsidyCalcGuide />
+      </div>
       <HomeCalcLinks />
     </main>
   );

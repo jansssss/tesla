@@ -1,7 +1,9 @@
 import CompareCalculator from "@/components/calc/CompareCalculator";
 import CalcContent from "@/components/calc/CalcContent";
 import PurchaseCrossLinks from "@/components/calc/PurchaseCrossLinks";
-import { CALC_DATA_DATE } from "@/lib/calcExtra";
+import { calcMaintenance, CALC_DATA_DATE, CALC_DEFAULTS } from "@/lib/calcExtra";
+import { carBasis, loan, man, man1 } from "@/lib/calcExamples";
+import { DEFAULT_LOAN_RATE } from "@/lib/quoteCalculations";
 import { VEHICLE_TRIMS, VEHICLE_DATA_VERIFIED_AT } from "@/lib/vehicleData";
 
 export const metadata = {
@@ -19,8 +21,6 @@ export const metadata = {
   alternates: { canonical: "https://www.paytesla.kr/calc/compare" },
 };
 
-const man = (won) => `${(won / 10000).toLocaleString()}만원`;
-
 const TRIM_ROWS = VEHICLE_TRIMS.map((t) => [
   t.trimFull,
   man(t.priceKrw),
@@ -28,6 +28,28 @@ const TRIM_ROWS = VEHICLE_TRIMS.map((t) => [
   t.driveType,
   t.zeroToHundred ? `${t.zeroToHundred}초` : "-",
 ]);
+
+/** 두 트림의 실구매가·월납입금·5년 총비용을 나란히 푼 예시(서울 보조금) */
+function pairExample(title, idA, idB) {
+  const upkeep = calcMaintenance({
+    annualKm: 15000,
+    chargePrice: CALC_DEFAULTS.slowPrice,
+    efficiency: CALC_DEFAULTS.efficiency,
+    insurance: CALC_DEFAULTS.insurancePerYear,
+    tax: CALC_DEFAULTS.taxPerYear,
+  }).fiveYear;
+  const [a, b] = [idA, idB].map((id) => {
+    const c = carBasis(id);
+    return { ...c, monthly: loan(c.net - 10000000, DEFAULT_LOAN_RATE, 60).monthly, total: c.net + upkeep };
+  });
+  return {
+    type: "example",
+    title,
+    given: [a, b].flatMap((c) => [[`${c.name} 출고가`, man(c.price)], ["서울 보조금", man(c.subsidy.total)]]),
+    steps: [a, b].map((c) => `${c.name}: 실구매가 ${man(c.net)}, 월 ${man1(c.monthly)}, 5년 총비용 ${man(c.total)}`),
+    result: `출고가 차이는 ${man(b.price - a.price)}인데 실구매가 차이는 ${man(b.net - a.net)}이고, 매달 ${man1(b.monthly - a.monthly)}을 더 냅니다.`,
+  };
+}
 
 const SECTIONS = [
   {
@@ -136,31 +158,15 @@ const SECTIONS = [
     ],
   },
   {
-    heading: "모델 비교에 대해 자주 묻는 것들",
+    heading: "서울 보조금으로 두 번 비교해 보면",
+    lead: `선수금 1,000만원, 60개월, 연 ${DEFAULT_LOAN_RATE}%에 1년 15,000km를 타는 조건입니다.`,
     blocks: [
+      pairExample("예시 1. 가장 싼 트림끼리: RWD 대 RWD", "m3-rwd", "my-rwd"),
+      pairExample("예시 2. 멀리 가는 트림끼리: Long Range 대 Long Range", "m3-lr", "my-lr"),
       {
-        type: "faq",
-        items: [
-          {
-            q: "보조금이 모델마다 다른 이유는 무엇인가요?",
-            a: "국고보조금은 차량 가격 구간과 효율 등 여러 기준에 따라 산정되어 모델·트림별로 금액이 달라집니다. 지방보조금은 거주 지역의 예산과 정책에 따라 또 달라집니다. 정확한 금액은 실구매가 계산기에서 지역과 트림을 선택해 확인한 뒤, 그 값을 이 비교 계산기에 넣으세요.",
-          },
-          {
-            q: "5년 총비용에 감가상각은 포함되나요?",
-            a: "포함되지 않습니다. 이 표의 5년 총비용은 실구매가에 5년치 유지비를 더한 값입니다. 5년 뒤 차를 팔 때 받는 잔존가치를 빼야 실제 부담한 비용이 나오는데, 그 계산은 총소유비용(TCO) 계산기에서 할 수 있습니다.",
-          },
-          {
-            q: "Model Y L은 어떤 사람에게 맞나요?",
-            a: `Model Y L AWD는 출고가 ${man(VEHICLE_TRIMS.find((t) => t.id === "my-l-awd").priceKrw)}으로 라인업에서 가장 높지만, 주행거리도 ${VEHICLE_TRIMS.find((t) => t.id === "my-l-awd").rangeKm}km로 가장 깁니다. 좌석과 적재 공간이 더 필요한 가족 단위 사용자에게 맞는 선택입니다. 다만 인원·짐 요구가 없다면 가격 대비 효용이 떨어지므로, 같은 예산으로 다른 트림을 검토하는 편이 나을 수 있습니다.`,
-          },
-          {
-            q: "RWD와 AWD 중 무엇을 고르는 게 좋나요?",
-            a: "AWD는 가속과 눈길 접지력에서 유리하지만 가격이 높고 전비는 다소 불리한 편입니다. 눈이 잦은 지역이거나 가속 성능을 중시한다면 AWD, 비용을 우선한다면 RWD가 합리적입니다. 두 구동 방식의 차이는 RWD vs AWD 비교 페이지에서 더 자세히 확인할 수 있습니다.",
-          },
-          {
-            q: "지금 사는 게 좋을까요, 기다리는 게 좋을까요?",
-            a: "가격과 보조금은 모두 변동 가능한 값이라 어느 쪽이 유리하다고 단정하기 어렵습니다. 다만 보조금은 연간 예산 소진 여부에 영향을 받으므로, 구매를 결정했다면 거주 지역의 잔여 예산과 접수 일정을 무공해차 통합누리집에서 확인해보는 것이 좋습니다.",
-          },
+        type: "text",
+        paragraphs: [
+          "두 예시 모두 전비를 같은 값으로 넣어 유지비는 같습니다. Model Y의 전비를 낮춰 넣으면 차이가 조금 더 벌어집니다.",
         ],
       },
     ],
@@ -212,7 +218,6 @@ export default function ComparePage() {
           currentHref="/calc/compare"
           dataDate={CALC_DATA_DATE}
           dataNote={`차량 가격·주행거리는 테슬라 공식 홈페이지 기준이며 마지막 확인일은 ${VEHICLE_DATA_VERIFIED_AT}입니다. 가격은 예고 없이 변경될 수 있으므로 계약 전 공식 홈페이지에서 다시 확인하세요.`}
-          relatedHeading="모델을 좁혔다면 이어서 볼 계산기"
           sources={[
             {
               name: "테슬라 공식 — 차량 가격·사양",

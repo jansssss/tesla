@@ -1,7 +1,8 @@
 import MaintenanceCalculator from "@/components/calc/MaintenanceCalculator";
 import CalcContent from "@/components/calc/CalcContent";
 import PurchaseCrossLinks from "@/components/calc/PurchaseCrossLinks";
-import { CALC_DATA_DATE, CALC_DEFAULTS } from "@/lib/calcExtra";
+import { ASSUMPTION_SOURCES, calcMaintenance, CALC_DATA_DATE, CALC_DEFAULTS } from "@/lib/calcExtra";
+import { km, man, man1, won } from "@/lib/calcExamples";
 
 export const metadata = {
   title: "테슬라 유지비 계산기 — 월·연·5년 유지비",
@@ -18,181 +19,118 @@ export const metadata = {
   alternates: { canonical: "https://www.paytesla.kr/calc/maintenance" },
 };
 
+const FIXED = CALC_DEFAULTS.insurancePerYear + CALC_DEFAULTS.taxPerYear;
+const upkeep = (annualKm, over = {}) =>
+  calcMaintenance({
+    annualKm,
+    chargePrice: CALC_DEFAULTS.slowPrice,
+    efficiency: CALC_DEFAULTS.efficiency,
+    insurance: CALC_DEFAULTS.insurancePerYear,
+    tax: CALC_DEFAULTS.taxPerYear,
+    ...over,
+  });
+const basic = upkeep(15000);
+const light = upkeep(7500);
+const quote = upkeep(15000, { insurance: 1800000 });
+const pct = (a, b) => `${Math.round((a / b) * 100)}%`;
+
+const KM_ROWS = [5000, 10000, 15000, 20000, 30000].map((d) => {
+  const m = upkeep(d);
+  return [km(d), man1(m.annualCharge), man1(m.annual), man1(m.monthly), pct(FIXED, m.annual)];
+});
+
 const SECTIONS = [
   {
-    heading: "전기차 유지비는 고정비와 변동비로 갈라서 봐야 한다",
-    lead: "유지비를 하나의 덩어리로 보면 어디를 줄일 수 있는지 보이지 않습니다. 성격이 다른 두 종류가 섞여 있기 때문입니다.",
+    heading: "차를 사고 나서 1년에 얼마가 드나",
+    lead: "이 계산기는 할부와 차값 하락을 빼고, 차를 굴리는 데 해마다 드는 돈만 더합니다.",
     blocks: [
-      {
-        type: "compare",
-        columns: [
-          {
-            title: "변동비 — 주행량에 비례",
-            items: [
-              "충전비: 많이 탈수록 늘어난다",
-              "타이어 마모: 주행거리에 비례",
-              "운전 습관과 충전 환경으로 조절 가능",
-              "유지비 절감 여지가 있는 쪽",
-            ],
-          },
-          {
-            title: "고정비 — 타든 안 타든 발생",
-            items: [
-              "보험료: 차를 세워둬도 나간다",
-              "자동차세: 전기차는 정액 부과",
-              "개인이 조절할 여지가 거의 없다",
-              "예산에서 먼저 확보해둘 쪽",
-            ],
-          },
-        ],
-      },
       {
         type: "formula",
         lines: [
-          "연 충전비 = (연간 주행거리 ÷ 전비) × 충전 단가",
+          "연 충전비 = 연간 주행거리 ÷ 전비 × 충전 단가",
           "연 유지비 = 연 충전비 + 연 보험료 + 연 자동차세",
           "월 유지비 = 연 유지비 ÷ 12",
-          "5년 유지비 = 연 유지비 × 5",
         ],
-        note: "이 계산기는 매년 반복해서 나가는 운영비만 다룹니다. 차량 가치 하락(감가상각)은 포함되지 않습니다.",
       },
       {
-        type: "text",
-        paragraphs: [
-          "연 15,000km를 달리고 충전 단가 " +
-            CALC_DEFAULTS.slowPrice +
-            "원/kWh, 전비 " +
-            CALC_DEFAULTS.efficiency +
-            "km/kWh를 가정하면 연 충전비는 약 82만원입니다. 여기에 보험료 " +
-            (CALC_DEFAULTS.insurancePerYear / 10000).toLocaleString() +
-            "만원과 자동차세 " +
-            (CALC_DEFAULTS.taxPerYear / 10000).toLocaleString() +
-            "만원을 더하면 연 약 215만원, 월 약 18만원이 나옵니다.",
-          "눈여겨볼 점은 이 중 충전비가 40% 남짓이고 나머지 60%가 고정비라는 것입니다. '전기차는 유지비가 싸다'는 말이 체감되지 않는 경우가 있다면, 대개 고정비 비중이 크기 때문입니다.",
+        type: "table",
+        title: "처음 들어 있는 값의 근거",
+        headers: ["항목", "기본값", "근거"],
+        rows: [
+          ["충전 단가", `${CALC_DEFAULTS.slowPrice}원/kWh`, "2026년 8월 1일부터 적용된 공공 완속 요금"],
+          ["전비", `${CALC_DEFAULTS.efficiency}km/kWh`, "사이트 가정. 차 화면의 평균으로 교체"],
+          ["보험료", `연 ${man(CALC_DEFAULTS.insurancePerYear)}`, "사이트 가정. 본인 견적으로 교체"],
+          ["자동차세", `연 ${man(CALC_DEFAULTS.taxPerYear)}`, "배기량이 없는 비영업용 승용차 10만원에 지방교육세 30%"],
         ],
       },
     ],
   },
   {
-    heading: "내연기관차에서 사라지는 항목, 그대로 남는 항목",
-    lead: "전기차로 바꾸면 정비 항목이 줄어드는 것은 맞지만 0이 되지는 않습니다. 어떤 항목이 사라지고 어떤 항목이 남는지 구분해두면 예산을 세우기 쉽습니다.",
+    heading: "주행거리를 반으로 줄여도 유지비는 반이 되지 않는다",
+    lead: "보험료와 자동차세는 차를 세워 둬도 나갑니다.",
+    blocks: [
+      {
+        type: "example",
+        title: "예시 1. 1년에 15,000km를 타는 경우",
+        given: [["연 주행거리", km(15000)], ["충전 단가", `${CALC_DEFAULTS.slowPrice}원`], ["보험료", man(CALC_DEFAULTS.insurancePerYear)], ["자동차세", man(CALC_DEFAULTS.taxPerYear)]],
+        steps: [
+          `연 충전비: 15,000 ÷ ${CALC_DEFAULTS.efficiency} × ${CALC_DEFAULTS.slowPrice} = ${won(basic.annualCharge)}`,
+          `연 유지비: ${man1(basic.annualCharge)} + ${man(CALC_DEFAULTS.insurancePerYear)} + ${man(CALC_DEFAULTS.taxPerYear)} = ${man1(basic.annual)}`,
+        ],
+        result: `한 달 ${man1(basic.monthly)}입니다. 이 가운데 ${pct(FIXED, basic.annual)}가 보험료와 자동차세입니다.`,
+      },
+      {
+        type: "example",
+        title: "예시 2. 절반인 7,500km만 타는 경우",
+        given: [["연 주행거리", km(7500)], ["나머지 조건", "예시 1과 같음"]],
+        steps: [
+          `연 충전비: ${won(light.annualCharge)}`,
+          `연 유지비: ${man1(light.annual)}`,
+        ],
+        result: `한 달 ${man1(light.monthly)}으로, 거리는 50% 줄었는데 유지비는 ${pct(basic.annual - light.annual, basic.annual)}만 줄었습니다. 적게 타는 사람에게는 충전 단가보다 보험 견적이 더 중요합니다.`,
+      },
+      {
+        type: "table",
+        title: "연 주행거리별 유지비",
+        headers: ["연 주행거리", "충전비", "연 유지비", "월 유지비", "고정비 비중"],
+        rows: KM_ROWS,
+        note: `보험료 ${man(CALC_DEFAULTS.insurancePerYear)}, 자동차세 ${man(CALC_DEFAULTS.taxPerYear)}, 완속 충전만 쓰는 조건입니다. 보험 견적이 180만원이면 15,000km 기준 월 유지비는 ${man1(quote.monthly)}으로 올라갑니다.`,
+      },
+    ],
+  },
+  {
+    heading: "가솔린차에서 넘어올 때 없어지는 항목과 남는 항목",
     blocks: [
       {
         type: "table",
-        headers: ["항목", "전기차에서", "비고"],
+        headers: ["항목", "테슬라에서", "메모"],
         rows: [
-          ["엔진오일 교체", "사라짐", "엔진이 없어 해당 없음"],
-          ["미션오일·타이밍벨트", "사라짐", "구동계 구조가 다름"],
-          ["점화플러그·에어클리너", "사라짐", "내연기관 고유 소모품"],
-          ["배기계·머플러 정비", "사라짐", "배기 계통 자체가 없음"],
-          ["브레이크 패드", "교체 주기 길어짐", "회생 제동으로 마모가 느린 편"],
-          ["타이어", "오히려 짧아질 수 있음", "차체 중량·초기 토크 영향"],
-          ["와이퍼·에어컨 필터", "동일", "일반 차량과 같은 주기"],
-          ["냉각수·브레이크액", "동일", "점검·교체 필요"],
-        ],
-      },
-      {
-        type: "callout",
-        tone: "warn",
-        title: "타이어를 과소평가하지 마세요",
-        text: "정비비가 줄어든 만큼을 타이어가 가져가는 경우가 많습니다. 전기차는 배터리 무게 때문에 차체가 무겁고 초기 토크가 커서 마모가 빠른 편입니다. 4짝 교체는 몇 년에 한 번이지만 금액이 크므로, 연 단위 유지비에 분할해 반영해두는 편이 좋습니다.",
-      },
-    ],
-  },
-  {
-    heading: "보험료가 유지비에서 가장 큰 변수인 이유",
-    lead: "계산기 기본값은 연 " +
-      (CALC_DEFAULTS.insurancePerYear / 10000).toLocaleString() +
-      "만원이지만, 실제 보험료는 사람에 따라 두 배 이상 차이가 납니다.",
-    blocks: [
-      {
-        type: "list",
-        title: "보험료를 좌우하는 요인",
-        items: [
-          "차량가액 — 차값이 높을수록 자차 보험료가 오릅니다. 전기차는 동급 내연기관차보다 차값이 높은 편입니다.",
-          "운전 경력과 할인할증 등급 — 무사고 기간이 길수록 유리합니다.",
-          "운전자 연령 한정 특약 — 범위를 좁힐수록 보험료가 내려갑니다.",
-          "자기부담금 설정 — 높게 잡으면 보험료는 내려가지만 사고 시 부담이 커집니다.",
-          "주행거리 특약 — 연 주행거리가 적으면 마일리지 할인을 받을 수 있습니다.",
+          ["엔진오일, 점화플러그, 타이밍벨트", "없음", "엔진이 없음"],
+          ["브레이크 패드", "덜 닳음", "감속할 때 회생 제동을 먼저 씀"],
+          ["타이어", "그대로 듦", "무거운 차체와 강한 출발 힘 때문에 더 빨리 닳을 수 있음"],
+          ["에어컨 필터, 와이퍼, 워셔액", "그대로 듦", "가솔린차와 같음"],
+          ["브레이크액 점검", "그대로 듦", "차량 설명서의 주기를 따름"],
         ],
       },
       {
         type: "text",
         paragraphs: [
-          "이 항목들 때문에 '테슬라 보험료는 얼마'라는 질문에는 일반적인 답이 나오기 어렵습니다. 같은 차라도 30대 무사고 운전자와 20대 초보 운전자의 보험료는 크게 다릅니다.",
-          "가장 정확한 방법은 가입 중인 보험사나 비교 서비스에서 해당 차종으로 가견적을 받아, 그 숫자를 계산기의 연 보험료 자리에 직접 넣는 것입니다. 기본값을 그대로 두면 결과가 실제와 크게 어긋날 수 있습니다.",
+          "타이어와 사고 수리는 몇 년에 한 번 큰돈으로 나가서 이 계산에 없습니다. 예를 들어 4년에 한 번 100만원이 든다고 보면 1년에 25만원입니다. 그 금액을 보험료 칸에 더해 넣으면 월 유지비에 반영됩니다.",
         ],
       },
     ],
   },
   {
-    heading: "계산에 잡히지 않는 목돈 지출",
-    lead: "월 유지비는 매달 규칙적으로 나가는 돈입니다. 그런데 실제 소유 과정에서는 몇 년에 한 번씩 목돈이 나갑니다.",
+    heading: "유지비를 낮게 잡게 되는 실수",
     blocks: [
       {
         type: "list",
         items: [
-          "타이어 4짝 교체 — 주행 조건에 따라 다르지만 몇 년에 한 번 발생하며 금액이 큽니다.",
-          "차량 검사 — 정기 검사 주기에 맞춰 비용이 발생합니다.",
-          "보증 기간 종료 후 수리 — 보증이 끝난 뒤의 고장 수리비는 온전히 부담이 됩니다.",
-          "홈 충전기 설치 — 초기 1회 비용이지만 개별 설치 시 금액이 작지 않습니다.",
-          "휠 손상·복원 — 도로 여건에 따라 발생할 수 있는 비정기 지출입니다.",
-        ],
-      },
-      {
-        type: "callout",
-        title: "실무적인 대비법",
-        text: "예상되는 목돈 지출을 발생 주기로 나눠 연 단위 금액으로 환산한 뒤, 계산기의 연 보험료 항목에 더해 넣어보세요. 예를 들어 4년에 한 번 100만원이 든다면 연 25만원을 더하는 식입니다. 그러면 월 유지비가 좀 더 현실적인 값이 됩니다.",
-      },
-    ],
-  },
-  {
-    heading: "유지비를 실제로 줄이는 방법",
-    blocks: [
-      {
-        type: "steps",
-        items: [
-          "완속 충전 비율을 올립니다. 유지비에서 손댈 수 있는 가장 큰 항목이 충전비이고, 그 안에서 가장 큰 변수가 단가입니다.",
-          "보험 갱신 시 특약을 재점검합니다. 운전자 범위·주행거리 특약만 조정해도 차이가 납니다.",
-          "타이어 공기압을 규정치로 유지합니다. 전비가 좋아져 충전비가 줄고 마모도 고르게 진행됩니다.",
-          "급가속 빈도를 줄입니다. 전비와 타이어 수명 양쪽에 영향을 줍니다.",
-          "겨울철 프리컨디셔닝을 활용합니다. 주행 중 전력 소모를 줄여 전비 손실을 완화할 수 있습니다.",
-        ],
-      },
-      {
-        type: "text",
-        paragraphs: [
-          "반대로 유지비를 줄이겠다고 필요한 점검을 미루는 것은 권하지 않습니다. 브레이크액이나 냉각수처럼 주기적 관리가 필요한 항목은 전기차에도 그대로 남아 있습니다.",
-        ],
-      },
-    ],
-  },
-  {
-    heading: "유지비에 대해 자주 묻는 것들",
-    blocks: [
-      {
-        type: "faq",
-        items: [
-          {
-            q: "유지비에 감가상각은 포함되나요?",
-            a: "포함되지 않습니다. 이 계산기는 충전비·보험료·자동차세처럼 매년 실제로 통장에서 빠져나가는 운영비만 다룹니다. 차량 가치 하락까지 포함한 진짜 소유 비용을 보려면 총소유비용(TCO) 계산기를 사용하세요. 보통 감가상각이 운영비보다 큰 금액이라, 두 계산의 결과 차이가 상당합니다.",
-          },
-          {
-            q: "충전 단가는 무엇을 넣어야 하나요?",
-            a: "평소 가장 많이 이용하는 충전 방식의 단가를 넣으면 됩니다. 완속과 급속을 섞어 쓴다면 충전비 계산기에서 비율을 반영한 가중 평균 단가를 먼저 구한 뒤, 그 값을 여기에 입력하는 편이 정확합니다.",
-          },
-          {
-            q: "전기차 자동차세는 왜 정액인가요?",
-            a: "자동차세는 배기량을 기준으로 부과하는데 전기차는 배기량이 없어 별도의 정액 기준이 적용됩니다. 지방교육세가 함께 부과되므로 실제 납부액은 본세보다 조금 큽니다. 세제는 정책에 따라 바뀔 수 있으므로 최신 기준을 함께 확인하세요.",
-          },
-          {
-            q: "전비는 어떤 값을 넣는 게 맞나요?",
-            a: "차량 화면에 표시되는 최근 평균 전비를 넣는 것이 가장 정확합니다. 아직 차가 없다면 인증 전비보다 다소 낮춘 값을 쓰는 편이 현실적입니다. 겨울철 유지비의 상한선을 보고 싶다면 전비를 20~30% 낮춰 한 번 더 계산해보세요.",
-          },
-          {
-            q: "내연기관차보다 유지비가 얼마나 적게 드나요?",
-            a: `연료비 차이가 가장 큽니다. 동급 가솔린차(연비 ${CALC_DEFAULTS.ice.fuelEfficiency}km/L, 휘발유 ${CALC_DEFAULTS.ice.fuelPrice.toLocaleString()}원/L 가정)로 연 15,000km를 달리면 연료비만 약 212만원인 반면, 같은 조건의 전기차 충전비는 약 82만원 수준입니다. 여기에 엔진 정비 항목이 줄어드는 효과가 더해집니다. 구체적인 차이는 전환 비교 계산기에서 본인 조건으로 확인할 수 있습니다.`,
-          },
+          "보험료 기본값을 그대로 쓰는 경우. 나이, 사고 이력, 특약에 따라 가장 크게 달라지는 항목입니다. 보험사에서 같은 트림으로 견적을 받아 바꾸세요.",
+          "보조금 뺀 값으로 보험료를 짐작하는 경우. 자차 보험료는 차량가액을 따라가므로 보조금을 받아도 그만큼 내려가지 않습니다.",
+          `급속을 자주 쓰면서 완속 단가로 계산하는 경우. 충전비 계산기에서 평균 단가를 구해 이 칸에 넣으세요. 전부 공공 급속(${CALC_DEFAULTS.fastPrice}원)이면 15,000km 충전비가 ${man1(upkeep(15000, { chargePrice: CALC_DEFAULTS.fastPrice }).annualCharge)}이 됩니다.`,
+          "자동차세를 한 번에 내는 돈으로 생각하는 경우. 보통 6월과 12월에 반씩 고지됩니다. 월 예산에는 12로 나눈 값을 넣습니다.",
+          "유지비가 싸다고 총비용도 싸다고 보는 경우. 할부와 차값 하락은 여기에 없습니다. 두 가지는 월 실제 부담금 계산기와 총소유비용 계산기에 나눠 담았습니다.",
         ],
       },
     ],
@@ -243,24 +181,10 @@ export default function MaintenancePage() {
           sections={SECTIONS}
           currentHref="/calc/maintenance"
           dataDate={CALC_DATA_DATE}
-          dataNote="보험료·자동차세·전비 기본값은 공개 자료를 바탕으로 한 가정값입니다. 특히 보험료는 개인별 편차가 가장 큰 항목이므로 가견적 금액으로 바꿔 계산하세요."
-          relatedHeading="유지비를 확인했다면 이어서 볼 계산기"
+          dataNote="보험료와 전비는 이 사이트의 가정값입니다. 보험료는 사람마다 가장 크게 달라지므로 본인 견적으로 바꿔 계산하세요."
           sources={[
-            {
-              name: "테슬라 공식 — 차량 사양",
-              url: "https://www.tesla.com/ko_kr",
-              note: "전비·차량 정보",
-            },
-            {
-              name: "위택스 — 지방세 안내",
-              url: "https://www.wetax.go.kr",
-              note: "자동차세 기준",
-            },
-            {
-              name: "오피넷 — 전국 평균 유가",
-              url: "https://www.opinet.co.kr",
-              note: "내연기관 연료비 비교 근거",
-            },
+            ASSUMPTION_SOURCES.publicCharge,
+            ASSUMPTION_SOURCES.carTax,
           ]}
         />
       </div>

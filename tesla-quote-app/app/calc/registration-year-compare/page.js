@@ -6,6 +6,9 @@ import { loadSubsidySnapshot } from "@/lib/subsidy";
 import { TRIM_CATALOG } from "@/lib/regions";
 import { COMPARE_YEARS, POLICY_YEARS } from "@/lib/policyYears";
 import { ACQ_TAX_SOURCES } from "@/lib/acquisitionTax";
+import { carBasis, man } from "@/lib/calcExamples";
+import { compareRegistrationYears } from "@/lib/registrationYearCompare";
+import { VEHICLE_TRIMS } from "@/lib/vehicleData";
 
 const { thisYear, nextYear } = COMPARE_YEARS;
 const PAGE_URL = "https://www.paytesla.kr/calc/registration-year-compare";
@@ -50,17 +53,40 @@ const jsonLd = {
 };
 
 const P_NEXT = POLICY_YEARS[nextYear];
-const man = (won) => `${Math.round(won / 10000).toLocaleString()}만원`;
+const P_THIS = POLICY_YEARS[thisYear];
+const FLOOR = P_NEXT.nationalPriceRule.fullBelow;
 
-/*
- * ⚠ 사람 검토 필요(DRAFT) — 아래 해설은 초안입니다.
- * 제도 상태(예고·미발표)가 바뀌면 lib/policyYears.js와 함께 문구를 검토하세요.
- * 금액은 모두 lib/policyYears.js에서 가져오며 본문에 직접 적지 않습니다.
- */
-const SECTIONS_DRAFT_NEEDS_REVIEW = [
+const compareTrim = (trimId, assumeSameSubsidy = true) => {
+  const car = carBasis(trimId);
+  const r = compareRegistrationYears({
+    basePrice: car.price,
+    subsidy: {
+      national_subsidy_manwon: car.subsidy.nationalManwon,
+      local_subsidy_manwon: car.subsidy.local / 10000,
+      total_subsidy_manwon: car.subsidy.total / 10000,
+    },
+    assumeSameSubsidy,
+    thisYear,
+    nextYear,
+  });
+  const gov = r.scenarios.find((s) => s.id === "gov");
+  const lapse = r.scenarios.find((s) => s.id === "lapse");
+  const taxNext = (id) => r.nextYear.acqTax.find((s) => s.id === id).tax;
+  return { car, r, gov, lapse, taxThis: r.thisYear.acqTax[0].tax, taxGov: taxNext("gov"), taxLapse: taxNext("lapse") };
+};
+
+const ex1 = compareTrim("my-rwd");
+const ex2 = compareTrim("my-lr");
+
+const TAX_ROWS = VEHICLE_TRIMS.map((t) => {
+  const x = compareTrim(t.id);
+  return [t.trimFull, man(t.priceKrw), man(x.taxThis), man(x.taxGov), man(x.taxLapse)];
+});
+
+const SECTIONS = [
   {
-    heading: `${thisYear}년과 ${nextYear}년, 무엇이 달라지나`,
-    lead: "해가 바뀌면 같은 차라도 등록 시점의 제도가 적용됩니다. 확정된 것과 예고만 된 것을 구분해서 봐야 합니다.",
+    heading: `${thisYear}년 12월에 등록할까, ${nextYear}년으로 넘길까`,
+    lead: "이 계산기는 같은 트림을 같은 지역에서 등록할 때 해가 바뀌면 얼마가 달라지는지 비교합니다. 정해진 값과 아직 정해지지 않은 값을 나눠 보여 줍니다.",
     blocks: [
       {
         type: "table",
@@ -68,73 +94,75 @@ const SECTIONS_DRAFT_NEEDS_REVIEW = [
         rows: [
           [
             "취득세 감면 한도",
-            man(POLICY_YEARS[thisYear].acqTax[0].cap),
-            P_NEXT.acqTax.map((s) => `${s.label} ${man(s.cap)}`).join(" / "),
-            "예고(국회 심의 중)",
+            man(P_THIS.acqTax[0].cap),
+            P_NEXT.acqTax.map((s) => `${s.label} ${s.cap ? man(s.cap) : "감면 없음"}`).join(" / "),
+            "국회 심의 중",
           ],
-          [
-            "국비 100% 기본가격 기준",
-            `${man(POLICY_YEARS[thisYear].nationalPriceRule.fullBelow)} 미만`,
-            `${man(P_NEXT.nationalPriceRule.fullBelow)} 미만`,
-            "예고",
-          ],
-          [
-            "국비 50% 기본가격 상한",
-            `${man(POLICY_YEARS[thisYear].nationalPriceRule.halfBelow)} 미만`,
-            `${man(P_NEXT.nationalPriceRule.halfBelow)} 미만`,
-            "예고",
-          ],
-          [
-            "개별소비세 감면 한도",
-            man(POLICY_YEARS[thisYear].exciseCap.value),
-            man(P_NEXT.exciseCap.value),
-            "예고(공포 전)",
-          ],
-          ["차종별 국비·지방비", "저장 자료", "—", "미발표"],
+          ["국비 전액 기준(기본가격)", `${man(P_THIS.nationalPriceRule.fullBelow)} 미만`, `${man(FLOOR)} 미만`, "예고"],
+          ["국비 절반 기준(기본가격)", `${man(P_THIS.nationalPriceRule.halfBelow)} 미만`, `${man(P_NEXT.nationalPriceRule.halfBelow)} 미만`, "예고"],
+          ["개별소비세 감면 한도", man(P_THIS.exciseCap.value), man(P_NEXT.exciseCap.value), "국회 통과 보도, 공포 전"],
+          ["차종별 국비·지방비", "누리집 등록 금액", "없음", "미발표"],
         ],
-        note: "예고 항목은 국회 의결·공포나 지침 확정 후 달라질 수 있습니다. 확정되면 이 표와 계산기가 함께 갱신됩니다.",
+        note: `제도 항목은 ${P_NEXT.acqTax[0].checkedAt.replaceAll("-", ".")}에 확인했습니다. 법안이 의결되거나 지침이 나오면 이 표와 계산기를 함께 고칩니다.`,
+      },
+      {
+        type: "formula",
+        lines: [
+          "과세표준 = 출고가 ÷ 1.1 (부가세 제외)",
+          "취득세 = 과세표준 × 7% − 감면 한도 (0원 아래로는 내려가지 않음)",
+          "연도별 합계 = 출고가 − 보조금 + 취득세",
+        ],
       },
     ],
   },
   {
-    heading: "취득세가 두 가지로 나오는 이유",
+    heading: "취득세만 놓고 보면 트림마다 얼마나 오르나",
     blocks: [
       {
-        type: "text",
-        paragraphs: [
-          `현행 지방세특례제한법의 전기차 취득세 감면은 ${thisYear}년 12월 31일 취득분까지만 적용됩니다. 정부는 감면 한도를 ${man(P_NEXT.acqTax[0].cap)}으로 줄여 연장하는 개정안을 냈지만 아직 국회 심의 중입니다.`,
-          "개정안이 통과되면 '정부 개정안' 금액을, 통과되지 않으면 감면 없이 '개정안 미통과 시' 금액을 내게 됩니다. 계산기는 두 경우를 모두 보여줍니다.",
-        ],
+        type: "table",
+        headers: ["트림", "출고가", `${thisYear}년`, `${nextYear}년 개정안 통과`, `${nextYear}년 감면 종료`],
+        rows: TAX_ROWS,
+        note: `개정안이 통과되면 감면 한도가 ${man(P_NEXT.acqTax[0].cap)}으로 줄고, 통과되지 않으면 감면이 사라집니다. 올해 취득세가 이미 나오는 트림은 어느 쪽이든 한도가 줄어든 만큼 더 냅니다.`,
       },
     ],
   },
   {
-    heading: "계산에 넣지 않은 것",
+    heading: "보조금까지 넣은 서울 예시",
+    lead: `${nextYear}년 보조금은 발표되지 않았습니다. 아래 두 예시는 올해 금액이 그대로 이어진다고 가정하고, 예고된 가격 기준만 적용했습니다.`,
+    blocks: [
+      {
+        type: "example",
+        title: `예시 1. ${ex1.car.name}, 출고가 ${man(ex1.car.price)}`,
+        given: [["올해 보조금", man(ex1.r.thisYear.subsidyWon)], ["올해 취득세", man(ex1.taxThis)], ["내년 보조금(가정)", man(ex1.r.nextYear.subsidyWon)], ["내년 취득세(개정안)", man(ex1.taxGov)]],
+        steps: [
+          `올해 합계: ${man(ex1.car.price)} − ${man(ex1.r.thisYear.subsidyWon)} + ${man(ex1.taxThis)} = ${man(ex1.r.thisYear.total)}`,
+          `내년 합계: ${man(ex1.car.price)} − ${man(ex1.r.nextYear.subsidyWon)} + ${man(ex1.taxGov)} = ${man(ex1.gov.total)}`,
+        ],
+        result: `개정안이 통과되면 ${man(ex1.gov.totalDiff)}, 감면이 끝나면 ${man(ex1.lapse.totalDiff)} 더 듭니다. 출고가가 내년 전액 기준 ${man(FLOOR)}보다 ${man(FLOOR - ex1.car.price)} 낮을 뿐이라, 차값이 조금만 올라도 국비가 절반이 됩니다.`,
+      },
+      {
+        type: "example",
+        title: `예시 2. ${ex2.car.name}, 출고가 ${man(ex2.car.price)}`,
+        given: [["올해 보조금", man(ex2.r.thisYear.subsidyWon)], ["올해 취득세", man(ex2.taxThis)], ["내년 보조금(가정)", man(ex2.r.nextYear.subsidyWon)], ["내년 취득세(개정안)", man(ex2.taxGov)]],
+        steps: [
+          `올해 합계: ${man(ex2.r.thisYear.total)}`,
+          `내년 합계: ${man(ex2.gov.total)}`,
+        ],
+        result: `개정안이 통과되면 ${man(ex2.gov.totalDiff)}, 감면이 끝나면 ${man(ex2.lapse.totalDiff)} 더 듭니다. 이 트림은 올해도 국비가 절반만 나오는 구간이라 가격 기준 변화의 영향은 받지 않습니다.`,
+      },
+    ],
+  },
+  {
+    heading: "연말에 서두르다 놓치는 것",
     blocks: [
       {
         type: "list",
         items: [
-          `${nextYear}년 차종별 보조금 — 발표 전이라 기본값은 '미발표'입니다. '올해와 같다고 가정'을 켜야 숫자가 나옵니다.`,
-          "개별소비세 감면 한도 변화 — 테슬라가 차값을 어떻게 정할지 알 수 없어 금액에 반영하지 않았습니다.",
-          "탁송료·등록 비용·보험료·할부 이자.",
-        ],
-      },
-    ],
-  },
-  {
-    heading: "자주 묻는 것들",
-    blocks: [
-      {
-        type: "faq",
-        items: [
-          {
-            q: "계약을 올해 하면 올해 기준이 적용되나요?",
-            a: "아닙니다. 보조금과 취득세는 등록(취득) 시점, 개별소비세는 차량 반출일 기준입니다. 올해 계약해도 등록이 내년이면 내년 제도가 적용됩니다.",
-          },
-          {
-            q: `${nextYear}년 보조금은 언제 나오나요?`,
-            a: "국비는 보통 연초 기후에너지환경부 지침으로, 지방비는 그 뒤 지자체 공고로 정해집니다. 발표 전까지 이 계산기는 금액을 만들어 쓰지 않습니다.",
-          },
+          "계약일로 판단하는 경우. 취득세와 보조금은 차를 등록하는 시점, 개별소비세는 차가 출고장에서 나오는 날이 기준입니다. 12월에 계약해도 1월에 등록하면 내년 기준입니다.",
+          "보조금 접수가 끝난 지역에서 올해 금액을 기대하는 경우. 서울과 인천은 2026년 신청을 11월 30일에 마감했습니다. 이 지역에서 지금 등록하면 취득세 감면은 받아도 보조금은 받지 못할 수 있습니다.",
+          "내년 보조금이 올해와 같다고 믿는 경우. ‘올해와 같다고 가정’을 켠 결과는 비교용일 뿐입니다. 국비 지침은 보통 연초에 나오고 지자체 공고는 그 뒤에 나옵니다.",
+          "개별소비세 감면 축소를 그대로 차값에 더하는 경우. 테슬라가 판매가를 어떻게 정할지 알 수 없어 이 계산에는 넣지 않았습니다.",
+          "연식 차이를 빼놓는 경우. 12월 말에 등록한 차는 며칠 뒤 한 해 지난 차가 됩니다. 몇 년 안에 팔 생각이면 중고 시세에서 손해를 볼 수 있습니다.",
         ],
       },
     ],
@@ -185,7 +213,7 @@ export default function RegistrationYearComparePage() {
 
       <div className="mt-10">
         <CalcContent
-          sections={SECTIONS_DRAFT_NEEDS_REVIEW}
+          sections={SECTIONS}
           currentHref="/calc/registration-year-compare"
           dataDate={snapshot.dataDate}
           dataNote="보조금 자료 기준일입니다. 제도 항목의 확인일은 계산기 각 항목에 표시됩니다."

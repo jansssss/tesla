@@ -1,7 +1,8 @@
 import TcoCalculator from "@/components/calc/TcoCalculator";
 import CalcContent from "@/components/calc/CalcContent";
 import PurchaseCrossLinks from "@/components/calc/PurchaseCrossLinks";
-import { CALC_DATA_DATE, CALC_DEFAULTS } from "@/lib/calcExtra";
+import { ASSUMPTION_SOURCES, CALC_DATA_DATE, CALC_DEFAULTS, FUEL_PRICE } from "@/lib/calcExtra";
+import { REGION, carBasis, impliedDepreciation, km, man, man1, subsidyFor, tcoFor } from "@/lib/calcExamples";
 
 export const metadata = {
   title: "테슬라 총소유비용(TCO) 계산기 — 내연기관 대비 차이",
@@ -18,152 +19,131 @@ export const metadata = {
   alternates: { canonical: "https://www.paytesla.kr/calc/tco" },
 };
 
+const RATE = CALC_DEFAULTS.depreciationRate;
+const car = carBasis("my-rwd");
+const jeju = carBasis("my-rwd", REGION.jeju);
+const run = (over = {}) => tcoFor({ price: car.price, subsidy: car.subsidy.total, annualKm: 15000, ...over });
+const y5 = run();
+const y3 = run({ years: 3 });
+const y7 = run({ years: 7 });
+const jeju5 = run({ subsidy: jeju.subsidy.total });
+
+const RATE_ROWS = [8, 10, 12, 15, 18].map((r) => {
+  const x = run({ rate: r });
+  return [`${r}%`, man(x.residual), man(x.depreciation), man(x.total), man1(x.monthly)];
+});
+
+const SALE_ROWS = [40000000, 35000000, 30000000, 25000000].map((sale) => {
+  const rate = impliedDepreciation(car.price, sale, 3);
+  const x = run({ rate, years: 3 });
+  return [man(sale), `${rate.toFixed(1)}%`, man(car.net - sale), man(x.total), man1(x.monthly)];
+});
+
+// 가솔린차 두 대(4,000만원·3,000만원)와 같은 감가율로 5년 비교
+const ICE_PRICES = [40000000, 30000000];
+const iceRows = [5000, 10000, 15000, 20000, 25000].map((d) => {
+  const runs = ICE_PRICES.map((icePrice) => run({ annualKm: d, icePrice }));
+  return [km(d), man(runs[0].total), ...runs.map((x) => man(x.iceTotal))];
+});
+/** 5년 총비용이 같아지는 연 주행거리(백 km 단위). 차이는 주행거리에 비례하므로 두 점으로 구한다 */
+const breakEvenKm = (icePrice) => {
+  const at0 = run({ annualKm: 0, icePrice }).iceDiff;
+  const at10k = run({ annualKm: 10000, icePrice }).iceDiff;
+  return Math.round(((-at0 / (at10k - at0)) * 10000) / 100) * 100;
+};
+const [even40, even30] = ICE_PRICES.map(breakEvenKm);
+
 const SECTIONS = [
   {
-    heading: "차에 들어가는 가장 큰 비용은 매달 나가는 돈이 아니다",
-    lead: "월 납입금과 충전비는 통장에서 빠져나가니 눈에 보입니다. 그런데 실제로 가장 큰 비용은 눈에 보이지 않는 곳에서 발생합니다. 차값이 떨어지는 것, 즉 감가상각입니다.",
+    heading: "사서 타다가 팔 때까지 얼마를 쓰는가",
+    lead: "총소유비용(TCO)은 차값에서 되팔 때 받을 돈을 빼고, 타는 동안 낸 보험료와 충전비를 더한 금액입니다.",
     blocks: [
-      {
-        type: "text",
-        paragraphs: [
-          "5,000만원짜리 차를 5년 타고 2,600만원에 팔았다면, 그 5년 동안 2,400만원을 쓴 것입니다. 매달 40만원씩 나간 셈인데, 이 돈은 통장 내역 어디에도 찍히지 않습니다.",
-          "총소유비용(TCO, Total Cost of Ownership)은 이 보이지 않는 비용을 눈에 보이는 비용과 합쳐서 보는 개념입니다. '차를 사서 일정 기간 타고 팔 때까지' 실제로 부담한 전체 금액이라고 생각하면 됩니다.",
-          "그래서 TCO로 보면 순위가 뒤집히는 경우가 자주 생깁니다. 월 납입금이 싼 차가 감가가 크면 총비용은 더 비쌀 수 있고, 그 반대도 마찬가지입니다.",
-        ],
-      },
       {
         type: "formula",
         lines: [
-          "잔존가치 = 차량가 × (1 − 감가상각률)^보유연수",
-          "감가상각비 = (차량가 − 보조금) − 잔존가치",
-          "운영비 = (연 보험료 + 연 충전비) × 보유연수",
-          "총소유비용 = 감가상각비 + 운영비",
-          "월 평균 = 총소유비용 ÷ (보유연수 × 12)",
+          "팔 때 가치 = 출고가 × (1 − 연 감가율)^보유 연수",
+          "차값 하락 = (출고가 − 보조금) − 팔 때 가치",
+          "총소유비용 = 차값 하락 + (연 보험료 + 연 충전비) × 보유 연수",
         ],
-        note: "이 계산기는 현금 구매 기준입니다. 할부 이자는 포함되지 않으므로, 할부로 구매한다면 총 이자액을 별도로 더해서 보세요.",
-      },
-      {
-        type: "callout",
-        title: "예시로 감을 잡으면",
-        text: `차량가 4,999만원, 보조금 700만원, 연 감가율 ${CALC_DEFAULTS.depreciationRate}%, 보험 ${(CALC_DEFAULTS.insurancePerYear / 10000).toLocaleString()}만원, 충전비 72만원, 5년 보유로 계산하면 총소유비용은 약 2,619만원, 월 평균 약 43.6만원입니다. 이 중 감가상각비가 약 1,659만원으로 63%를 차지합니다.`,
+        note: `팔 때 가치는 보조금을 빼기 전 출고가에서 계산합니다. 중고 시세는 전 주인이 보조금을 얼마나 받았는지 따지지 않기 때문입니다. 감가율 ${RATE}%는 이 사이트의 가정입니다.`,
       },
     ],
   },
   {
-    heading: "감가상각률을 얼마로 잡을 것인가",
-    lead: "TCO 계산에서 결과를 가장 크게 흔드는 값입니다. 이 숫자를 잘못 잡으면 나머지 계산이 다 정확해도 결론이 달라집니다.",
+    heading: `${car.name}를 3년, 5년, 7년 탈 때`,
+    blocks: [
+      {
+        type: "example",
+        title: "예시 1. 서울에서 사서 5년, 1년에 15,000km",
+        given: [["출고가", man(car.price)], ["서울 보조금", man(car.subsidy.total)], ["연 감가율", `${RATE}%`], ["보험료", `연 ${man(CALC_DEFAULTS.insurancePerYear)}`]],
+        steps: [
+          `5년 뒤 가치: ${man(y5.residual)}`,
+          `차값 하락: ${man(car.net)} − ${man(y5.residual)} = ${man(y5.depreciation)}`,
+          `보험료와 충전비: (${man(CALC_DEFAULTS.insurancePerYear)} + ${man(y5.charge)}) × 5년 = ${man(y5.operating)}`,
+        ],
+        result: `5년 동안 ${man(y5.total)}, 한 달 평균 ${man1(y5.monthly)}입니다. 이 가운데 ${Math.round((y5.depreciation / y5.total) * 100)}%가 차값 하락입니다.`,
+      },
+      {
+        type: "example",
+        title: "예시 2. 같은 차를 3년 또는 7년 타는 경우",
+        given: [["3년 총비용", man(y3.total)], ["7년 총비용", man(y7.total)]],
+        steps: [
+          `3년: 한 달 평균 ${man1(y3.monthly)}`,
+          `7년: 한 달 평균 ${man1(y7.monthly)}`,
+        ],
+        result: `오래 탈수록 한 달 평균은 ${man1(y3.monthly)}에서 ${man1(y7.monthly)}으로 ${y7.monthly < y3.monthly ? "내려갑니다" : "바뀝니다"}. 다만 7년에는 보증이 끝난 뒤의 수리비가 들어 있지 않습니다.`,
+      },
+    ],
+  },
+  {
+    heading: "감가율을 모르면 중고 시세에서 거꾸로 구한다",
+    lead: "감가율은 결과를 가장 크게 바꾸는 값인데 정답이 없습니다. 중고차 사이트에서 3년 된 같은 트림의 판매가를 찾아 아래 표에 대 보세요.",
     blocks: [
       {
         type: "table",
-        headers: ["연 감가율", "5년 뒤 잔존 비율", "어떤 경우에 해당하나"],
-        rows: [
-          ["8%", "약 66%", "감가가 느린 인기 차종"],
-          ["10%", "약 59%", "비교적 방어가 잘 되는 경우"],
-          ["12%", "약 53%", "일반적인 가정값"],
-          ["15%", "약 44%", "감가가 빠른 구간"],
-          ["18%", "약 37%", "모델 변경·가격 인하가 겹친 경우"],
-        ],
-        note: "잔존 비율 = (1 − 감가율)^5로 계산한 값입니다. 실제 중고 시세는 주행거리·사고 이력·색상·옵션·시장 상황에 따라 크게 달라집니다.",
+        title: `${car.name}를 3년 뒤 이 값에 판다면`,
+        headers: ["3년 뒤 매각가", "넣을 감가율", "차값 하락", "3년 총비용", "한 달 평균"],
+        rows: SALE_ROWS,
+        note: "매각가는 시세 예측이 아니라 계산용 예시입니다. 감가율 = 1 − (매각가 ÷ 출고가)^(1/3)으로 구했습니다.",
+      },
+      {
+        type: "table",
+        title: "5년 보유일 때 감가율에 따른 차이",
+        headers: ["연 감가율", "5년 뒤 가치", "차값 하락", "5년 총비용", "한 달 평균"],
+        rows: RATE_ROWS,
+      },
+    ],
+  },
+  {
+    heading: "가솔린차와 비교하면 몇 km부터 유리한가",
+    lead: "비교할 가솔린차의 가격에 따라 답이 달라집니다. 5년 총비용을 두 가격으로 계산했습니다.",
+    blocks: [
+      {
+        type: "table",
+        headers: ["연 주행거리", car.name, ...ICE_PRICES.map((p) => `${man(p)} 가솔린차`)],
+        rows: iceRows,
+        note: `가솔린차는 연비 ${CALC_DEFAULTS.ice.fuelEfficiency}km/L, 휘발유 ${FUEL_PRICE.gasoline.toLocaleString()}원(${FUEL_PRICE.week} 전국 평균), 연 정비비 ${man(CALC_DEFAULTS.ice.maintenancePerYear)} 가정입니다. 보험료는 두 차에 같은 값을 넣었습니다.`,
       },
       {
         type: "text",
         paragraphs: [
-          "전기차의 중고 시세는 내연기관차보다 변수가 많습니다. 신차 가격이 인하되면 중고 시세가 함께 내려가고, 보조금 정책이 바뀌어도 영향을 받습니다. 배터리 상태에 대한 시장의 평가도 가격에 반영됩니다.",
-          "그래서 하나의 숫자를 고집하기보다, 낙관적인 값과 보수적인 값으로 각각 계산해보고 그 사이 어디쯤이겠거니 하고 보는 편이 현실적입니다. 예산을 세울 때는 보수적인 값(높은 감가율)을 기준으로 두는 것이 안전합니다.",
-        ],
-      },
-      {
-        type: "callout",
-        tone: "warn",
-        title: "보조금과 감가의 관계",
-        text: "감가상각비를 계산할 때 잔존가치는 '보조금 적용 전 차량가'를 기준으로 떨어집니다. 중고 시장에서는 내가 보조금을 얼마 받았는지와 무관하게 차 자체의 시세로 거래되기 때문입니다. 이 계산기도 그 방식을 따릅니다.",
-      },
-    ],
-  },
-  {
-    heading: "보유 기간에 따라 손익이 어떻게 달라지나",
-    lead: "감가는 초기에 가파르고 시간이 지날수록 완만해집니다. 그래서 얼마나 오래 타느냐가 총비용의 성격을 바꿉니다.",
-    blocks: [
-      {
-        type: "table",
-        headers: ["보유 기간", "특징", "누구에게 맞나"],
-        rows: [
-          ["3년", "감가가 가장 가파른 구간만 부담", "차를 자주 바꾸는 경우 — 월 평균 비용이 높음"],
-          ["5년", "감가와 운영비가 균형을 이루는 구간", "가장 일반적인 보유 기간"],
-          ["7년 이상", "감가 부담이 줄고 운영비 비중이 커짐", "오래 타는 경우 — 월 평균 비용이 가장 낮음"],
-        ],
-      },
-      {
-        type: "text",
-        paragraphs: [
-          "계산기에서 보유 기간만 3년, 5년, 7년으로 바꿔보면 월 평균 비용이 확연히 달라지는 것을 볼 수 있습니다. 오래 탈수록 월 평균은 내려갑니다. 초기 감가라는 큰 비용을 더 긴 기간에 나눠 부담하기 때문입니다.",
-          "다만 보유 기간이 길어지면 보증이 끝난 뒤의 수리비 위험이 커집니다. 이 계산기에는 반영되지 않는 부분이므로, 7년 이상 보유를 전제로 한다면 예비비를 별도로 감안하는 편이 좋습니다.",
+          `${man(ICE_PRICES[1])}짜리 가솔린차라면 1년에 약 ${km(even30)}를 넘게 타야 테슬라 쪽 총비용이 적어집니다. ${man(ICE_PRICES[0])}짜리와 비교하면 ${even40 > 0 ? `기준 거리가 약 ${km(even40)}로 내려갑니다` : "적게 타도 테슬라 쪽이 적게 나옵니다"}. 계산기에는 실제로 저울질하는 차의 가격을 넣으세요.`,
+          "두 차의 감가율이 같다고 본 결과입니다. 전기차 중고값이 더 빨리 떨어진다고 생각하면 감가율을 올려 다시 계산해 보세요.",
         ],
       },
     ],
   },
   {
-    heading: "내연기관차와 비교할 때 주의할 점",
-    lead: "이 계산기는 동급 가솔린차의 총비용도 같은 방식으로 계산해 차이를 보여줍니다. 비교가 공정하려면 몇 가지를 맞춰야 합니다.",
+    heading: "총비용을 잘못 읽는 경우",
     blocks: [
       {
         type: "list",
         items: [
-          "차급을 맞추세요. 4,999만원짜리 전기차를 2,500만원짜리 준중형 가솔린차와 비교하면 당연히 내연차가 유리하게 나옵니다.",
-          "감가율을 각각 다르게 볼 수도 있습니다. 이 계산기는 두 차에 같은 감가율을 적용하므로, 차종별 감가 차이가 있다면 결과를 그만큼 감안해서 보세요.",
-          `연료비 가정을 확인하세요. 기본값은 연비 ${CALC_DEFAULTS.ice.fuelEfficiency}km/L, 휘발유 ${CALC_DEFAULTS.ice.fuelPrice.toLocaleString()}원/L입니다. 실제 유가는 변동하므로 최근 값으로 조정하는 편이 정확합니다.`,
-          `내연차 정비비 기본값은 연 ${(CALC_DEFAULTS.ice.maintenancePerYear / 10000).toLocaleString()}만원 가정입니다. 차종과 관리 상태에 따라 달라집니다.`,
-          "주행거리를 실제 값으로 넣으세요. 적게 타면 연료비 차이가 작아져 내연차가 유리해지고, 많이 타면 반대가 됩니다.",
-        ],
-      },
-      {
-        type: "callout",
-        title: "결론이 자주 갈리는 지점",
-        text: "연 주행거리가 1만km 이하이고 차값 차이가 크다면, TCO 기준으로는 내연기관차가 유리하게 나오는 경우가 흔합니다. 반대로 연 2만km 이상 달린다면 전기차가 유리해집니다. 어느 쪽이 정답이라기보다, 본인의 주행량에 따라 답이 달라지는 문제입니다.",
-      },
-    ],
-  },
-  {
-    heading: "이 계산에 포함되지 않은 것들",
-    blocks: [
-      {
-        type: "list",
-        items: [
-          "할부 이자 — 현금 기준 계산이므로 포함되지 않습니다. 할부 구매라면 총 이자를 별도로 더하세요.",
-          "취득세·등록비 — 구매 시점의 초기 비용입니다.",
-          "타이어 교체·비정기 수리 — 몇 년에 한 번 발생하는 목돈입니다.",
-          "홈 충전기 설치비 — 개별 설치가 필요한 경우의 초기 비용입니다.",
-          "자동차세 — 유지비 계산기에는 포함되지만 이 계산기의 운영비 항목에는 보험료와 충전비만 들어갑니다. 필요하면 보험료 항목에 합산해 넣으세요.",
-        ],
-      },
-    ],
-  },
-  {
-    heading: "총소유비용에 대해 자주 묻는 것들",
-    blocks: [
-      {
-        type: "faq",
-        items: [
-          {
-            q: "감가상각비를 왜 비용에 넣나요?",
-            a: "차를 타는 동안 줄어든 차량 가치는 실제로 잃은 돈이기 때문입니다. 5,000만원에 사서 5년 뒤 2,600만원에 팔았다면 2,400만원을 쓴 것입니다. 이 금액을 빼고 '유지비가 월 18만원'이라고만 말하면 실제 부담의 절반도 설명하지 못합니다.",
-          },
-          {
-            q: "할부 이자는 왜 빠져 있나요?",
-            a: "이 계산기는 자금 조달 방식과 무관한 '차 자체의 소유 비용'을 보는 도구입니다. 할부 이자는 어떻게 결제하느냐의 문제라 별도로 봅니다. 이자를 포함한 월 부담은 월 실제 부담금 계산기에서, 총 이자액은 실구매가 계산기에서 확인할 수 있습니다.",
-          },
-          {
-            q: "잔존가치는 어떻게 예상하나요?",
-            a: "정확한 예측은 어렵습니다. 중고차 시세 조회 서비스에서 같은 모델의 3~5년 된 매물 시세를 확인해 역산해보는 것이 가장 현실적인 방법입니다. 그 값을 감가율로 바꿔 계산기에 넣으면 됩니다. 다만 전기차는 신차 가격 인하나 정책 변화에 시세가 민감하게 반응하므로 여유를 두고 보수적으로 잡는 편이 안전합니다.",
-          },
-          {
-            q: "보조금을 많이 받으면 TCO가 크게 내려가나요?",
-            a: "내려갑니다. 보조금은 초기 실구매가를 낮추는데 잔존가치는 원래 차값 기준으로 형성되므로, 보조금만큼 감가상각비가 줄어드는 효과가 있습니다. 지역별 보조금 차이가 총소유비용에 그대로 반영되므로, 정확한 보조금 금액을 실구매가 계산기에서 확인해 넣는 것이 중요합니다.",
-          },
-          {
-            q: "리스나 구독과 비교하려면 어떻게 하나요?",
-            a: "리스료에는 감가상각과 금융 비용이 이미 포함되어 있습니다. 따라서 이 계산기의 총소유비용을 보유 개월수로 나눈 월 평균값과 리스 월 납입료를 비교하면 대략적인 감을 잡을 수 있습니다. 다만 리스는 보험·정비 포함 여부가 상품마다 달라 조건을 맞춰 비교해야 합니다.",
-          },
+          `지역 보조금을 바꾸지 않는 경우. 처음 값은 서울 금액입니다. 제주라면 보조금이 ${man(jeju.subsidy.total)}이라 5년 총비용이 ${man(y5.total - jeju5.total)} 줄어듭니다.`,
+          `취득세를 빼놓는 경우. ${car.name}는 ${man(car.acqTax)}을 등록할 때 냅니다. 총비용에 그대로 더하면 됩니다.`,
+          "할부 이자를 잊는 경우. 이 계산은 현금으로 산다고 봅니다. 할부라면 월 실제 부담금 계산기에서 총이자를 확인해 더하세요.",
+          "의무운행기간 안에 파는 경우. 보조금을 받은 차를 기간 안에 팔거나 말소하면 일부를 돌려줘야 할 수 있습니다. 기간과 환수 비율은 본인이 받은 지자체 공고에서 확인하세요.",
+          "리스료와 바로 비교하는 경우. 리스료에는 차값 하락과 금융 비용이 들어 있지만 보험과 정비는 상품마다 다릅니다. 같은 항목만 남기고 비교해야 합니다.",
         ],
       },
     ],
@@ -186,7 +166,7 @@ export default function TcoPage() {
             내연기관차와 비교합니다. 아래 해설에서 감가상각률을 어떻게 잡아야 하는지 확인하세요.
           </p>
         </header>
-        <TcoCalculator />
+        <TcoCalculator defaultSubsidy={subsidyFor("my-rwd").total} defaultCharging={Math.round(y5.charge)} />
       </div>
 
       <PurchaseCrossLinks
@@ -214,24 +194,12 @@ export default function TcoPage() {
           sections={SECTIONS}
           currentHref="/calc/tco"
           dataDate={CALC_DATA_DATE}
-          dataNote="감가상각률·보험료·정비비 기본값은 공개 자료를 바탕으로 한 가정값입니다. 중고 시세는 시장 상황에 따라 크게 변동하므로, 낙관적인 값과 보수적인 값으로 각각 계산해보는 것을 권합니다."
-          relatedHeading="총소유비용을 확인했다면 이어서 볼 계산기"
+          dataNote="감가율, 보험료, 가솔린차 연비와 정비비는 이 사이트의 가정값입니다. 중고 시세 자료로 검증한 값이 아닙니다."
           sources={[
-            {
-              name: "오피넷 — 전국 평균 유가",
-              url: "https://www.opinet.co.kr",
-              note: "내연기관 연료비 가정 근거",
-            },
-            {
-              name: "테슬라 공식 — 차량 가격",
-              url: "https://www.tesla.com/ko_kr",
-              note: "출고가 기준",
-            },
-            {
-              name: "무공해차 통합누리집",
-              url: "https://www.ev.or.kr",
-              note: "보조금 공식 정보",
-            },
+            ASSUMPTION_SOURCES.subsidy,
+            ASSUMPTION_SOURCES.price,
+            ASSUMPTION_SOURCES.fuel,
+            ASSUMPTION_SOURCES.publicCharge,
           ]}
         />
       </div>

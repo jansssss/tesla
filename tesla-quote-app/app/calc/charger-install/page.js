@@ -1,7 +1,8 @@
 import ChargerInstallCalculator from "@/components/calc/ChargerInstallCalculator";
 import CalcContent from "@/components/calc/CalcContent";
 import PurchaseCrossLinks from "@/components/calc/PurchaseCrossLinks";
-import { CALC_DATA_DATE } from "@/lib/calcExtra";
+import { calcChargerInstall, CALC_DATA_DATE, CALC_DEFAULTS } from "@/lib/calcExtra";
+import { km, man, won } from "@/lib/calcExamples";
 
 export const metadata = {
   title: "전기차 충전기 설치 비용 계산기 — 절감액·회수 기간",
@@ -17,6 +18,29 @@ export const metadata = {
   },
   alternates: { canonical: "https://www.paytesla.kr/calc/charger-install" },
 };
+
+function installExample(title, over) {
+  const p = {
+    installCost: 1500000,
+    efficiency: CALC_DEFAULTS.efficiency,
+    afterSlowRatio: 90,
+    homePrice: 180,
+    publicSlowPrice: CALC_DEFAULTS.slowPrice,
+    fastPrice: CALC_DEFAULTS.fastPrice,
+    ...over,
+  };
+  const r = calcChargerInstall(p);
+  return {
+    type: "example",
+    title,
+    given: [["월 주행거리", km(p.monthlyKm)], ["설치 전 완속 비율", `${p.beforeSlowRatio}%`], ["설치 후 집 충전 비율", `${p.afterSlowRatio}%`], ["설치비", man(p.installCost)]],
+    steps: [
+      `설치 전 평균 단가 ${r.beforePrice}원 → 설치 후 ${r.afterPrice}원`,
+      `월 충전비 ${won(r.beforeMonthly)} → ${won(r.afterMonthly)}`,
+    ],
+    result: `매달 ${won(r.monthlySaving)}을 아껴 설치비를 되찾는 데 ${r.paybackMonths}개월(약 ${(r.paybackMonths / 12).toFixed(1)}년)이 걸립니다.`,
+  };
+}
 
 const SECTIONS = [
   {
@@ -128,31 +152,23 @@ const SECTIONS = [
     ],
   },
   {
-    heading: "충전기 설치에 대해 자주 묻는 것들",
+    heading: "설치비를 되찾는 기간, 두 가지 경우",
+    lead: `설치비 150만원과 집 단가 180원은 예시로 넣은 가정입니다. 공용 완속 ${CALC_DEFAULTS.slowPrice}원, 급속 ${CALC_DEFAULTS.fastPrice}원은 2026년 8월부터 적용된 공공요금입니다.`,
+    blocks: [
+      installExample("예시 1. 급속을 자주 쓰고 한 달 2,000km를 타는 경우", { monthlyKm: 2000, beforeSlowRatio: 20 }),
+      installExample("예시 2. 이미 공용 완속을 쓰고 한 달 800km를 타는 경우", { monthlyKm: 800, beforeSlowRatio: 90 }),
+    ],
+  },
+  {
+    heading: "회수 기간을 짧게 잡게 되는 실수",
     blocks: [
       {
-        type: "faq",
+        type: "list",
         items: [
-          {
-            q: "설치비를 회수하는 데 보통 얼마나 걸리나요?",
-            a: "주행거리와 현재 급속 의존도에 따라 크게 달라집니다. 월 주행거리가 많고 지금 급속을 많이 쓰는 사람은 회수가 빠르고, 이미 저렴한 공용 완속을 쓰고 있다면 오래 걸리거나 회수가 되지 않을 수도 있습니다. 위 계산기에 본인 조건을 넣어 확인하는 것이 가장 정확합니다.",
-          },
-          {
-            q: "아파트인데 개인 충전기를 꼭 놔야 하나요?",
-            a: "단지 공용 충전기가 충분하고 자리 잡기가 어렵지 않다면 굳이 개인 설치를 할 이유는 적습니다. 저녁 시간대에 몇 번 내려가 실제 점유 상황을 확인해보고, 주 2~3회 이상 자리를 못 잡는다면 그때 개인 설치를 검토하는 순서를 권합니다.",
-          },
-          {
-            q: "단독주택은 어떤 점을 확인해야 하나요?",
-            a: "기존 전기 인입 용량이 충전기 부하를 감당할 수 있는지가 핵심입니다. 용량이 부족하면 증설 공사가 필요해 비용이 올라갑니다. 또 분전반에서 주차 위치까지의 배선 거리에 따라 공사비가 달라지므로, 현장 실측 견적을 받아야 정확한 금액을 알 수 있습니다.",
-          },
-          {
-            q: "가정용 충전 단가는 얼마로 잡아야 하나요?",
-            a: "주택용 전기 요금은 사용량 구간에 따라 단가가 달라지는 누진 구조입니다. 충전으로 사용량이 늘면 상위 구간 단가가 적용될 수 있으므로, 단순히 최저 단가를 넣으면 절감액이 과대 계산됩니다. 최근 전기 요금 고지서의 실제 단가를 참고해 보수적으로 잡는 편이 안전합니다.",
-          },
-          {
-            q: "충전기를 설치하면 배터리에 더 좋나요?",
-            a: "완속 충전이 급속보다 배터리에 주는 부담이 적다고 알려져 있습니다. 다만 이는 장기적인 경향에 대한 일반적인 설명이며, 실제 배터리 수명은 사용 환경과 관리 방식 등 여러 요인에 좌우됩니다. 배터리 관리에 관한 구체적인 권장 사항은 차량 매뉴얼과 제조사 안내를 따르세요.",
-          },
+          "주택용 최저 단가를 넣는 경우. 주택용 전기요금은 많이 쓸수록 단가가 오릅니다. 충전으로 사용량이 늘면 윗구간 단가가 붙으니 최근 고지서의 실제 단가로 바꾸세요.",
+          "설치 후 완속 비율을 100%로 잡는 경우. 장거리를 갈 때는 여전히 급속을 씁니다.",
+          "전기 인입 공사비를 빼놓는 경우. 단독주택은 계약전력이 모자라면 증설 비용이 붙습니다. 현장을 본 견적으로 넣으세요.",
+          "지원금을 미리 빼는 경우. 공고가 열려 있고 본인이 대상인지 확인한 뒤에 설치비에서 빼야 합니다.",
         ],
       },
     ],
@@ -204,7 +220,6 @@ export default function ChargerInstallPage() {
           currentHref="/calc/charger-install"
           dataDate={CALC_DATA_DATE}
           dataNote="설치비 프리셋은 유형별 성격을 보여주기 위한 가정값입니다. 실제 금액은 건물 구조·배선 거리·전기 용량 증설 필요 여부에 따라 크게 달라지므로, 현장 견적 금액으로 바꿔 계산하세요. 지원 제도는 시기·지역에 따라 달라집니다."
-          relatedHeading="충전 환경을 정리했다면 이어서 볼 계산기"
           sources={[
             {
               name: "무공해차 통합누리집 — 충전 인프라",

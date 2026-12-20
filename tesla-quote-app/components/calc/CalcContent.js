@@ -12,7 +12,7 @@ import { relatedCalculators } from "@/lib/calculators";
  * 직접 정의하고, 여기서는 블록 종류별 렌더링만 담당한다.
  *
  * @typedef {Object} Block
- * @property {"text"|"list"|"steps"|"table"|"callout"|"formula"|"compare"|"faq"} type
+ * @property {"text"|"list"|"steps"|"table"|"callout"|"formula"|"example"|"compare"|"faq"} type
  *
  * @param {Object} props
  * @param {Array<{heading:string, lead?:string, blocks:Block[]}>} props.sections
@@ -20,7 +20,7 @@ import { relatedCalculators } from "@/lib/calculators";
  * @param {string} [props.dataDate]   데이터 기준일(YYYY-MM-DD)
  * @param {string} [props.dataNote]   기준일 옆 보충 설명(페이지별로 다르게 쓴다)
  * @param {Array<{name:string, url?:string, note?:string}>} [props.sources]
- * @param {string} [props.relatedHeading] 관련 계산기 섹션 제목(페이지별로 다르게 쓴다)
+ * @param {string} [props.relatedHeading] 관련 계산기 섹션 제목. 없으면 섹션을 그리지 않는다
  */
 export default function CalcContent({
   sections = [],
@@ -28,7 +28,7 @@ export default function CalcContent({
   dataDate,
   dataNote,
   sources = [],
-  relatedHeading = "함께 계산하면 좋은 항목",
+  relatedHeading,
 }) {
   const related = relatedCalculators(currentHref);
 
@@ -116,6 +116,7 @@ export default function CalcContent({
       ) : null}
 
       {/* 관련 계산기 */}
+      {relatedHeading ? (
       <section className="rounded-2xl border border-slate-200 bg-white p-6 md:p-8">
         <h2 className="text-lg md:text-xl font-black tracking-tight text-slate-950 mb-4">
           {relatedHeading}
@@ -135,6 +136,7 @@ export default function CalcContent({
           ))}
         </div>
       </section>
+      ) : null}
     </div>
   );
 }
@@ -259,7 +261,7 @@ export function Block({ block }) {
           {block.title ? (
             <h3 className="mb-3 text-sm md:text-base font-bold text-slate-900">{block.title}</h3>
           ) : null}
-          <div className="overflow-x-auto rounded-xl bg-slate-950 p-5 font-mono text-sm leading-7 text-slate-100">
+          <div className="overflow-x-auto rounded-xl bg-slate-950 p-5 text-sm leading-7 tabular-nums text-slate-100">
             {block.lines.map((line) => (
               <div key={line}>{line}</div>
             ))}
@@ -267,6 +269,32 @@ export function Block({ block }) {
           {block.note ? (
             <p className="mt-2.5 text-xs leading-6 text-slate-500">{block.note}</p>
           ) : null}
+        </div>
+      );
+
+    // 숫자를 끝까지 풀어 보인 예시: 조건(given) → 계산(steps) → 결과(result)
+    case "example":
+      return (
+        <div className="overflow-hidden rounded-xl border border-slate-200">
+          <h3 className="border-b border-slate-200 bg-slate-50 px-4 py-3 text-sm font-bold text-slate-900 md:text-base">
+            {block.title}
+          </h3>
+          <div className="px-4 py-4">
+            <dl className="grid gap-x-6 gap-y-1.5 text-sm leading-6 sm:grid-cols-2">
+              {block.given.map(([k, v]) => (
+                <div key={k} className="flex justify-between gap-3">
+                  <dt className="text-slate-600">{k}</dt>
+                  <dd className="text-right font-semibold tabular-nums text-slate-900">{v}</dd>
+                </div>
+              ))}
+            </dl>
+            <ol className="mt-4 space-y-1.5 border-t border-slate-100 pt-4 text-sm leading-7 text-slate-600">
+              {block.steps.map((s) => (
+                <li key={s}>{s}</li>
+              ))}
+            </ol>
+            <p className="mt-3 text-sm font-semibold leading-7 text-slate-900 md:text-base">{block.result}</p>
+          </div>
         </div>
       );
 

@@ -1,8 +1,9 @@
 import SwitchToTeslaCalculator from "@/components/calc/SwitchToTeslaCalculator";
 import CalcContent from "@/components/calc/CalcContent";
 import PurchaseCrossLinks from "@/components/calc/PurchaseCrossLinks";
-import { CALC_DATA_DATE, CALC_DEFAULTS } from "@/lib/calcExtra";
-import { getTrimById } from "@/lib/vehicleData";
+import { ASSUMPTION_SOURCES, CALC_DATA_DATE, CALC_DEFAULTS, FUEL_PRICE } from "@/lib/calcExtra";
+import { carBasis, charging, gasoline, km, loan, man, man1, subsidyFor } from "@/lib/calcExamples";
+import { DEFAULT_LOAN_RATE } from "@/lib/quoteCalculations";
 
 export const metadata = {
   title: "내연기관 → 테슬라 전환 비교 계산기 — 월 절감액·회수 기간",
@@ -19,185 +20,114 @@ export const metadata = {
   alternates: { canonical: "https://www.paytesla.kr/calc/switch-to-tesla" },
 };
 
-const m3rwd = getTrimById("m3-rwd");
-const myrwd = getTrimById("my-rwd");
+const ICE = CALC_DEFAULTS.ice;
+const car = carBasis("my-rwd");
+// 계산기 첫 화면과 같은 월 고정 비용(원)
+const iceFixed = ICE.maintenancePerYear / 12 + 100000 + 25000;
+const evFixed = 20000 + 110000 + Math.round(130000 / 12);
+const monthOf = (monthlyKm, down, months = 60) => {
+  const fuel = gasoline(monthlyKm);
+  const charge = charging({ monthlyKm, fastRatio: 20, slowRatio: 80 }).monthly;
+  const installment = loan(car.net - down, DEFAULT_LOAN_RATE, months).monthly;
+  return { fuel, charge, installment, ice: fuel + iceFixed, ev: charge + evFixed + installment };
+};
+const typical = monthOf(1250, 10000000);
+const heavy = monthOf(3500, 25000000);
+const afterLoan = typical.ice - (typical.ev - typical.installment);
+
+const FUEL_ROWS = [5000, 10000, 15000, 20000, 30000].map((d) => {
+  const f = gasoline(d);
+  const c = charging({ monthlyKm: d, fastRatio: 20, slowRatio: 80 }).monthly;
+  return [km(d), man(f), man(c), man(f - c)];
+});
 
 const SECTIONS = [
   {
-    heading: "갈아탈 때 실제로 바뀌는 비용은 네 갈래다",
-    lead: "'전기차는 유지비가 싸다'는 말은 맞지만, 그 문장 하나로 전환을 결정하면 대부분 실망합니다. 지금 차에서 테슬라로 넘어갈 때 돈의 흐름은 네 갈래로 갈라지고, 이 중 둘은 줄어들지만 나머지 둘은 오히려 늘어나기 때문입니다.",
-    blocks: [
-      {
-        type: "table",
-        headers: ["항목", "전환 후 변화", "체감 크기"],
-        rows: [
-          ["연료비 → 충전비", "크게 감소", "절감액의 대부분이 여기서 나옴"],
-          ["엔진 정비·소모품", "감소", "엔진오일·타이밍벨트·미션오일 항목이 사라짐"],
-          ["월 할부금", "증가", "차값 차이가 그대로 월 부담으로 옮겨옴"],
-          ["보험료", "소폭 증가", "차량가액이 오르면 자차 보험료가 따라 오름"],
-        ],
-        note: "타이어는 예외입니다. 전기차는 차체가 무겁고 초기 토크가 커서 마모가 빠른 편이라, 정비 항목이 줄어드는 대신 타이어 교체 주기는 짧아질 수 있습니다.",
-      },
-      {
-        type: "text",
-        paragraphs: [
-          "이 계산기가 하는 일은 단순합니다. 지금 차의 월 비용(연료비 + 정비비 + 보험료)과 테슬라 전환 후 월 비용(충전비 + 정비비 + 보험료 + 할부금)을 같은 기준으로 나란히 세워 차액을 보여주는 것입니다.",
-          "중요한 건 결과 숫자 자체보다 그 숫자가 어떤 가정 위에 서 있는지 아는 것입니다. 아래 항목들을 본인 상황에 맞게 조정할수록 결과가 현실에 가까워집니다.",
-        ],
-      },
-    ],
-  },
-  {
-    heading: "월 절감액이 착시가 되는 세 지점",
-    lead: "계산 결과에 '월 30만원 절약'이 떴다고 해서 통장에 매달 30만원이 남는 것은 아닙니다. 실제로 가장 많이 어긋나는 지점 세 가지입니다.",
-    blocks: [
-      {
-        type: "list",
-        title: "1. 할부금을 비용에서 빼고 계산하는 경우",
-        items: [
-          "지금 차는 할부가 끝났는데 테슬라는 새로 할부를 시작한다면, 월 지출은 오히려 늘어납니다.",
-          "이 계산기는 테슬라 할부금을 비용에 포함합니다. '유지비만 비교'하는 다른 계산과 결과가 다르게 나오는 이유입니다.",
-          "할부가 끝난 뒤까지 보고 싶다면 총소유비용(TCO) 계산기로 보유 기간 전체를 다시 보는 편이 정확합니다.",
-        ],
-      },
-      {
-        type: "list",
-        title: "2. 완속 전제로 계산해놓고 실제로는 급속을 쓰는 경우",
-        items: [
-          `완속 단가를 ${CALC_DEFAULTS.slowPrice}원/kWh, 급속을 ${CALC_DEFAULTS.fastPrice}원/kWh로 가정하면 단가만 30% 이상 차이 납니다.`,
-          "집·직장에 완속 충전기가 없어 급속 위주로 쓰면 충전비가 계산값보다 눈에 띄게 올라갑니다.",
-          "전환 판단에서 가장 먼저 확인할 것은 차값이 아니라 '내가 완속을 쓸 수 있는 환경인가'입니다.",
-        ],
-      },
-      {
-        type: "list",
-        title: "3. 지금 차의 잔존가치를 계산에 넣지 않는 경우",
-        items: [
-          "타던 차를 팔면 목돈이 들어오고, 그 돈은 선수금이 되어 할부 원금을 줄입니다.",
-          "반대로 할부가 남은 차라면 잔여 원금과 중도상환수수료를 먼저 정리해야 합니다.",
-          "이 계산기의 월 절감액은 '차를 판 뒤' 기준으로 봐야 의미가 있습니다.",
-        ],
-      },
-      {
-        type: "callout",
-        tone: "warn",
-        title: "가장 흔한 오해",
-        text: "'월 절감액 × 60개월'은 전환 이익이 아닙니다. 절감액은 운영비 차이일 뿐이고, 여기서 차값 차이(늘어난 할부 원금)를 빼야 진짜 손익이 나옵니다. 아래 회수 기간 계산이 그 역할을 합니다.",
-      },
-    ],
-  },
-  {
-    heading: "회수 기간을 계산하는 방법",
-    lead: "전환에 추가로 들어간 돈을 매달 아끼는 돈으로 언제 다 갚는가 — 이것이 회수 기간입니다.",
+    heading: "지금 차를 계속 탈 때와 바꿀 때의 월 비용",
+    lead: "연료비는 줄고 할부금은 새로 생깁니다. 이 계산기는 두 변화를 합쳐 매달 지출이 늘어나는지 줄어드는지 보여 줍니다.",
     blocks: [
       {
         type: "formula",
         lines: [
-          "월 절감액 = 내연차 월 비용 − 테슬라 월 비용",
-          "추가 투입금 = 테슬라 선수금 − 기존 차량 매각액",
-          "회수 기간(개월) = 추가 투입금 ÷ 월 절감액",
+          "지금 차 월 비용 = 주유비 + 정비비 + 보험료 + 자동차세",
+          "테슬라 월 비용 = 할부금 + 충전비 + 소모품비 + 보험료 + 자동차세",
+          "월 차액 = 지금 차 월 비용 − 테슬라 월 비용",
+          "선수금 회수 기간 = 선수금 ÷ 월 차액 (차액이 0보다 클 때만)",
         ],
-        note: "월 절감액이 0 이하이면 회수 기간은 성립하지 않습니다. 이 경우 전환은 비용 절감이 아니라 다른 이유(주행 질감, 정숙성, 충전 편의 등)로 판단해야 합니다.",
-      },
-      {
-        type: "steps",
-        title: "직접 넣어볼 순서",
-        items: [
-          "지금 차의 최근 3개월 주유비를 합쳐 3으로 나눕니다. 체감보다 영수증이 정확합니다.",
-          "연 정비비는 최근 1년간 정비소·엔진오일 비용을 모두 더해 넣습니다.",
-          "테슬라 쪽 충전비는 완속 비율을 솔직하게 잡습니다. 아파트 지하주차장에 충전기가 있어도 자리 경쟁이 심하면 완속 비율을 낮춰야 합니다.",
-          "기존 차 매각액은 중고차 시세 조회의 '딜러 매입가'(개인 판매가 아님) 기준으로 넣습니다.",
-          "회수 기간이 예상 보유 기간보다 짧게 나오면, 비용 관점에서 전환이 유리하다는 뜻입니다.",
-        ],
+        note: `휘발유는 ${FUEL_PRICE.week} 전국 평균 ${FUEL_PRICE.gasoline.toLocaleString()}원, 충전은 완속 ${CALC_DEFAULTS.slowPrice}원·급속 ${CALC_DEFAULTS.fastPrice}원입니다. 보험료와 정비비는 가정값이므로 본인 금액으로 바꾸세요.`,
       },
     ],
   },
   {
-    heading: "연 주행거리가 전환 손익을 가른다",
-    lead: "전환의 이득은 거의 전부 연료비 차이에서 나옵니다. 그래서 많이 탈수록 유리하고, 적게 타면 차값 차이를 회수하지 못합니다.",
+    heading: "할부가 끝난 차를 타고 있다면 월 지출은 대개 늘어난다",
+    lead: `서울에서 ${car.name}를 보조금 뺀 ${man(car.net)}에 사는 조건입니다.`,
+    blocks: [
+      {
+        type: "example",
+        title: "예시 1. 한 달 1,250km, 선수금 1,000만원, 60개월",
+        given: [["주유비", man1(typical.fuel)], ["충전비", man1(typical.charge)], ["지금 차 월 비용", man1(typical.ice)], ["새 할부금", man1(typical.installment)]],
+        steps: [
+          `주유비에서 충전비로 바뀌며 매달 ${man1(typical.fuel - typical.charge)}이 줄어듭니다.`,
+          `테슬라 월 비용: ${man1(typical.ev)}`,
+        ],
+        result: `할부를 갚는 5년 동안은 매달 ${man1(typical.ev - typical.ice)}을 더 냅니다. 할부가 끝난 뒤에는 지금보다 매달 ${man1(afterLoan)} 적게 듭니다.`,
+      },
+      {
+        type: "example",
+        title: "예시 2. 한 달 3,500km, 선수금 2,500만원, 60개월",
+        given: [["주유비", man1(heavy.fuel)], ["충전비", man1(heavy.charge)], ["지금 차 월 비용", man1(heavy.ice)], ["새 할부금", man1(heavy.installment)]],
+        steps: [
+          `주유비에서 충전비로 바뀌며 매달 ${man1(heavy.fuel - heavy.charge)}이 줄어듭니다.`,
+          `테슬라 월 비용: ${man1(heavy.ev)}`,
+        ],
+        result:
+          heavy.ice > heavy.ev
+            ? `할부를 내면서도 매달 ${man1(heavy.ice - heavy.ev)} 적게 듭니다. 선수금 2,500만원을 이 차액으로 되찾으려면 ${Math.ceil(25000000 / (heavy.ice - heavy.ev))}개월이 걸립니다.`
+            : `많이 타도 할부 기간에는 매달 ${man1(heavy.ev - heavy.ice)}을 더 냅니다. 연료비로 아낀 돈이 할부금을 거의 따라잡는 수준입니다.`,
+      },
+    ],
+  },
+  {
+    heading: "1년에 몇 km를 타야 연료비 차이가 커지나",
     blocks: [
       {
         type: "table",
-        headers: ["연 주행거리", "연료비 차이(대략)", "전환 판단"],
-        rows: [
-          ["5,000km 이하", "연 40만원 내외", "비용만 보면 전환 이유가 약함"],
-          ["10,000km", "연 80만원 내외", "차값 차이가 작을 때만 유리"],
-          ["15,000km", "연 120만원 내외", "일반적인 손익분기 구간"],
-          ["20,000km 이상", "연 160만원 이상", "비용 측면에서 효과가 뚜렷"],
-        ],
-        note: `가솔린 ${CALC_DEFAULTS.ice.fuelEfficiency}km/L·${CALC_DEFAULTS.ice.fuelPrice.toLocaleString()}원/L, 전기차 전비 ${CALC_DEFAULTS.efficiency}km/kWh·완속 ${CALC_DEFAULTS.slowPrice}원/kWh 가정으로 구한 개략치입니다. 실제 값은 계산기에 본인 조건을 넣어 확인하세요.`,
+        headers: ["연 주행거리", "주유비", "충전비", "1년 차이"],
+        rows: FUEL_ROWS,
+        note: `연비 ${ICE.fuelEfficiency}km/L, 전비 ${CALC_DEFAULTS.efficiency}km/kWh, 완속 80%·급속 20% 기준입니다. 지금 차가 하이브리드라면 연비 칸에 실제 연비를 넣으세요. 차이가 크게 줄어듭니다.`,
       },
       {
         type: "text",
         paragraphs: [
-          "표에서 보듯 연 5,000km 수준으로 타는 사람에게 전환은 비용 논리로 설명되지 않습니다. 절감액보다 차값 상승분이 훨씬 크기 때문에, 전환하더라도 '돈을 아끼려고'가 아니라 '차를 바꾸고 싶어서'라고 정리하는 편이 정직합니다.",
-          "반대로 출퇴근이 왕복 60km 이상이거나 영업·출장이 잦아 연 2만km를 넘긴다면, 연료비 차이만으로 몇 년 안에 차값 차이의 상당 부분을 회수할 수 있습니다.",
+          "1년에 5,000km 정도 타는 사람은 연료비로 차값 차이를 메우기 어렵습니다. 차를 바꾸고 싶은 다른 이유가 있는지 먼저 따져 보는 편이 낫습니다.",
         ],
       },
     ],
   },
   {
-    heading: "지금 차를 파는 시점 판단",
+    heading: "넣기 전에 확인할 네 가지 숫자",
     blocks: [
       {
-        type: "compare",
-        columns: [
-          {
-            title: "지금 파는 게 유리한 신호",
-            tone: "good",
-            items: [
-              "보증 기간이 곧 끝나고 큰 정비가 예정돼 있다",
-              "주행거리가 10만km에 가까워지고 있다 (시세 하락 구간)",
-              "할부가 이미 끝났거나 잔여 원금이 적다",
-              "타이어·브레이크 등 목돈 지출이 임박했다",
-            ],
-          },
-          {
-            title: "미루는 게 나은 신호",
-            tone: "bad",
-            items: [
-              "할부 잔여 기간이 길고 중도상환수수료가 크다",
-              "최근 큰 정비를 마쳐 당분간 추가 지출이 없다",
-              "연 주행거리가 5,000km 이하다",
-              "집·직장 어느 쪽에도 완속 충전 환경이 없다",
-            ],
-          },
-        ],
-      },
-      {
-        type: "text",
-        paragraphs: [
-          "특히 마지막 항목은 비용 계산보다 앞섭니다. 완속 충전 환경 없이 전환하면 충전비가 계산값보다 올라가고, 무엇보다 매주 급속 충전소를 찾아다니는 시간이 듭니다. 이 계산기가 숫자로 보여주지 못하는 비용입니다.",
-        ],
-      },
-    ],
-  },
-  {
-    heading: "전환을 검토할 때 자주 나오는 질문",
-    blocks: [
-      {
-        type: "faq",
+        type: "steps",
         items: [
-          {
-            q: "지금 차 할부가 남았는데 갈아탈 수 있나요?",
-            a: "가능합니다. 다만 차를 팔 때 잔여 할부 원금을 먼저 상환해야 하고, 계약에 따라 중도상환수수료가 붙습니다. 매각액에서 잔여 원금과 수수료를 뺀 금액이 실제로 손에 쥐는 돈이며, 그 금액을 계산기의 기존 차량 매각액 자리에 넣어야 결과가 맞습니다.",
-          },
-          {
-            q: "보험료는 얼마나 오르나요?",
-            a: "자차 보험료는 차량가액에 연동되므로 차값이 오르면 함께 오릅니다. 다만 인상 폭은 운전 경력·사고 이력·연령에 따라 편차가 커서 일률적으로 말하기 어렵습니다. 가입 중인 보험사에서 해당 차종으로 가견적을 받아 그 숫자를 직접 넣는 것이 가장 정확합니다.",
-          },
-          {
-            q: "테슬라는 정비비가 정말 안 드나요?",
-            a: "엔진오일·점화플러그·타이밍벨트·미션오일 같은 내연기관 고유 소모품이 없어 정기 정비 항목 자체가 줄어드는 것은 사실입니다. 다만 타이어는 마모가 빠른 편이고 와이퍼·에어컨 필터·브레이크액 등은 동일하게 교체가 필요합니다. 정비비가 0이 되는 것이 아니라 항목이 줄어드는 것으로 보는 편이 정확합니다.",
-          },
-          {
-            q: "보조금은 이 계산에 어떻게 반영되나요?",
-            a: "이 계산기는 전환 전후의 월 비용 비교에 집중합니다. 보조금이 반영된 실구매가와 그에 따른 정확한 할부 월납입금은 지역별 보조금이 자동 적용되는 실구매가 계산기에서 먼저 구한 뒤, 그 값을 이 계산기의 테슬라 할부금 자리에 넣으면 두 계산이 맞물립니다.",
-          },
-          {
-            q: "어떤 모델로 갈아타는 게 비용상 유리한가요?",
-            a: `보조금 적용 전 출고가 기준으로 ${m3rwd.trimFull}가 ${(m3rwd.priceKrw / 10000).toLocaleString()}만원, ${myrwd.trimFull}가 ${(myrwd.priceKrw / 10000).toLocaleString()}만원입니다. 차값이 낮을수록 할부 부담이 줄어 회수 기간이 짧아지므로, 순수 비용 관점에서는 RWD 트림이 유리합니다. 적재 공간이나 가족 구성 때문에 Model Y가 필요하다면 모델 비교 계산기에서 두 모델의 5년 총비용 차이를 먼저 확인해보세요.`,
-          },
+          "최근 석 달 주유비를 카드 명세서에서 더해 3으로 나눕니다. 연비와 유가를 추정하는 것보다 정확합니다.",
+          "지금 차를 팔아 받을 돈은 개인 거래가가 아니라 매입 업체 견적으로 잡습니다. 남은 할부와 중도상환수수료를 뺀 금액이 선수금에 보탤 수 있는 돈입니다.",
+          "완속 비율은 실제로 꽂을 수 있는 횟수로 정합니다. 단지에 충전기가 있어도 저녁마다 자리가 없다면 80%는 과한 값입니다.",
+          "보험료는 같은 운전자 조건으로 두 차 견적을 받아 차이만 봅니다.",
+        ],
+      },
+    ],
+  },
+  {
+    heading: "전환 이익을 크게 보게 되는 실수",
+    blocks: [
+      {
+        type: "list",
+        items: [
+          "할부금을 빼고 유지비만 비교하는 경우. 할부가 끝난 차에서 바꾸면 매달 나가는 돈은 늘어납니다.",
+          "회수 기간을 전환 이익으로 읽는 경우. 선수금을 되찾는 기간일 뿐이고, 할부 이자와 차값 하락은 따로 계산해야 합니다.",
+          "지금 차에 곧 들어갈 큰 정비비를 빼먹는 경우. 타이어나 타이밍벨트 교체가 예정돼 있으면 그 돈도 비교에 넣어야 합니다.",
+          "노후차 폐차나 판매로 받는 전환지원금을 이중으로 세는 경우. 보조금 계산기에서 켰다면 여기 보조금 칸에는 합계만 넣습니다.",
         ],
       },
     ],
@@ -220,7 +150,7 @@ export default function SwitchToTeslaPage() {
             회수 기간을 확인하고, 아래 해설에서 그 숫자를 어떻게 읽어야 하는지 함께 보세요.
           </p>
         </header>
-        <SwitchToTeslaCalculator dataDate={CALC_DATA_DATE} />
+        <SwitchToTeslaCalculator dataDate={CALC_DATA_DATE} defaultSubsidy={subsidyFor("my-rwd").total} />
       </div>
 
       <PurchaseCrossLinks
@@ -248,24 +178,12 @@ export default function SwitchToTeslaPage() {
           sections={SECTIONS}
           currentHref="/calc/switch-to-tesla"
           dataDate={CALC_DATA_DATE}
-          dataNote="연료비·정비비·보험료 기본값은 공개 자료를 바탕으로 한 가정값입니다. 전환 손익은 주행 습관과 충전 환경에 따라 크게 달라지므로 반드시 본인 조건으로 바꿔 계산하세요."
-          relatedHeading="전환을 결정하기 전에 함께 볼 계산기"
+          dataNote="보험료, 정비비, 연비, 전비는 이 사이트의 가정값입니다. 지금 차의 실제 지출로 바꿔 계산하세요."
           sources={[
-            {
-              name: "오피넷 — 전국 평균 유가",
-              url: "https://www.opinet.co.kr",
-              note: "휘발유 단가 가정 근거",
-            },
-            {
-              name: "무공해차 통합누리집",
-              url: "https://ev.or.kr",
-              note: "보조금·충전 인프라 공식 정보",
-            },
-            {
-              name: "테슬라 공식 홈페이지",
-              url: "https://www.tesla.com/ko_kr",
-              note: "차량 가격·주행거리",
-            },
+            ASSUMPTION_SOURCES.fuel,
+            ASSUMPTION_SOURCES.opinet,
+            ASSUMPTION_SOURCES.publicCharge,
+            ASSUMPTION_SOURCES.subsidy,
           ]}
         />
       </div>
