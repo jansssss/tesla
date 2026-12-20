@@ -20,6 +20,12 @@ export default function RegionInternalLinks({ currentSlug }) {
       {/* 다른 지역 */}
       <h2 className="text-base font-bold mb-3 text-gray-700">다른 지역 보조금 보기</h2>
       <div className="flex flex-wrap gap-2 mb-7">
+        <Link
+          href="/subsidy/data"
+          className="px-3 py-1.5 bg-tesla-blue hover:bg-tesla-blueDark rounded-full text-xs font-semibold text-white transition-colors"
+        >
+          전국 보조금 표
+        </Link>
         {otherRegions.map((r) => (
           <Link
             key={r.slug}

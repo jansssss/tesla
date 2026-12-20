@@ -2,11 +2,12 @@ import Link from "@/components/AppLink";
 
 export default function RegionDecisionGuide({ metro, dataDate }) {
   const isSeoul = metro.slug === "seoul";
+  const isJeju = metro.slug === "jeju";
   return (
     <section id="decision-guide" className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-5 md:p-8">
-      <p className="text-xs font-semibold text-blue-700">신청 판단 안내 · 확인일 2026-10-12</p>
+      <p className="text-xs font-semibold text-blue-700">신청 판단 안내 · 확인일 {isJeju ? "2026-12-20" : "2026-10-12"}</p>
       <h2 className="mt-2 text-xl font-black text-slate-900">
-        {isSeoul ? "서울: 계약 순서보다 출고·등록 가능 시점을 먼저 확인하세요" : "금액 비교 다음에는 신청 가능 여부를 확인하세요"}
+        {isSeoul ? "서울: 계약 순서보다 출고·등록 가능 시점을 먼저 확인하세요" : isJeju ? "제주: 금액보다 접수가 열려 있는 날이 먼저입니다" : "금액 비교 다음에는 신청 가능 여부를 확인하세요"}
       </h2>
       <p className="mt-4 text-sm leading-7 text-slate-700">
         아래 표는 {dataDate} 보조금 자료입니다. 오늘의 지급액이나 예산 잔액은 아닙니다.
@@ -50,6 +51,38 @@ export default function RegionDecisionGuide({ metro, dataDate }) {
             </div>
           </div>
         </>
+      ) : isJeju ? (
+        <>
+          <div className="mt-5 rounded-xl bg-blue-50 p-5 text-sm leading-7 text-slate-700">
+            <h3 className="font-bold text-slate-900">2026년 접수는 두 번 모두 일찍 닫혔습니다</h3>
+            <p className="mt-2">
+              제주도 발표를 전한 보도에 따르면 상반기 접수는 예산 633억원이 소진되어 5월에 마감됐습니다.
+              추가경정예산 277억원으로 하반기 사업을 다시 열어 승용차는 8월 6일 오후 2시부터 1,200대를 받았고,
+              신청이 몰려 8월 12일까지만 받기로 했습니다. 승용차 접수가 열려 있던 기간은 일주일입니다.
+            </p>
+            <p className="mt-2">
+              공고 원문은 이 사이트에서 직접 확인하지 못했습니다. 그래서 위의 신청 상태는 &lsquo;확인 필요&rsquo;로 두었습니다.
+              2027년 일정도 아직 확인된 것이 없습니다.
+            </p>
+            <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
+              <a className="font-semibold text-blue-700 underline" href="https://www.khan.co.kr/article/202608052058005" target="_blank" rel="noopener noreferrer">
+                하반기 재개·상반기 마감 보도(경향신문)
+              </a>
+              <a className="font-semibold text-blue-700 underline" href="https://jnuri.net/news/article.html?no=69475" target="_blank" rel="noopener noreferrer">
+                접수 시각·물량 보도(제이누리)
+              </a>
+              <a className="font-semibold text-blue-700 underline" href="https://m.bobaedream.co.kr/board/bbs_view/cnews/3298/2/43" target="_blank" rel="noopener noreferrer">
+                하반기 조기 마감 보도(보배드림 뉴스)
+              </a>
+            </p>
+          </div>
+          <h3 className="mt-6 font-bold text-slate-900">내년에 제주에서 살 계획이라면</h3>
+          <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-7 text-slate-600">
+            <li>공고일에 맞춰 바로 신청할 수 있도록 계약 내용과 주민등록 서류를 미리 맞춰 둡니다. 신청서는 제조·수입사가 넣으므로 테슬라 담당자와 접수 시점을 먼저 정합니다.</li>
+            <li>접수가 일주일 만에 끝난 해에는 인도 예정일이 늦은 주문일수록 다음 공고로 밀릴 수 있습니다. 보조금 없는 금액으로도 자금이 되는지 먼저 계산합니다.</li>
+            <li>제주도는 양방향 충전(V2G) 차량과 충전기 설치에 추가 지원이 있다고 발표했습니다. 테슬라 트림이 대상인지 확인하지 못했으므로 예산에 넣지 않습니다.</li>
+          </ul>
+        </>
       ) : (
         <p className="mt-3 text-sm leading-7 text-slate-600">
           {metro.name}의 최신 접수 마감·거주 요건·잔여 예산을 이 페이지에서 검증한 것은 아닙니다.
@@ -74,7 +107,7 @@ export default function RegionDecisionGuide({ metro, dataDate }) {
       <nav aria-label="보조금 판단 후 읽을 가이드" className="mt-6 flex flex-wrap gap-3 border-t border-slate-100 pt-5 text-sm font-semibold text-blue-700">
         <Link href="/guides/tesla-subsidy-apply-guide" className="underline">보조금 신청 순서와 담당 주체</Link>
         <Link href="/guides/subsidy-vs-tax-deduction" className="underline">보조금과 세금 감면 구분하기</Link>
-        <Link href="/guides" className="underline">전체 구매 가이드</Link>
+        <Link href="/answers" className="underline">전체 구매 가이드</Link>
       </nav>
     </section>
   );

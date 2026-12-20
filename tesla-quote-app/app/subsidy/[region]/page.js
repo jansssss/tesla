@@ -9,6 +9,8 @@ import RegionPresetButtons from "@/components/seo/RegionPresetButtons";
 import RegionFAQ from "@/components/seo/RegionFAQ";
 import RegionInternalLinks from "@/components/seo/RegionInternalLinks";
 import RegionDecisionGuide from "@/components/seo/RegionDecisionGuide";
+import RegionDataInsight from "@/components/seo/RegionDataInsight";
+import { buildMunicipalRows } from "@/lib/subsidyTable";
 import Link from "@/components/AppLink";
 import SubsidyStatusNotice from "@/components/SubsidyStatusNotice";
 
@@ -68,6 +70,7 @@ export default async function RegionSubsidyPage({ params }) {
 
   const snapshot = loadSubsidySnapshot();
   const stats = calcMetroSubsidyStats(snapshot.rows, metro);
+  const table = buildMunicipalRows(snapshot.rows, snapshot.regions);
 
   const m3rwd = stats.statsByModel.find((s) => s.trimId === "m3-rwd");
   const myRwd = stats.statsByModel.find((s) => s.trimId === "my-rwd");
@@ -120,6 +123,7 @@ export default async function RegionSubsidyPage({ params }) {
 
       {/* 메인 콘텐츠 */}
       <div className="max-w-4xl mx-auto px-4 md:px-8 py-8 md:py-12 space-y-10">
+        <RegionDataInsight metro={metro} table={table} dataDate={snapshot.dataDate} />
         <RegionDecisionGuide metro={metro} dataDate={snapshot.dataDate} />
         {/* 보조금 현황 테이블 — 마감·접수 중이면 표 바로 위에 다시 표시 */}
         <SubsidyStatusNotice codes={statusCodes} hideUnknown className="-mb-6" />
@@ -143,7 +147,7 @@ export default async function RegionSubsidyPage({ params }) {
             </div>
             <div className="flex gap-2">
               <dt className="w-28 shrink-0 font-semibold text-slate-500">지방보조금 출처</dt>
-              <dd>저장된 공개 자료 기준 · 최신 {metro.name} 공고와 재대조 필요</dd>
+              <dd>무공해차 통합누리집에 등록된 {metro.name} 금액</dd>
             </div>
           </dl>
           <p className="mt-3 text-xs leading-relaxed text-slate-500">

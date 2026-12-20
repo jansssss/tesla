@@ -7,9 +7,13 @@ import { getAnswerSlugs, getAnswerUpdatedAt, ANSWERS_UPDATED_AT } from "@/lib/an
 export default async function sitemap() {
   const baseUrl = 'https://www.paytesla.kr';
   const now = new Date().toISOString();
+  const subsidySnapshot = loadSubsidySnapshot();
 
   const staticPages = [
     { url: baseUrl,                              lastModified: now, changeFrequency: 'weekly',  priority: 1.0 },
+    // 데이터 허브 — 갱신일은 보조금 수집일
+    { url: `${baseUrl}/subsidy/data`,            lastModified: subsidySnapshot.dataDate, changeFrequency: 'weekly', priority: 0.99 },
+    { url: `${baseUrl}/subsidy/changes`,         lastModified: subsidySnapshot.dataDate, changeFrequency: 'weekly', priority: 0.95 },
     // 대표 계산기 — 홈을 랜딩으로 바꾸면서 계산 도구는 /subsidy가 canonical이 됐다.
     { url: `${baseUrl}/subsidy`,                 lastModified: now, changeFrequency: 'weekly',  priority: 0.98 },
     { url: `${baseUrl}/calc`,                    lastModified: now, changeFrequency: 'weekly',  priority: 0.95 },
@@ -39,7 +43,6 @@ export default async function sitemap() {
   ];
 
   // 지역별 보조금 페이지 — 그 지역만의 내용이 있고 보조금 수치가 있는 페이지만 넣는다(noindex 기준과 동일).
-  const subsidySnapshot = loadSubsidySnapshot();
   const regionPages = METRO_REGIONS
     .filter((r) => {
       if (!isIndexedRegion(r)) return false;

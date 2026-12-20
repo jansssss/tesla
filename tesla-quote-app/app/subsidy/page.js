@@ -85,7 +85,8 @@ export default function SubsidyCalculatorPage() {
       <div className="border-b border-slate-100" />
       <nav aria-label="보조금 계산 후 확인" className="mx-auto flex max-w-5xl flex-wrap gap-4 px-4 py-6 text-sm font-semibold text-blue-700">
         <Link href="/subsidy/seoul#decision-guide" className="underline">서울 신청 조건 확인</Link>
-        <Link href="/guides" className="underline">전체 구매 가이드</Link>
+        <Link href="/subsidy/data" className="underline">전국 보조금 표</Link>
+        <Link href="/subsidy/changes" className="underline">보조금 변경 이력</Link>
       </nav>
       <HomeCalcLinks />
     </main>
