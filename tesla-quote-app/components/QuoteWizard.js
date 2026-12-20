@@ -6,6 +6,7 @@ import QuoteCard from "./QuoteCard";
 import VehicleQuoteSummary from "./VehicleQuoteSummary";
 import SubsidyStatusNotice from "./SubsidyStatusNotice";
 import SubsidyWithWithoutCard from "./SubsidyWithWithoutCard";
+import VehicleIllustration from "./VehicleIllustration";
 import { APPLICATION_STATUS, resolveGroupStatus } from "@/lib/subsidyStatus";
 import ComparisonSummary from "./ComparisonSummary";
 import { MobileCompareSelector, MobileCompareResult } from "./mobile/MobileCompare";
@@ -23,12 +24,12 @@ import {
 import { TRIM_PRICES, getTrimStats } from "@/lib/vehicleData";
 
 // 가격·스펙은 lib/vehicleData.js 단일 원본에서 파생한다.
-// (label·csvModel·이미지 등 표시 전용 메타만 여기서 정의)
+// (label·csvModel·그림 모양 등 표시 전용 메타만 여기서 정의)
 const MODEL_CATALOG = [
   {
     id: "model3",
     name: "Model 3",
-    image: "/model3.png",
+    shape: "sedan",
     trims: [
       {
         id: "m3-rwd",
@@ -56,7 +57,7 @@ const MODEL_CATALOG = [
   {
     id: "modely",
     name: "Model Y",
-    image: "/modely.png",
+    shape: "suv",
     trims: [
       {
         id: "my-rwd",
@@ -78,7 +79,7 @@ const MODEL_CATALOG = [
         price: TRIM_PRICES["my-l-awd"],
         csvModel: "Model Y L AWD",
         displayName: "Model Y L",
-        image: "/modely-l.png",
+        shape: "suvLong",
         stats: getTrimStats("my-l-awd")
       }
     ]
@@ -520,15 +521,16 @@ export default function QuoteWizard({ rows, regions, dataDate }) {
                   ))}
                 </div>
 
-                {/* Car image — 16:9 aspect ratio, fills column naturally */}
-                <div className="bg-gradient-to-b from-gray-50 to-white px-4 pt-4 pb-0 md:px-6 md:pt-6">
-                  <img
-                    className="w-full object-contain"
-                    style={{ aspectRatio: "16/9" }}
-                    src={trim.image ?? model.image}
-                    alt={trim.displayName ?? model.name}
+                <figure className="px-4 pt-5 md:px-10 md:pt-8">
+                  <VehicleIllustration
+                    shape={trim.shape ?? model.shape}
+                    name={trim.displayName ?? model.name}
+                    className="mx-auto block h-auto w-full max-w-2xl"
                   />
-                </div>
+                  <figcaption className="mt-2 text-center text-xs text-slate-600">
+                    차체 높이와 좌석 줄 수를 나타낸 자체 그림입니다. 실제 외관과 다릅니다.
+                  </figcaption>
+                </figure>
 
                 {/* Model name + stats */}
                 <div className="px-4 pb-5 pt-3 md:px-8 md:pb-7 md:pt-4">

@@ -62,8 +62,9 @@ export default function Footer() {
         </nav>
 
         {/* Copyright */}
-        <div className="text-center text-xs leading-relaxed text-gray-500 md:text-sm">
-          <p>© 2026 하우머치 테슬라. 본 사이트는 테슬라(Tesla, Inc.)와 공식적인 관계가 없는 독립적인 정보 제공 사이트입니다.</p>
+        <div className="text-center text-xs leading-relaxed text-gray-400 md:text-sm">
+          <p className="font-medium text-gray-300">Tesla, Inc. 및 테슬라코리아와 무관한 독립 정보 사이트</p>
+          <p className="mt-1">© 2026 하우머치 테슬라. Tesla, Model 3, Model Y는 Tesla, Inc.의 상표입니다.</p>
         </div>
 
         {/* 관리자 버튼 — 로그인 상태에서만 표시 */}

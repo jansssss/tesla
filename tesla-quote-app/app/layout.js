@@ -27,7 +27,7 @@ const siteJsonLd = {
       "@id": `${SITE_URL}/#organization`,
       name: "하우머치 테슬라",
       url: SITE_URL,
-      logo: `${SITE_URL}/brand/wordmark.png`,
+      logo: `${SITE_URL}/brand/logo.png`,
       founder: {
         "@type": "Person",
         name: "jans",
