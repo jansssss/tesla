@@ -1,8 +1,10 @@
+import { pageIndexing } from "@/lib/indexing";
 import Link from '@/components/AppLink';
 
 export const metadata = {
-  title: '이용약관 - 하우머치 테슬라',
+  title: '이용약관',
   description: '하우머치 테슬라의 서비스 이용약관을 확인하세요.',
+  ...pageIndexing('/terms'),
 };
 
 export default function TermsPage() {

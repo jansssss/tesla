@@ -173,7 +173,7 @@ export default function Model3Page() {
       {/* Hero */}
       <section className="bg-black text-white py-12 md:py-16">
         <div className="max-w-4xl mx-auto px-4 md:px-6">
-          <nav className="text-xs text-gray-500 mb-5 flex items-center gap-1.5">
+          <nav className="text-xs text-gray-400 mb-5 flex items-center gap-1.5">
             <Link href="/" className="hover:text-gray-300 transition-colors">홈</Link>
             <span>/</span>
             <span className="text-white">Model 3</span>
@@ -202,7 +202,7 @@ export default function Model3Page() {
                 }`}
               >
                 {trim.highlight && (
-                  <span className="inline-block text-xs bg-red-500 text-white font-semibold px-2 py-0.5 rounded-full mb-2">
+                  <span className="inline-block text-xs bg-red-600 text-white font-semibold px-2 py-0.5 rounded-full mb-2">
                     인기
                   </span>
                 )}
@@ -223,11 +223,11 @@ export default function Model3Page() {
                   </div>
                 </div>
                 <div className="border-t border-gray-100 pt-3">
-                  <p className="text-xs text-gray-400 mb-0.5">출고가</p>
+                  <p className="text-xs text-gray-500 mb-0.5">출고가</p>
                   <p className="text-base font-bold">{formatWon(trim.price)}</p>
                 </div>
                 <Link
-                  href={`/?model=model3&trim=${trim.id}`}
+                  href={`/subsidy?model=model3&trim=${trim.id}`}
                   className="mt-3 block text-center text-xs bg-black hover:bg-gray-800 text-white py-2 rounded-lg transition-colors"
                 >
                   이 트림으로 계산 →
@@ -247,7 +247,7 @@ export default function Model3Page() {
             {METRO_REGIONS.map((r) => (
               <Link
                 key={r.slug}
-                href={`/?model=model3&trim=m3-rwd&region=${r.representativeCode ?? ""}`}
+                href={`/subsidy?model=model3&trim=m3-rwd&region=${r.representativeCode ?? ""}`}
                 className="px-3 py-1.5 bg-white border border-gray-200 hover:border-gray-400 rounded-full text-xs font-medium text-gray-700 transition-colors shadow-sm"
               >
                 {r.shortName}
@@ -269,7 +269,7 @@ export default function Model3Page() {
             <p>
               일반적으로 선수금 1,000만원, 60개월 기준으로 월납입금은 지역·보조금에 따라 달라지므로 위 계산기에서 내 조건을 직접 입력해 확인하는 것을 권장합니다.
             </p>
-            <p className="text-xs text-gray-400 pt-1">
+            <p className="text-xs text-gray-500 pt-1">
               * 가격·주행거리·보조금은 테슬라 공식 홈페이지 기준이며 변동될 수 있습니다. 데이터 기준일: {CALC_DATA_DATE}.
             </p>
           </div>

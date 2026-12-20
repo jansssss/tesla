@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { calcMaintenance, calcCharging, calcTco, CALC_DEFAULTS } from "../lib/calcExtra.js";
+import { calcMaintenance, calcCharging, calcTco } from "../lib/calcExtra.js";
 
 // ─── calcCharging ────────────────────────────────────────────────────────────
 

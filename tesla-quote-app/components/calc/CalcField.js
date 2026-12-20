@@ -15,7 +15,7 @@ export default function CalcField({ label, suffix, value, onChange, step = 1, mi
           onChange={(e) => onChange(e.target.value)}
           className="w-full bg-transparent px-3 py-2.5 text-right text-base font-semibold text-slate-900 outline-none"
         />
-        {suffix ? <span className="pr-3 text-sm text-slate-400">{suffix}</span> : null}
+        {suffix ? <span className="pr-3 text-sm text-slate-500">{suffix}</span> : null}
       </div>
     </label>
   );

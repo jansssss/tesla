@@ -362,7 +362,7 @@ export default function QuoteWizard({ rows, regions, dataDate }) {
       rate: rate.toString(),
       months: months.toString()
     });
-    return `${window.location.origin}?${params.toString()}`;
+    return `${window.location.origin}/subsidy?${params.toString()}`;
   };
 
   // URL 복사
@@ -372,7 +372,7 @@ export default function QuoteWizard({ rows, regions, dataDate }) {
       await navigator.clipboard.writeText(url);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
-    } catch (err) {
+    } catch {
       alert('URL 복사에 실패했습니다.');
     }
   };
@@ -393,7 +393,7 @@ export default function QuoteWizard({ rows, regions, dataDate }) {
       link.download = `테슬라_견적_${model.name}_${new Date().getTime()}.png`;
       link.href = canvas.toDataURL();
       link.click();
-    } catch (err) {
+    } catch {
       alert('이미지 저장에 실패했습니다.');
     }
   };
@@ -548,7 +548,7 @@ export default function QuoteWizard({ rows, regions, dataDate }) {
                               {stat.value}
                               <span className="ml-0.5 text-xs font-normal md:text-sm">{stat.unit}</span>
                             </strong>
-                            <span className="mt-1.5 block text-[10px] font-normal leading-tight text-gray-400 md:mt-2 md:text-xs">{stat.label}</span>
+                            <span className="mt-1.5 block text-[10px] font-normal leading-tight text-gray-500 md:mt-2 md:text-xs">{stat.label}</span>
                           </div>
                         ))}
                       </div>
@@ -569,13 +569,12 @@ export default function QuoteWizard({ rows, regions, dataDate }) {
                         : "bg-gray-50 text-gray-900 hover:bg-gray-100 hover:shadow-md"
                     }`}
                     onClick={() => setSelectedTrimId(item.id)}
-                    aria-label={`${item.label} 트림 선택, 가격 ${formatWon(item.price)}`}
                     aria-pressed={selectedTrimId === item.id}
                   >
                     <div className="min-w-0 flex-1">
                       <span className="block text-sm font-semibold leading-snug md:text-base">{item.label}</span>
                       {item.stats && (
-                        <span className={`mt-0.5 block text-xs leading-tight ${selectedTrimId === item.id ? "text-gray-300" : "text-gray-400"}`}>
+                        <span className={`mt-0.5 block text-xs leading-tight ${selectedTrimId === item.id ? "text-gray-300" : "text-gray-500"}`}>
                           {item.stats[0].value}{item.stats[0].unit} · {item.stats[2].value}{item.stats[2].unit}
                         </span>
                       )}
@@ -650,7 +649,7 @@ export default function QuoteWizard({ rows, regions, dataDate }) {
 
           {/* Shared Sections: Region, Benefits, Financing */}
           <section id="section-region" className="overflow-hidden rounded-2xl border border-gray-200 bg-white p-5 shadow-sm md:p-6">
-            <h3 className="mb-4 text-lg font-bold md:mb-5 md:text-xl">3. 지역 선택</h3>
+            <h2 className="mb-4 text-lg font-bold md:mb-5 md:text-xl">3. 지역 선택</h2>
             <select
               className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-sm font-medium shadow-sm transition-all hover:border-gray-400 md:rounded-xl md:px-5 md:py-3 md:text-base"
               value={regionCode}
@@ -672,7 +671,7 @@ export default function QuoteWizard({ rows, regions, dataDate }) {
                 총 {subsidy.total_subsidy_manwon}만원
               </p>
               {dataDateLabel && (
-                <p className="mt-2 text-[11px] text-gray-400 md:text-xs">
+                <p className="mt-2 text-[11px] text-gray-500 md:text-xs">
                   출처: 무공해차 통합누리집(ev.or.kr) · {dataDateLabel} 기준
                 </p>
               )}
@@ -680,7 +679,7 @@ export default function QuoteWizard({ rows, regions, dataDate }) {
           </section>
 
           <section id="section-benefit" className="overflow-hidden rounded-2xl border border-gray-200 bg-white p-5 shadow-sm md:p-6">
-            <h3 className="mb-4 text-lg font-bold md:mb-5 md:text-xl">4. 혜택 · 금융</h3>
+            <h2 className="mb-4 text-lg font-bold md:mb-5 md:text-xl">4. 혜택 · 금융</h2>
 
             <div className="mt-4 grid gap-3 md:mt-6 md:gap-4">
               <label className="flex cursor-pointer items-center gap-2.5 rounded-lg bg-gray-50 px-4 py-3 transition-all hover:bg-gray-100 md:gap-3 md:rounded-xl md:px-5 md:py-4">
@@ -819,7 +818,8 @@ export default function QuoteWizard({ rows, regions, dataDate }) {
             style={{ top: "calc(var(--header-h) + 16px)" }}
           >
           <div className="bg-gradient-to-br from-gray-900 to-black p-5 md:p-6">
-            <h3 className="mb-5 text-xl font-black md:mb-6 md:text-2xl">견적 요약</h3>
+            <h2 className="mb-5 text-xl font-black md:mb-6 md:text-2xl">견적 요약</h2>
+            <SubsidyStatusNotice codes={[regionCode]} variant="dark" className="mb-3" />
             <dl className="m-0 space-y-0.5">
               <div className="flex justify-between gap-3 border-b border-white/10 py-3 md:gap-4 md:py-4">
                 <dt className="text-sm font-medium text-gray-400 md:text-base">모델</dt>
@@ -837,9 +837,6 @@ export default function QuoteWizard({ rows, regions, dataDate }) {
                 <dt className="text-sm font-medium text-gray-400 md:text-base">차량가</dt>
                 <dd className="m-0 text-right text-sm font-bold md:text-base">{formatWon(basePrice)}</dd>
               </div>
-              <div className="border-b border-white/10 py-3 md:py-4">
-                <SubsidyStatusNotice codes={[regionCode]} variant="dark" />
-              </div>
               <div className="flex justify-between gap-3 border-b border-white/10 py-3 md:gap-4 md:py-4">
                 <dt className="text-sm font-medium text-gray-400 md:text-base">보조금(국고+지자체)</dt>
                 <dd className="m-0 text-right text-base font-bold text-green-400 md:text-lg">- {formatWon(subsidyWon)}</dd>
@@ -851,7 +848,7 @@ export default function QuoteWizard({ rows, regions, dataDate }) {
               <div className="flex justify-between gap-3 border-b-2 border-white/20 py-3.5 md:gap-4 md:py-5">
                 <dt className="text-sm font-bold md:text-base">
                   보조금 차감 예상 차량가
-                  <span className="mt-0.5 block text-[10px] font-normal text-gray-500">취득세·등록비 등 제외</span>
+                  <span className="mt-0.5 block text-[10px] font-normal text-gray-400">취득세·등록비 등 제외</span>
                 </dt>
                 <dd className="m-0 text-right text-lg font-black md:text-xl">{formatWon(estimatedPrice)}</dd>
               </div>
@@ -861,32 +858,32 @@ export default function QuoteWizard({ rows, regions, dataDate }) {
               </div>
               <div className="flex justify-between gap-3 rounded-xl bg-white/5 px-4 py-4 md:gap-4 md:rounded-2xl md:px-6 md:py-6">
                 <dt className="text-sm font-bold md:text-base">예상 월 납입금</dt>
-                <dd className="m-0 text-right text-xl font-black text-brandRed md:text-2xl">{formatWon(Math.round(monthly))}</dd>
+                <dd className="m-0 text-right text-xl font-black text-red-400 md:text-2xl">{formatWon(Math.round(monthly))}</dd>
               </div>
-              <SubsidyWithWithoutCard
-                result={withWithout}
-                closed={subsidyClosed}
-                hasExtra={extraBenefitWon > 0}
-              />
             </dl>
+            <SubsidyWithWithoutCard
+              result={withWithout}
+              closed={subsidyClosed}
+              hasExtra={extraBenefitWon > 0}
+            />
 
             {/* 견적 조건·기준일·면책 (공유 이미지에 함께 캡처됨) */}
             <div className="mt-6 space-y-2 border-t border-white/10 pt-5">
               <div className="grid grid-cols-3 gap-2 text-center">
                 <div className="rounded-lg bg-white/5 px-2 py-2">
-                  <p className="text-[10px] text-gray-500">선수금</p>
+                  <p className="text-[10px] text-gray-400">선수금</p>
                   <p className="mt-0.5 text-xs font-bold">{formatWon(Number(downPayment || 0))}</p>
                 </div>
                 <div className="rounded-lg bg-white/5 px-2 py-2">
-                  <p className="text-[10px] text-gray-500">할부금리</p>
+                  <p className="text-[10px] text-gray-400">할부금리</p>
                   <p className="mt-0.5 text-xs font-bold">{Number(rate || 0)}%</p>
                 </div>
                 <div className="rounded-lg bg-white/5 px-2 py-2">
-                  <p className="text-[10px] text-gray-500">할부기간</p>
+                  <p className="text-[10px] text-gray-400">할부기간</p>
                   <p className="mt-0.5 text-xs font-bold">{months}개월</p>
                 </div>
               </div>
-              <p className="text-[10px] leading-relaxed text-gray-500">
+              <p className="text-[10px] leading-relaxed text-gray-400">
                 {dataDateLabel ? `보조금 데이터 ${dataDateLabel} 기준. ` : ""}
                 참고용 예상치이며 취득세·등록비·금융조건에 따라 실제 금액과 다를 수 있습니다.
                 최종 금액은 무공해차 통합누리집·지자체 공고·판매처에서 확인하세요. (하우머치 테슬라 · 비공식 독립 계산)
@@ -902,23 +899,21 @@ export default function QuoteWizard({ rows, regions, dataDate }) {
                 <button
                   onClick={copyUrlToClipboard}
                   className="flex items-center justify-center gap-1.5 rounded-lg bg-white/10 px-3 py-2.5 text-sm font-semibold transition-all hover:bg-white/20 md:px-4 md:py-3"
-                  aria-label="견적 URL 복사하기"
                 >
                   <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
                   </svg>
-                  <span className="whitespace-nowrap">{copied ? '복사됨!' : 'URL 복사'}</span>
+                  <span className="whitespace-nowrap">{copied ? '복사됨!' : '견적 URL 복사'}</span>
                 </button>
 
                 <button
                   onClick={downloadAsImage}
                   className="flex items-center justify-center gap-1.5 rounded-lg bg-white/10 px-3 py-2.5 text-sm font-semibold transition-all hover:bg-white/20 md:px-4 md:py-3"
-                  aria-label="견적서 이미지로 저장하기"
                 >
                   <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
                   </svg>
-                  <span className="whitespace-nowrap">이미지</span>
+                  <span className="whitespace-nowrap">이미지로 저장</span>
                 </button>
               </div>
             </div>
@@ -942,10 +937,9 @@ export default function QuoteWizard({ rows, regions, dataDate }) {
                   ?.scrollIntoView({ behavior: "smooth", block: "center" })
               }
               className="flex w-full items-center justify-between gap-3"
-              aria-label="견적 요약 자세히 보기"
             >
               <span className="flex flex-col items-start leading-none">
-                <span className="flex items-center gap-1 text-[10px] font-medium text-gray-400">
+                <span className="flex items-center gap-1 text-[10px] font-medium text-gray-500">
                   {subsidyClosed ? "보조금 없이 차량가" : "보조금 차감 차량가"}
                   <SubsidyStatusNotice codes={[regionCode]} variant="tag" hideUnknown />
                 </span>
@@ -955,7 +949,7 @@ export default function QuoteWizard({ rows, regions, dataDate }) {
               </span>
               <span className="flex items-center gap-2.5">
                 <span className="flex flex-col items-end leading-none">
-                  <span className="text-[10px] font-medium text-gray-400">월 납입금</span>
+                  <span className="text-[10px] font-medium text-gray-500">월 납입금</span>
                   <span className="mt-1 text-base font-extrabold text-brandRed">
                     {formatWon(subsidyClosed ? withWithout.without.monthly : Math.round(monthly))}
                   </span>

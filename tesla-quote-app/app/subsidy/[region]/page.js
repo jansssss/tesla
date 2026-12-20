@@ -41,9 +41,9 @@ export async function generateMetadata({ params }) {
       ? "2026 제주 테슬라 보조금 — Model Y·3 금액·실구매가"
     : `2026 ${metro.name} 테슬라 보조금 실구매가 계산`;
   const description = isSeoul
-    ? `서울 테슬라 Model Y·3의 국고·지방보조금과 차감 예상가를 ${snapshot.dataDate} 기준으로 확인하세요. 거주·출고 조건, 예산 소진 유의사항과 월납입금 계산까지 제공합니다.`
+    ? `서울 테슬라 Model Y·3의 국고·지방보조금과 차감 예상가를 ${snapshot.dataDate} 기준으로 정리했습니다. 2026년 접수 마감과 출고·등록 순 지급, 서울 밖으로 팔 때 돌려주는 시비까지 계산했습니다.`
     : isJeju
-      ? `제주 테슬라 Model Y·3의 국고·도비 보조금과 차감 예상가를 ${snapshot.dataDate} 기준으로 확인하세요. 거주·출고 조건, 예산 소진 유의사항과 월납입금 계산까지 제공합니다.`
+      ? `제주 테슬라 Model Y·3의 국고·도비 보조금과 차감 예상가를 ${snapshot.dataDate} 기준으로 정리했습니다. 일찍 닫힌 2026년 접수 기록, 서울과의 차량가 차이, 보조금을 못 받을 때 늘어나는 월납입금을 계산했습니다.`
     : `${metro.name} 테슬라 Model 3·Model Y 보조금을 ${snapshot.dataDate} 자료로 비교합니다. 현재 지급액·잔여 예산은 별도 확인이 필요합니다. 신청 전 체크리스트와 예상 월납입금 계산을 제공합니다.`;
 
   return {
@@ -167,45 +167,47 @@ export default async function RegionSubsidyPage({ params }) {
         {/* 계산기 프리셋 버튼 */}
         <RegionPresetButtons presets={presets} metro={metro} />
 
-        {/* SEO 텍스트 요약 블록 */}
-        <section className="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 md:p-6">
-          <h2 className="text-base font-bold mb-3 text-gray-800">
-            {metro.name} 테슬라 구매 요약
-          </h2>
-          <SubsidyStatusNotice codes={statusCodes} hideUnknown className="mb-3" />
-          <div className="text-sm text-gray-600 space-y-2 leading-relaxed">
-            <p>
-              {metro.name} 기준 2026년 테슬라 Model 3 RWD 보조금 차감 예상 차량가는{" "}
-              <strong>
-                {m3rwd?.max
-                  ? `약 ${Math.round((TRIM_PRICES["m3-rwd"] - m3rwd.max * 10000) / 10000).toLocaleString()}만원`
-                  : "보조금 적용 후 계산기 확인"}
-              </strong>
-              입니다 (보조금 최대 {m3rwd?.max ?? 0}만원 반영, 취득세·등록비 등 제외).
-            </p>
-            <p>
-              Model Y RWD는{" "}
-              <strong>
-                {myRwd?.max
-                  ? `약 ${Math.round((TRIM_PRICES["my-rwd"] - myRwd.max * 10000) / 10000).toLocaleString()}만원`
-                  : "보조금 적용 후 계산기 확인"}
-              </strong>{" "}
-              수준입니다 (보조금 최대 {myRwd?.max ?? 0}만원 반영, 취득세·등록비 등 제외).
-            </p>
-            {metro.type === "do" && (
-              <p>
-                {metro.name}은 시/군/구별로 지방보조금이 다르게 책정됩니다.
-                정확한 보조금은 위 시/군/구 선택 후 계산기에서 확인하세요.
-              </p>
-            )}
-            <p className="text-xs text-gray-400 pt-1">
-              보조금 자료 {snapshot.dataDate} · 가격 자료 {VEHICLE_DATA_VERIFIED_AT} 기준 비교입니다. 현재 지급액을 뜻하지 않습니다.
-            </p>
-          </div>
-        </section>
-
-        {/* FAQ */}
-        <RegionFAQ metro={metro} dataDate={snapshot.dataDate} />
+        {/* 공통 요약·문답. 고유 내용이 있어 색인하는 지역에는 같은 글을 되풀이하지 않는다 */}
+        {isIndexedRegion(metro) ? null : (
+          <>
+            <section className="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 md:p-6">
+              <h2 className="text-base font-bold mb-3 text-gray-800">
+                {metro.name} 테슬라 구매 요약
+              </h2>
+              <SubsidyStatusNotice codes={statusCodes} hideUnknown className="mb-3" />
+              <div className="text-sm text-gray-600 space-y-2 leading-relaxed">
+                <p>
+                  {metro.name} 기준 2026년 테슬라 Model 3 RWD 보조금 차감 예상 차량가는{" "}
+                  <strong>
+                    {m3rwd?.max
+                      ? `약 ${Math.round((TRIM_PRICES["m3-rwd"] - m3rwd.max * 10000) / 10000).toLocaleString()}만원`
+                      : "보조금 적용 후 계산기 확인"}
+                  </strong>
+                  입니다 (보조금 최대 {m3rwd?.max ?? 0}만원 반영, 취득세·등록비 등 제외).
+                </p>
+                <p>
+                  Model Y RWD는{" "}
+                  <strong>
+                    {myRwd?.max
+                      ? `약 ${Math.round((TRIM_PRICES["my-rwd"] - myRwd.max * 10000) / 10000).toLocaleString()}만원`
+                      : "보조금 적용 후 계산기 확인"}
+                  </strong>{" "}
+                  수준입니다 (보조금 최대 {myRwd?.max ?? 0}만원 반영, 취득세·등록비 등 제외).
+                </p>
+                {metro.type === "do" && (
+                  <p>
+                    {metro.name}은 시/군/구별로 지방보조금이 다르게 책정됩니다.
+                    정확한 보조금은 위 시/군/구 선택 후 계산기에서 확인하세요.
+                  </p>
+                )}
+                <p className="text-xs text-gray-500 pt-1">
+                  보조금 자료 {snapshot.dataDate} · 가격 자료 {VEHICLE_DATA_VERIFIED_AT} 기준 비교입니다. 현재 지급액을 뜻하지 않습니다.
+                </p>
+              </div>
+            </section>
+            <RegionFAQ metro={metro} dataDate={snapshot.dataDate} />
+          </>
+        )}
 
         {/* 계산기 CTA */}
         <section className="rounded-[32px] bg-[linear-gradient(135deg,#0f172a_0%,#1e3a8a_100%)] px-8 py-10 md:px-12 md:py-12 text-white">

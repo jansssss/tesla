@@ -1,4 +1,5 @@
 import MaintenanceCalculator from "@/components/calc/MaintenanceCalculator";
+import { pageIndexing } from "@/lib/indexing";
 import CalcContent from "@/components/calc/CalcContent";
 import PurchaseCrossLinks from "@/components/calc/PurchaseCrossLinks";
 import { ASSUMPTION_SOURCES, calcMaintenance, CALC_DATA_DATE, CALC_DEFAULTS } from "@/lib/calcExtra";
@@ -16,7 +17,7 @@ export const metadata = {
     locale: "ko_KR",
     type: "website",
   },
-  alternates: { canonical: "https://www.paytesla.kr/calc/maintenance" },
+  ...pageIndexing("/calc/maintenance"),
 };
 
 const FIXED = CALC_DEFAULTS.insurancePerYear + CALC_DEFAULTS.taxPerYear;

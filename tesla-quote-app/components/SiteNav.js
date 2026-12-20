@@ -112,7 +112,7 @@ export default function SiteNav() {
             />
           </svg>
           <span className="font-bold text-gray-800">많이 찾는 순</span>
-          <span className="hidden text-gray-400 lg:inline">최근 {days}일</span>
+          <span className="hidden text-gray-500 lg:inline">최근 {days}일</span>
         </p>
         <span className="h-3.5 w-px shrink-0 bg-gray-200" aria-hidden="true" />
 

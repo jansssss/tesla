@@ -202,7 +202,7 @@ export default async function GuideDetailPage({ params }) {
               <section className="rounded-2xl border border-slate-200 bg-slate-50 p-5 md:p-6" aria-labelledby="reader-need-title">
                 <div className="grid gap-5 md:grid-cols-[1.4fr_0.6fr] md:items-start">
                   <div>
-                    <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-slate-400">이 글이 답하는 질문</p>
+                    <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-slate-500">이 글이 답하는 질문</p>
                     <h2 id="reader-need-title" className="mt-2 text-lg font-black leading-snug text-slate-950 md:text-xl">
                       {guide.readerNeed.question}
                     </h2>
@@ -210,11 +210,11 @@ export default async function GuideDetailPage({ params }) {
                   </div>
                   <dl className="grid grid-cols-2 gap-3 text-sm md:grid-cols-1">
                     <div className="rounded-xl border border-slate-200 bg-white p-3">
-                      <dt className="text-[11px] font-semibold text-slate-400">확인 시점</dt>
+                      <dt className="text-[11px] font-semibold text-slate-500">확인 시점</dt>
                       <dd className="mt-1 font-bold text-slate-800">{guide.readerNeed.stage}</dd>
                     </div>
                     <div className="rounded-xl border border-slate-200 bg-white p-3">
-                      <dt className="text-[11px] font-semibold text-slate-400">결정 영향</dt>
+                      <dt className="text-[11px] font-semibold text-slate-500">결정 영향</dt>
                       <dd className="mt-1 font-bold text-slate-800">{guide.readerNeed.needLevel}</dd>
                     </div>
                   </dl>
@@ -232,7 +232,7 @@ export default async function GuideDetailPage({ params }) {
             {/* 목차 */}
             {!isColumn && !guide.contentHtml && guide.sections && guide.sections.length > 1 && (
               <nav className="rounded-2xl border border-slate-200 bg-slate-50 p-5" aria-label="목차">
-                <p className="text-[11px] font-black uppercase tracking-[0.22em] text-slate-400 mb-3">목차</p>
+                <p className="text-[11px] font-black uppercase tracking-[0.22em] text-slate-500 mb-3">목차</p>
                 <ol className="space-y-2">
                   {guide.sections.map((section, i) => (
                     <li key={i}>
@@ -240,7 +240,7 @@ export default async function GuideDetailPage({ params }) {
                         href={`#section-${i}`}
                         className="flex items-center gap-2.5 text-sm text-slate-700 hover:text-blue-700 transition-colors group"
                       >
-                        <span className="shrink-0 text-[11px] font-mono text-slate-400 group-hover:text-blue-400">
+                        <span className="shrink-0 text-[11px] font-mono text-slate-500 group-hover:text-blue-400">
                           {String(i + 1).padStart(2, "0")}
                         </span>
                         <span>{section.title}</span>
@@ -300,7 +300,7 @@ export default async function GuideDetailPage({ params }) {
                 {guide.sections.map((section, index) => (
                   <section key={`${section.title}-${index}`} id={`section-${index}`} className="scroll-mt-20">
                     <div className="flex items-baseline gap-3">
-                      <span className="shrink-0 font-black tabular-nums text-blue-400" style={{ fontSize: "11px", letterSpacing: "0.15em" }}>
+                      <span className="shrink-0 font-black tabular-nums text-blue-600" style={{ fontSize: "11px", letterSpacing: "0.15em" }}>
                         {String(index + 1).padStart(2, "0")}
                       </span>
                       <h2 className="text-xl font-black tracking-tight text-slate-950 md:text-2xl">{section.title}</h2>
@@ -321,7 +321,7 @@ export default async function GuideDetailPage({ params }) {
                       </ul>
                     ) : null}
                     {section.table ? (
-                      <div className="mt-5 overflow-x-auto rounded-2xl border border-slate-200">
+                      <div tabIndex={0} role="group" aria-label="표" className="mt-5 overflow-x-auto rounded-2xl border border-slate-200">
                         <table className="w-full text-sm">
                           <thead>
                             <tr className="bg-slate-950 text-white">
@@ -354,7 +354,7 @@ export default async function GuideDetailPage({ params }) {
 
             {guide.sources && guide.sources.length > 0 ? (
               <section className="border-t border-slate-100 pt-6">
-                <h2 className="text-[11px] font-bold uppercase tracking-[0.2em] text-slate-400">참고 출처</h2>
+                <h2 className="text-[11px] font-bold uppercase tracking-[0.2em] text-slate-500">참고 출처</h2>
                 <ul className="mt-3 space-y-2">
                   {guide.sources.map((source) => (
                     <li key={source.url} className="flex items-center gap-2 text-sm text-slate-500">
@@ -363,7 +363,7 @@ export default async function GuideDetailPage({ params }) {
                         href={source.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-blue-500 hover:underline"
+                        className="text-blue-600 hover:underline"
                       >
                         {source.name}
                       </a>
@@ -375,7 +375,7 @@ export default async function GuideDetailPage({ params }) {
 
             {relatedAnswers.length > 0 ? (
               <section className="border-t border-slate-100 pt-6">
-                <h2 className="text-[11px] font-bold uppercase tracking-[0.2em] text-slate-400">함께 확인할 구매 질문</h2>
+                <h2 className="text-[11px] font-bold uppercase tracking-[0.2em] text-slate-500">함께 확인할 구매 질문</h2>
                 <div className="mt-4 grid gap-3 md:grid-cols-2">
                   {relatedAnswers.map((answer) => (
                     <Link
@@ -442,7 +442,7 @@ export default async function GuideDetailPage({ params }) {
                 href={`/guides/${item.slug}`}
                 className="group rounded-2xl border border-slate-100 bg-slate-50 p-5 transition hover:-translate-y-0.5 hover:border-slate-200 hover:bg-white hover:shadow-[0_8px_24px_rgba(15,23,42,0.06)]"
               >
-                <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400">
+                <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-500">
                   {normalizeCategory(item.category)}
                 </span>
                 <h3 className="mt-2.5 text-base font-black leading-snug text-slate-950 transition group-hover:text-blue-700">{item.title}</h3>

@@ -17,7 +17,7 @@ export default function AuthorBio({ reviewedAt, sourceCount = 0 }) {
         <div>
           <p className="text-sm font-black text-slate-900">
             jans
-            <span className="ml-1.5 text-xs font-medium text-slate-400">· 운영자</span>
+            <span className="ml-1.5 text-xs font-medium text-slate-500">· 운영자</span>
           </p>
           <p className="mt-1.5 text-xs leading-6 text-slate-600 md:text-sm">
             전기차를 직접 사서 타는 직장인입니다. 글 초안을 만들 때 AI 도구를 함께 씁니다.
@@ -30,14 +30,14 @@ export default function AuthorBio({ reviewedAt, sourceCount = 0 }) {
               {sourceCount > 0 ? `참고한 출처 ${sourceCount}개` : ""}
             </p>
           ) : null}
-          <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs font-semibold">
-            <Link href="/about" className="text-blue-600 transition hover:text-blue-700">
+          <div className="mt-2 flex flex-wrap gap-x-3 text-xs font-semibold">
+            <Link href="/about" className="inline-block py-1 text-blue-600 transition hover:text-blue-700">
               운영자 소개 →
             </Link>
-            <Link href="/editorial-policy" className="text-blue-600 transition hover:text-blue-700">
+            <Link href="/editorial-policy" className="inline-block py-1 text-blue-600 transition hover:text-blue-700">
               작성·검수 기준 →
             </Link>
-            <Link href="/data-sources" className="text-blue-600 transition hover:text-blue-700">
+            <Link href="/data-sources" className="inline-block py-1 text-blue-600 transition hover:text-blue-700">
               계산 데이터 출처 →
             </Link>
           </div>

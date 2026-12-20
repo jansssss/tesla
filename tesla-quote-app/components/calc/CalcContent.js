@@ -100,7 +100,7 @@ export default function CalcContent({
                       href={s.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-medium text-blue-600 hover:underline"
+                      className="font-medium text-blue-600 underline underline-offset-2"
                     >
                       {s.name}
                     </a>
@@ -201,7 +201,7 @@ export function Block({ block }) {
           {block.title ? (
             <h3 className="mb-3 text-sm md:text-base font-bold text-slate-900">{block.title}</h3>
           ) : null}
-          <div className="overflow-x-auto rounded-xl border border-slate-200">
+          <div className="overflow-x-auto rounded-xl border border-slate-200" tabIndex={0} role="group" aria-label="표">
             <table className="w-full min-w-[480px] text-left text-sm">
               <thead>
                 <tr className="bg-slate-50">
@@ -261,7 +261,7 @@ export function Block({ block }) {
           {block.title ? (
             <h3 className="mb-3 text-sm md:text-base font-bold text-slate-900">{block.title}</h3>
           ) : null}
-          <div className="overflow-x-auto rounded-xl bg-slate-950 p-5 text-sm leading-7 tabular-nums text-slate-100">
+          <div tabIndex={0} role="group" aria-label="계산식" className="overflow-x-auto rounded-xl bg-slate-950 p-5 text-sm leading-7 tabular-nums text-slate-100">
             {block.lines.map((line) => (
               <div key={line}>{line}</div>
             ))}

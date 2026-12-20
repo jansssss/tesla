@@ -48,10 +48,10 @@ function Row({ label, a, b, highlightLower }) {
   return (
     <div className="grid grid-cols-[1.2fr_1fr_1fr] items-center border-b border-slate-100 last:border-0">
       <div className="px-3 py-3 text-xs text-slate-500">{label}</div>
-      <div className={`px-3 py-3 text-center text-sm font-bold ${highlightLower && aLower ? "text-emerald-600" : "text-slate-900"}`}>
+      <div className={`px-3 py-3 text-center text-sm font-bold ${highlightLower && aLower ? "text-emerald-700" : "text-slate-900"}`}>
         {formatWon(a)}
       </div>
-      <div className={`px-3 py-3 text-center text-sm font-bold ${highlightLower && !aLower ? "text-emerald-600" : "text-slate-900"}`}>
+      <div className={`px-3 py-3 text-center text-sm font-bold ${highlightLower && !aLower ? "text-emerald-700" : "text-slate-900"}`}>
         {formatWon(b)}
       </div>
     </div>

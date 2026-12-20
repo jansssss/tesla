@@ -95,7 +95,7 @@ function buildCopy(status, entry) {
 const TONES = {
   closed: {
     tag: "bg-red-600 text-white",
-    light: { wrap: "border-red-200 bg-red-50", title: "text-red-700", body: "text-red-900/80", meta: "text-red-900/60" },
+    light: { wrap: "border-red-200 bg-red-50", title: "text-red-700", body: "text-red-900/80", meta: "text-red-900/80" },
     dark: { wrap: "border-red-300/40 bg-red-500/20", title: "text-white", body: "text-red-50/90", meta: "text-red-50/70" },
   },
   open: {

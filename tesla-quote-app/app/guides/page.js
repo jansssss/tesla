@@ -1,8 +1,9 @@
 import Link from "@/components/AppLink";
-import { getAllGuides, GUIDES_SECTION_PUBLIC } from "@/lib/guides";
+import { getAllGuides } from "@/lib/guides";
 import { fetchAllGuidesForList } from "@/lib/supabase-server";
 import { normalizeCategory } from "@/lib/categories";
 import { isGuideNew } from "@/lib/guideFreshness";
+import { pageIndexing } from "@/lib/indexing";
 
 // 정적 가이드 + Supabase 가이드(관리자 작성 글) 병합
 async function getMergedGuides() {
@@ -24,10 +25,10 @@ function formatDate(dateStr) {
 }
 
 export const metadata = {
-  title: "정보성 가이드 - 하우머치 테슬라",
+  title: "구매 가이드 목록",
   description:
     "테슬라 구매, 지역별 보조금, 세제 혜택, 충전 환경, 신청 전략을 깊이 있게 정리한 정보성 가이드 모음입니다.",
-  ...(GUIDES_SECTION_PUBLIC ? {} : { robots: { index: false, follow: false } }),
+  ...pageIndexing("/guides"),
 };
 
 export default async function GuidesPage() {
@@ -70,7 +71,7 @@ export default async function GuidesPage() {
                     <span className="inline-flex rounded-full bg-blue-600 px-2 py-1 text-[10px] font-black tracking-[0.08em] text-white">NEW</span>
                   ) : null}
                 </div>
-                <span className="text-xs font-semibold text-slate-400">
+                <span className="text-xs font-semibold text-slate-500">
                   {String(index + 1).padStart(2, "0")}
                 </span>
               </div>

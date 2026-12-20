@@ -16,13 +16,21 @@ const COMPARISONS = [
   { label: "RWD vs AWD", href: "/compare/rwd-vs-awd" },
 ];
 
-const SITE_LINKS = [
+/** 주요 섹션 — 시트를 열면 스크롤 없이 모두 보이게 맨 위에 둔다 */
+const MAIN_LINKS = [
+  { label: "보조금 계산기", href: "/subsidy" },
+  { label: "계산기 전체", href: "/calc" },
+  { label: "구매 가이드", href: "/answers" },
   { label: "사이트 소개", href: "/about" },
+];
+
+const SITE_LINKS = [
   { label: "데이터 출처", href: "/data-sources" },
   { label: "콘텐츠 정책", href: "/editorial-policy" },
   { label: "문의하기", href: "/contact" },
   { label: "개인정보처리방침", href: "/privacy" },
   { label: "이용약관", href: "/terms" },
+  { label: "면책조항", href: "/disclaimer" },
 ];
 
 /**
@@ -76,7 +84,7 @@ export default function MobileMenuSheet({ open, onClose }) {
             type="button"
             onClick={onClose}
             aria-label="메뉴 닫기"
-            className="-mr-2 flex h-11 w-11 items-center justify-center rounded-full text-slate-400 active:bg-slate-100"
+            className="-mr-2 flex h-11 w-11 items-center justify-center rounded-full text-slate-500 active:bg-slate-100"
           >
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
               <path d="M18 6 6 18M6 6l12 12" />
@@ -100,12 +108,20 @@ export default function MobileMenuSheet({ open, onClose }) {
             </svg>
           </Link>
 
-          <MenuGroup title="보조금">
-            <MenuRow href="/subsidy" onClose={onClose}>
-              보조금 계산기
-            </MenuRow>
+          <MenuGroup title="주요 메뉴">
+            {MAIN_LINKS.map((m) => (
+              <MenuRow key={m.href} href={m.href} onClose={onClose}>
+                {m.label}
+              </MenuRow>
+            ))}
+          </MenuGroup>
+
+          <MenuGroup title="보조금 데이터">
             <MenuRow href="/subsidy/changes" onClose={onClose}>
-              변경 이력
+              보조금 변경 이력
+            </MenuRow>
+            <MenuRow href="/guides/tesla-subsidy-apply-guide" onClose={onClose}>
+              보조금 신청 순서
             </MenuRow>
             <div className="col-span-2 flex flex-wrap gap-2">
               {METRO_LINKS.map((r) => (
@@ -123,22 +139,13 @@ export default function MobileMenuSheet({ open, onClose }) {
 
           {CALCULATOR_GROUPS.map((group) => (
             <MenuGroup key={group.id} title={group.title}>
-              {calculatorsByGroup(group.id).map((c) => (
+              {calculatorsByGroup(group.id).filter((c) => c.href !== "/subsidy").map((c) => (
                 <MenuRow key={c.href} href={c.href} onClose={onClose}>
                   {c.shortLabel}
                 </MenuRow>
               ))}
             </MenuGroup>
           ))}
-
-          <MenuGroup title="가이드">
-            <MenuRow href="/answers" onClose={onClose}>
-              구매 가이드 전체
-            </MenuRow>
-            <MenuRow href="/guides/tesla-subsidy-apply-guide" onClose={onClose}>
-              보조금 신청 순서
-            </MenuRow>
-          </MenuGroup>
 
           <MenuGroup title="모델 · 비교">
             {[...MODELS, ...COMPARISONS].map((m) => (
@@ -164,7 +171,7 @@ export default function MobileMenuSheet({ open, onClose }) {
 function MenuGroup({ title, children }) {
   return (
     <section>
-      <h2 className="mb-2.5 text-[11px] font-black uppercase tracking-[0.16em] text-slate-400">
+      <h2 className="mb-2.5 text-[11px] font-black uppercase tracking-[0.16em] text-slate-500">
         {title}
       </h2>
       <div className="grid grid-cols-2 gap-2">{children}</div>

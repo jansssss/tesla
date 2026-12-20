@@ -33,7 +33,7 @@ export default function PurchaseCrossLinks({ items }) {
             <h3 className="text-sm font-black text-blue-800 group-hover:text-blue-900">
               {primary.label} →
             </h3>
-            <p className="mt-1.5 text-xs leading-6 text-blue-700/80">{primary.desc}</p>
+            <p className="mt-1.5 text-xs leading-6 text-blue-700">{primary.desc}</p>
           </Link>
           {rest.map((it) => (
             <Link

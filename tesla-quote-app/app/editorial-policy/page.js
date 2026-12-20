@@ -1,5 +1,6 @@
 import { ArticleBody, DataHeader, Section, SOURCE_URL, TextLink, TextTable, dateKo } from "@/components/data/DataPageParts";
 import { ACQ_TAX_SOURCES } from "@/lib/acquisitionTax";
+import { pageIndexing } from "@/lib/indexing";
 import { FUEL_PRICE, PUBLIC_CHARGE_RATES } from "@/lib/calcExtra";
 import { SNAPSHOTS } from "@/lib/subsidyHistory";
 import { VEHICLE_DATA_VERIFIED_AT } from "@/lib/vehicleData";
@@ -11,7 +12,7 @@ const shortDate = (iso) => `${Number(iso.slice(5, 7))}월 ${Number(iso.slice(8))
 export const metadata = {
   title: "콘텐츠 정책",
   description: "하우머치 테슬라가 근거로 쓰는 자료, 글을 공개하기 전에 확인하는 것, 작성일·수정일·검수일의 뜻, 자료를 다시 모으는 때와 오류를 고치는 절차입니다.",
-  alternates: { canonical: "https://www.paytesla.kr/editorial-policy" },
+  ...pageIndexing("/editorial-policy"),
 };
 
 export default function EditorialPolicyPage() {

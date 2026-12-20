@@ -45,8 +45,8 @@ export default function TcoCalculator({ defaultSubsidy = 0, defaultCharging = 72
       <div className="rounded-2xl border border-slate-200 bg-slate-50 p-5 md:p-6 space-y-4">
         <CalcField label="차량 가격" suffix="원" value={price} onChange={(v) => setPrice(v)} step={1000000} />
         <CalcField label="보조금" suffix="원" value={subsidy} onChange={(v) => setSubsidy(v)} step={500000} />
-        <p className="-mt-2 text-[11px] leading-relaxed text-slate-400">
-          처음 값은 서울 Model Y RWD 기준입니다. 내 지역 금액은 <a href="/subsidy" className="text-blue-600 hover:underline">보조금 계산기</a>에서 확인해 바꾸세요.
+        <p className="-mt-2 text-[11px] leading-relaxed text-slate-500">
+          처음 값은 서울 Model Y RWD 기준입니다. 내 지역 금액은 <a href="/subsidy" className="text-blue-600 underline underline-offset-2">보조금 계산기</a>에서 확인해 바꾸세요.
         </p>
         <CalcField label="연 감가상각률" suffix="%" value={depreciationRate} onChange={(v) => setDepreciationRate(v)} step={1} />
         <CalcField label="연 보험료" suffix="원" value={insurance} onChange={(v) => setInsurance(v)} step={50000} />
@@ -69,7 +69,7 @@ export default function TcoCalculator({ defaultSubsidy = 0, defaultCharging = 72
 
       <div className="rounded-2xl border border-slate-800 bg-slate-950 p-5 md:p-6 text-white">
         <p className="text-xs font-bold uppercase tracking-[0.2em] text-slate-400">간이 TCO (총소유비용)</p>
-        <p className="mt-1 text-[11px] text-slate-500">감가상각 + 운영비 기준의 간이 추정치입니다.</p>
+        <p className="mt-1 text-[11px] text-slate-400">감가상각 + 운영비 기준의 간이 추정치입니다.</p>
         <div className="mt-3 grid grid-cols-2 gap-2 text-[11px] leading-relaxed">
           <div className="rounded-lg bg-emerald-500/10 p-2.5">
             <p className="font-bold text-emerald-300">포함</p>

@@ -57,7 +57,7 @@ export function MobileCompareSelector({
 
   return (
     <section className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm md:hidden">
-      <h3 className="mb-3 text-base font-bold">비교할 차량 선택</h3>
+      <h2 className="mb-3 text-base font-bold">비교할 차량 선택</h2>
       <div className="space-y-3">
         {rows.map((row) => {
           const model =
@@ -144,7 +144,7 @@ export function MobileCompareResult({ nameA, nameB, quoteA, quoteB, comparison }
     <section className="overflow-hidden rounded-2xl bg-slate-950 text-white shadow-xl md:hidden">
       {/* 헤더 — 두 차량 이름 */}
       <div className="grid grid-cols-[76px_1fr_1fr] items-end gap-2 border-b border-white/10 px-3 py-3">
-        <span className="text-[10px] font-medium text-gray-500">항목</span>
+        <span className="text-[10px] font-medium text-gray-400">항목</span>
         <span className="text-center text-[11px] font-bold leading-tight text-white">
           <span className="mb-1 inline-flex h-4 w-4 items-center justify-center rounded-full bg-white/15 text-[9px]">
             A
@@ -192,11 +192,11 @@ export function MobileCompareResult({ nameA, nameB, quoteA, quoteB, comparison }
       {/* 월 납입금 — 가장 중요한 비교 지표라 별도 강조 */}
       <div className="grid grid-cols-[76px_1fr_1fr] items-center gap-2 bg-white/5 px-3 py-4">
         <span className="text-[11px] font-bold">월 납입금</span>
-        <span className="text-center text-base font-black tabular-nums text-brandRed">
+        <span className="text-center text-base font-black tabular-nums text-red-400">
           {monthlyA.toLocaleString("ko-KR")}
           <span className="text-[10px] font-medium">원</span>
         </span>
-        <span className="text-center text-base font-black tabular-nums text-brandRed">
+        <span className="text-center text-base font-black tabular-nums text-red-400">
           {monthlyB.toLocaleString("ko-KR")}
           <span className="text-[10px] font-medium">원</span>
         </span>
@@ -212,12 +212,12 @@ export function MobileCompareResult({ nameA, nameB, quoteA, quoteB, comparison }
               {monthlyDiff > 0 ? nameB : nameA}
             </strong>
             가 월{" "}
-            <strong className="font-black text-brandRed">
+            <strong className="font-black text-red-400">
               {Math.abs(monthlyDiff).toLocaleString("ko-KR")}원
             </strong>{" "}
             더 나갑니다
             {comparison ? (
-              <span className="mt-1 block text-[11px] text-gray-500">
+              <span className="mt-1 block text-[11px] text-gray-400">
                 실구매가 차이 {manwon(Math.abs(comparison.priceDiff))}
               </span>
             ) : null}

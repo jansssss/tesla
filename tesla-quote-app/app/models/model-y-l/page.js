@@ -22,7 +22,6 @@ export const metadata = {
 
 const myL = getTrimById("my-l-awd");
 const myLr = getTrimById("my-lr");
-const myRwd = getTrimById("my-rwd");
 const m3Lr = getTrimById("m3-lr");
 
 const man = (won) => `${(won / 10000).toLocaleString()}만원`;
@@ -276,7 +275,7 @@ export default function ModelYLPage() {
       {/* Hero */}
       <section className="bg-black text-white py-12 md:py-16">
         <div className="max-w-4xl mx-auto px-4 md:px-6">
-          <nav className="text-xs text-gray-500 mb-5 flex items-center gap-1.5">
+          <nav className="text-xs text-gray-400 mb-5 flex items-center gap-1.5">
             <Link href="/" className="transition-colors hover:text-gray-300">
               홈
             </Link>
@@ -310,14 +309,14 @@ export default function ModelYLPage() {
               { label: "구동 방식", value: myL.driveType, sub: "사륜 구동" },
             ].map((s) => (
               <div key={s.label} className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
-                <p className="text-xs text-gray-400">{s.label}</p>
+                <p className="text-xs text-gray-500">{s.label}</p>
                 <p className="mt-1 text-lg font-bold text-gray-900">{s.value}</p>
-                <p className="mt-0.5 text-xs text-gray-400">{s.sub}</p>
+                <p className="mt-0.5 text-xs text-gray-500">{s.sub}</p>
               </div>
             ))}
           </div>
           <Link
-            href="/?model=modely&trim=my-l-awd"
+            href="/subsidy?model=modely&trim=my-l-awd"
             className="mt-4 block rounded-xl bg-black px-4 py-3 text-center text-sm font-bold text-white transition-colors hover:bg-gray-800"
           >
             이 트림으로 실구매가 계산하기 →
@@ -334,7 +333,7 @@ export default function ModelYLPage() {
             {METRO_REGIONS.map((r) => (
               <Link
                 key={r.slug}
-                href={`/?model=modely&trim=my-l-awd&region=${r.representativeCode ?? ""}`}
+                href={`/subsidy?model=modely&trim=my-l-awd&region=${r.representativeCode ?? ""}`}
                 className="rounded-full border border-gray-200 bg-white px-3 py-1.5 text-xs font-medium text-gray-700 shadow-sm transition-colors hover:border-gray-400"
               >
                 {r.shortName}

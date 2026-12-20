@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import Link from "@/components/AppLink";
 import { CALC_DEFAULTS } from "@/lib/calcExtra";
 import { DEFAULT_LOAN_RATE, monthlyPayment } from "@/lib/quoteCalculations";
@@ -34,11 +34,13 @@ const EV_DEFAULT = {
 };
 
 function Field({ label, value, onChange, suffix, min = 0, step = "1", note }) {
+  const id = useId();
   return (
     <div className="flex flex-col gap-1">
-      <label className="text-xs font-semibold text-slate-600">{label}</label>
+      <label htmlFor={id} className="text-xs font-semibold text-slate-600">{label}</label>
       <div className="flex items-center gap-2">
         <input
+          id={id}
           type="number"
           className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm font-medium text-slate-900 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
           value={value}
@@ -46,9 +48,9 @@ function Field({ label, value, onChange, suffix, min = 0, step = "1", note }) {
           step={step}
           onChange={(e) => onChange(Number(e.target.value))}
         />
-        {suffix && <span className="shrink-0 text-xs text-slate-400">{suffix}</span>}
+        {suffix && <span className="shrink-0 text-xs text-slate-500">{suffix}</span>}
       </div>
-      {note && <p className="text-[11px] text-slate-400 leading-relaxed mt-0.5">{note}</p>}
+      {note && <p className="text-[11px] text-slate-500 leading-relaxed mt-0.5">{note}</p>}
     </div>
   );
 }
@@ -82,7 +84,7 @@ export default function SwitchToTeslaCalculator({ dataDate, defaultSubsidy = 0 }
       <div className="grid gap-6 md:grid-cols-2">
         {/* 현재 차량 */}
         <div className="rounded-[28px] bg-white shadow-[0_4px_32px_rgba(15,23,42,0.09)] border border-slate-100 p-6">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-slate-400 mb-4">현재 차량 (내연기관)</p>
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-slate-500 mb-4">현재 차량 (내연기관)</p>
           <div className="space-y-3">
             <Field label="월 주행거리 (km)" value={ice.monthlyKm} onChange={setI("monthlyKm")} suffix="km" />
             <Field label="연비 (km/L)" value={ice.fuelEfficiency} onChange={setI("fuelEfficiency")} suffix="km/L" min={1} step="0.1" />
@@ -105,14 +107,14 @@ export default function SwitchToTeslaCalculator({ dataDate, defaultSubsidy = 0 }
 
         {/* 테슬라 */}
         <div className="rounded-[28px] bg-white shadow-[0_4px_32px_rgba(15,23,42,0.09)] border border-blue-100 p-6">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-blue-500 mb-4">테슬라 전환 후</p>
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-blue-600 mb-4">테슬라 전환 후</p>
           <div className="space-y-3">
             <Field label="출고가 (원)" value={ev.price} onChange={setE("price")} suffix="원" step="100000" note="변동 가능. 공식 홈페이지에서 확인하세요." />
             <Field label="보조금 (원)" value={ev.subsidy} onChange={setE("subsidy")} suffix="원" step="100000" note="보조금 계산기에서 지역 선택 후 확인하세요." />
             <Field label="선수금 (원)" value={ev.down} onChange={setE("down")} suffix="원" step="500000" />
             <div className="flex flex-col gap-1">
-              <label className="text-xs font-semibold text-slate-600">할부 기간</label>
-              <select className="rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm font-medium text-slate-900 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+              <label htmlFor="switch-months" className="text-xs font-semibold text-slate-600">할부 기간</label>
+              <select id="switch-months" className="rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm font-medium text-slate-900 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
                 value={ev.months} onChange={(e) => setE("months")(Number(e.target.value))}>
                 {[24, 36, 48, 60, 72].map((m) => <option key={m} value={m}>{m}개월</option>)}
               </select>

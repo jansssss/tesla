@@ -33,7 +33,7 @@ export default function QuoteCard({
       {/* Label for comparison mode */}
       {label && (
         <div className="border-b border-gray-200 bg-gray-50 px-4 py-3 md:px-6 md:py-4">
-          <h3 className="text-center text-base font-black md:text-lg">{label}</h3>
+          <h2 className="text-center text-base font-black md:text-lg">{label}</h2>
         </div>
       )}
 
@@ -64,9 +64,9 @@ export default function QuoteCard({
           alt={model.name}
         />
 
-        <h2 className="mt-6 text-center text-xl font-medium leading-none tracking-normal md:mt-6 md:text-2xl">
+        <h3 className="mt-6 text-center text-xl font-medium leading-none tracking-normal md:mt-6 md:text-2xl">
           {model.name}
-        </h2>
+        </h3>
 
         <div className="mx-auto mb-5 mt-6 flex items-stretch justify-center divide-x divide-gray-200 text-center md:mb-6 md:mt-6 md:max-w-3xl">
           {trim.stats.map((item) => (
@@ -93,7 +93,6 @@ export default function QuoteCard({
                   : "bg-white text-gray-900 hover:bg-gray-100 hover:shadow-md"
               }`}
               onClick={() => onTrimChange(item.id)}
-              aria-label={`${item.label} 트림 선택, 가격 ${formatWon(item.price)}`}
               aria-pressed={selectedTrimId === item.id}
             >
               <span className="flex-1 pr-2 text-sm font-normal leading-snug md:text-base md:font-medium">

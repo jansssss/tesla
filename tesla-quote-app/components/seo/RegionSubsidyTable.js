@@ -16,7 +16,7 @@ export default function RegionSubsidyTable({ stats, metro, dataDate }) {
       )}
 
       <div className="bg-white rounded-2xl shadow-sm overflow-hidden border border-gray-100">
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto" tabIndex={0} role="group" aria-label="표">
           <table className="w-full text-sm">
             <thead>
               <tr className="bg-gray-50 border-b border-gray-100">
@@ -54,7 +54,7 @@ export default function RegionSubsidyTable({ stats, metro, dataDate }) {
                       {formatWon(stat.price)}
                     </td>
                     <td className="px-4 py-3.5 text-right">
-                      <span className="font-semibold text-green-600">
+                      <span className="font-semibold text-green-700">
                         {stat.max > 0 ? `-${subsidyDisplay}` : "자료 미확인"}
                       </span>
                     </td>
@@ -67,7 +67,7 @@ export default function RegionSubsidyTable({ stats, metro, dataDate }) {
             </tbody>
           </table>
         </div>
-        <p className="text-xs text-gray-400 px-4 py-3 border-t border-gray-50">
+        <p className="text-xs text-gray-500 px-4 py-3 border-t border-gray-50">
           * 당시 차량 가격에서 기본 보조금만 차감한 비교값입니다. 취득세·등록비·보험·옵션·할부 이자는 포함하지 않습니다.
           추가 지원은 자격 확인 전 확정 금액에 넣지 마세요. 자료 미확인은 지원 불가를 뜻하지 않습니다.
           {metro.type === "do" && " 도 단위 보조금은 시/군/구별로 다릅니다."}

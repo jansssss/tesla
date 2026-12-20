@@ -215,7 +215,7 @@ export default function HomeContent() {
               </div>
 
               <div className="bg-white p-7 md:p-10">
-                <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-slate-400">
+                <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-slate-500">
                   이어지는 계산기
                 </p>
                 <div className="mt-5 space-y-6">
@@ -287,7 +287,7 @@ export default function HomeContent() {
                 href={`/answers/${a.slug}`}
                 className="group flex gap-3 rounded-xl border border-tesla-line bg-white p-5 transition hover:border-tesla-blue"
               >
-                <span className="mt-0.5 shrink-0 text-xs font-black tabular-nums text-slate-300">
+                <span className="mt-0.5 shrink-0 text-xs font-black tabular-nums text-slate-500">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <span className="min-w-0">
@@ -343,7 +343,7 @@ export default function HomeContent() {
             ))}
           </div>
 
-          <p className="mt-10 text-center text-xs leading-6 text-slate-400">
+          <p className="mt-10 text-center text-xs leading-6 text-slate-500">
             하우머치 테슬라는 무공해차 통합누리집 공개 데이터와 지자체 보급 공고를 기준으로 지역별
             실구매가를 빠르게 비교하는 계산 플랫폼입니다.
             <br className="hidden sm:block" />

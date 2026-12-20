@@ -1,3 +1,4 @@
+import { pageIndexing } from "@/lib/indexing";
 import ChargerInstallCalculator from "@/components/calc/ChargerInstallCalculator";
 import CalcContent from "@/components/calc/CalcContent";
 import PurchaseCrossLinks from "@/components/calc/PurchaseCrossLinks";
@@ -16,7 +17,7 @@ export const metadata = {
     locale: "ko_KR",
     type: "website",
   },
-  alternates: { canonical: "https://www.paytesla.kr/calc/charger-install" },
+  ...pageIndexing("/calc/charger-install"),
 };
 
 function installExample(title, over) {

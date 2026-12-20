@@ -69,7 +69,7 @@ function Row({ label, hint, left, right }) {
     <div className="border-t border-slate-100 py-4 first:border-t-0">
       <p className="text-xs font-bold text-slate-500">
         {label}
-        {hint ? <span className="ml-1 font-normal text-slate-400">{hint}</span> : null}
+        {hint ? <span className="ml-1 font-normal text-slate-500">{hint}</span> : null}
       </p>
       <div className="mt-2 grid grid-cols-2 gap-3">
         <div className="min-w-0">{left}</div>
@@ -83,7 +83,7 @@ function Amount({ value, status, children }) {
   return (
     <div>
       <div className="flex flex-wrap items-center gap-1.5">
-        <span className={`text-sm font-black md:text-base ${value === null ? "text-slate-400" : "text-slate-900"}`}>
+        <span className={`text-sm font-black md:text-base ${value === null ? "text-slate-500" : "text-slate-900"}`}>
           {value === null ? "미발표" : value}
         </span>
         <StatusBadge status={status} />
@@ -338,7 +338,7 @@ export default function RegistrationYearCompare({ rows, regions, dataDate }) {
           hint="(부가세 제외 차값 × 7% − 감면)"
           left={
             <Amount value={approxMan(T.acqTax[0].tax)} status={T.acqTax[0].status}>
-              <p className="text-[11px] text-slate-400">{won(T.acqTax[0].tax)}</p>
+              <p className="text-[11px] text-slate-500">{won(T.acqTax[0].tax)}</p>
               <SourceLine item={T.acqTax[0]} />
             </Amount>
           }
@@ -348,7 +348,7 @@ export default function RegistrationYearCompare({ rows, regions, dataDate }) {
                 <div key={s.id}>
                   <p className="text-[11px] font-bold text-slate-500">{s.label}</p>
                   <Amount value={approxMan(s.tax)} status={s.status}>
-                    <p className="text-[11px] text-slate-400">{won(s.tax)}</p>
+                    <p className="text-[11px] text-slate-500">{won(s.tax)}</p>
                     <SourceLine item={s} />
                   </Amount>
                 </div>
@@ -379,7 +379,7 @@ export default function RegistrationYearCompare({ rows, regions, dataDate }) {
             )
           }
         />
-        <p className="mt-2 text-[11px] leading-4 text-slate-400">
+        <p className="mt-2 text-[11px] leading-4 text-slate-500">
           탁송료·등록 비용·보험료·할부 이자는 포함하지 않았습니다.
         </p>
       </section>

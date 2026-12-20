@@ -39,7 +39,7 @@ export default function SubsidyWithWithoutCard({ result, closed = false, hasExtr
             <dl className="m-0 mt-1.5 space-y-1">
               {rows.map(([label, field]) => (
                 <div key={field}>
-                  <dt className="text-[10px] text-gray-500">{label}</dt>
+                  <dt className="text-[10px] text-gray-400">{label}</dt>
                   <dd className={`m-0 text-xs font-bold md:text-sm ${field === "monthly" ? c.tone : "text-white"}`}>
                     {formatWon(c.data[field])}
                   </dd>

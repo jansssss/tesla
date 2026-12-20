@@ -88,7 +88,7 @@ export default function HomeCalcLinks() {
           href="/calc"
           className="shrink-0 rounded-full border border-slate-300 px-5 py-2.5 text-sm font-semibold text-slate-600 transition hover:border-slate-950 hover:bg-slate-950 hover:text-white"
         >
-          전체 보기
+          계산기 전체 보기
         </Link>
       </div>
 

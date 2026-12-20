@@ -73,7 +73,7 @@ export default function AnswerArticle({
                   href={`#${a.id}`}
                   className="group flex items-start gap-3 rounded-lg px-2 py-2 transition hover:bg-tesla-mist"
                 >
-                  <span className="mt-[3px] shrink-0 text-[11px] font-black tabular-nums text-slate-300 group-hover:text-tesla-blue">
+                  <span className="mt-[3px] shrink-0 text-[11px] font-black tabular-nums text-slate-500 group-hover:text-tesla-blue">
                     Q{i + 1}
                   </span>
                   <span className="text-sm font-semibold leading-6 text-tesla-ink group-hover:text-tesla-blue">
@@ -84,7 +84,7 @@ export default function AnswerArticle({
             ))}
           </ol>
           {faqCount > 0 ? (
-            <p className="mt-3 border-t border-tesla-line pt-3 text-xs text-slate-400">
+            <p className="mt-3 border-t border-tesla-line pt-3 text-xs text-slate-500">
               본문 안에 짧게 답하는 추가 질문 {faqCount}개가 함께 들어 있습니다.
             </p>
           ) : null}
@@ -171,7 +171,7 @@ export default function AnswerArticle({
       {/* 같은 주제에서 이어서 묻는 질문 */}
       {siblings.length > 0 ? (
         <section className="rounded-2xl border border-tesla-line bg-white p-6 md:p-8">
-          <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-slate-400">
+          <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-slate-500">
             {groupLabel ? `${groupLabel} · 이어지는 질문` : "이어지는 질문"}
           </p>
           <div className="mt-4 grid gap-2.5 sm:grid-cols-2">

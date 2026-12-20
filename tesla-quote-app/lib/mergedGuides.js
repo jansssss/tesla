@@ -43,7 +43,7 @@ export const MERGED_REDIRECTS = [
   // 충전·보유 — 경험담형 글은 검증 가능한 조건형 대표 글로 통합
   { from: "apartment-tesla-charging-reality", to: "/answers/tesla-without-home-charger" },
   { from: "tesla-long-distance-driving-experience", to: "/calc/charging-time" },
-  { from: "tesla-daily-life-changes", to: "/calc/maintenance" },
+  { from: "tesla-daily-life-changes", to: "/calc/monthly-real-cost" },
 ];
 
 /** 리다이렉트로 숨겨질 원본 slug 집합 */

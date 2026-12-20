@@ -181,14 +181,14 @@ export default function ChargerInstallCalculator() {
             <div className="rounded-xl bg-white/5 p-3">
               <p className="text-xs text-slate-400">설치 전 월 충전비</p>
               <p className="mt-1 text-base font-black">{formatWon(result.beforeMonthly)}</p>
-              <p className="text-[11px] text-slate-500">
+              <p className="text-[11px] text-slate-400">
                 단가 {formatNumber(result.beforePrice)}원/kWh
               </p>
             </div>
             <div className="rounded-xl bg-white/5 p-3">
               <p className="text-xs text-slate-400">설치 후 월 충전비</p>
               <p className="mt-1 text-base font-black">{formatWon(result.afterMonthly)}</p>
-              <p className="text-[11px] text-slate-500">
+              <p className="text-[11px] text-slate-400">
                 단가 {formatNumber(result.afterPrice)}원/kWh
               </p>
             </div>

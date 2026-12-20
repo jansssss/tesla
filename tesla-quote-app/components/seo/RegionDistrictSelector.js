@@ -34,7 +34,7 @@ export default function RegionDistrictSelector({ districts, metro }) {
         ))}
       </select>
       {selected && (
-        <span className="text-xs text-blue-400">
+        <span className="text-xs text-blue-700">
           선택한 지역 계산기로 이동합니다 →
         </span>
       )}

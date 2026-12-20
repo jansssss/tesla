@@ -1,3 +1,4 @@
+import { pageIndexing } from "@/lib/indexing";
 import EvPurchaseReadinessCalculator from "@/components/calc/EvPurchaseReadinessCalculator";
 import CalcContent from "@/components/calc/CalcContent";
 import PurchaseCrossLinks from "@/components/calc/PurchaseCrossLinks";
@@ -15,7 +16,7 @@ export const metadata = {
     locale: "ko_KR",
     type: "website",
   },
-  alternates: { canonical: "https://www.paytesla.kr/calc/ev-purchase-readiness" },
+  ...pageIndexing("/calc/ev-purchase-readiness"),
 };
 
 const SECTIONS = [

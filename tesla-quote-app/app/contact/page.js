@@ -1,8 +1,10 @@
+import { pageIndexing } from "@/lib/indexing";
 import Link from '@/components/AppLink';
 
 export const metadata = {
-  title: '문의하기 - 하우머치 테슬라',
+  title: '문의하기',
   description: '하우머치 테슬라에 문의사항이나 제안사항을 보내주세요.',
+  ...pageIndexing('/contact'),
 };
 
 export default function ContactPage() {
@@ -151,8 +153,8 @@ export default function ContactPage() {
                 💬 자주 묻는 질문
               </h2>
               <p className="text-gray-700 leading-relaxed mb-3">
-                일반적인 질문은 <Link href="/about" className="text-red-600 hover:underline">사이트 소개</Link> 페이지나
-                {' '}<Link href="/disclaimer" className="text-red-600 hover:underline">면책조항</Link> 페이지에서
+                일반적인 질문은 <Link href="/about" className="text-red-700 underline underline-offset-2">사이트 소개</Link> 페이지나
+                {' '}<Link href="/disclaimer" className="text-red-700 underline underline-offset-2">면책조항</Link> 페이지에서
                 답변을 찾으실 수 있습니다.
               </p>
             </section>
@@ -164,7 +166,7 @@ export default function ContactPage() {
                 답변 완료 후 1년간 보관 후 파기됩니다.
               </p>
               <p>
-                자세한 내용은 <Link href="/privacy" className="text-red-600 hover:underline">개인정보처리방침</Link>을 참고해주세요.
+                자세한 내용은 <Link href="/privacy" className="text-red-700 underline underline-offset-2">개인정보처리방침</Link>을 참고해주세요.
               </p>
             </section>
           </div>

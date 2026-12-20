@@ -60,7 +60,7 @@ export default async function RecentGuides() {
           href="/answers"
           className="shrink-0 rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-600 transition hover:border-slate-950 hover:text-slate-950"
         >
-          전체 보기
+          가이드 전체 보기
         </Link>
       </div>
 
@@ -86,7 +86,7 @@ export default async function RecentGuides() {
                   </span>
                 ) : null}
               </div>
-              <span className="text-xs text-slate-400">
+              <span className="text-xs text-slate-500">
                 {formatDate(guide.updatedAt || guide.publishedAt || guide.published_at)}
               </span>
             </div>
@@ -96,7 +96,7 @@ export default async function RecentGuides() {
             <p className="mt-2 line-clamp-2 text-sm leading-6 text-slate-500">
               {guide.description}
             </p>
-            <div className="mt-4 flex items-center gap-1.5 text-xs font-semibold text-slate-400">
+            <div className="mt-4 flex items-center gap-1.5 text-xs font-semibold text-slate-500">
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
                 <circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" />
               </svg>

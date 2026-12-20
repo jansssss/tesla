@@ -8,7 +8,7 @@
 
 const PATHS = {
   // 살 때 드는 돈
-  "/": (
+  "/subsidy": (
     <>
       <rect x="3" y="6" width="18" height="13" rx="2.5" />
       <path d="M3 10.5h18" />
@@ -19,6 +19,12 @@ const PATHS = {
     <>
       <rect x="3" y="5" width="18" height="14" rx="2.5" />
       <path d="M3 9.5h18M6.5 14.5h4" />
+    </>
+  ),
+  "/calc/registration-year-compare": (
+    <>
+      <rect x="3.5" y="5" width="17" height="15" rx="2.5" />
+      <path d="M3.5 10h17M8 3v4M16 3v4M12 10v10" />
     </>
   ),
   "/calc/compare": (

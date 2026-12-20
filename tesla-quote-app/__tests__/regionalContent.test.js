@@ -1,5 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { REGION, man, subsidyFor } from "../lib/calcExamples.js";
+import { jejuVersusSeoul, seoulResaleRows } from "../lib/regionNotes.js";
 
 const source = (file) => readFileSync(new URL(`../${file}`, import.meta.url), "utf8");
 const regionPage = source("app/subsidy/[region]/page.js");
@@ -47,5 +49,23 @@ describe("지역 구매 안내 회귀 검사", () => {
     for (const file of ["components/home/HomeHero.js", "app/guides/page.js", "app/subsidy/page.js"]) {
       expect(source(file)).toContain('href="/subsidy/seoul#decision-guide"');
     }
+  });
+});
+
+describe("서울·제주 고유 계산", () => {
+  it("서울 밖으로 팔 때는 시비만 요율대로 돌려주고 24개월부터는 없다", () => {
+    const { cars, rows } = seoulResaleRows();
+    expect(rows.map((r) => r[1])).toEqual(["70%", "60%", "50%", "30%", "0%"]);
+    expect(rows[0][2]).toBe(man(cars[0].subsidy.local * 0.7));
+    expect(rows.at(-1).slice(2)).toEqual(["없음", "없음"]);
+  });
+
+  it("제주와 서울의 차이는 두 지역 지방비 차이와 같다", () => {
+    const gap = subsidyFor("my-rwd", REGION.jeju).local - subsidyFor("my-rwd", REGION.seoul).local;
+    expect(jejuVersusSeoul().rows.find((r) => r[0] === "Model Y RWD")?.[2] ?? jejuVersusSeoul().rows[3][2]).toBe(`${man(gap)} 적음`);
+  });
+
+  it("색인하는 지역에는 다른 지역과 같은 요약·문답을 넣지 않는다", () => {
+    expect(regionPage).toMatch(/isIndexedRegion\(metro\) \? null : \([\s\S]*<RegionFAQ/);
   });
 });

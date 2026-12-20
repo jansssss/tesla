@@ -1,4 +1,5 @@
 import "./globals.css";
+import { Noto_Sans_KR } from "next/font/google";
 import Footer from "@/components/Footer";
 import SiteHeader from "@/components/SiteHeader";
 import SiteNav from "@/components/SiteNav";
@@ -9,6 +10,11 @@ import MobileTabBar from "@/components/mobile/MobileTabBar";
 import { Analytics } from "@vercel/analytics/next";
 
 const SITE_URL = "https://www.paytesla.kr";
+
+// 굵기 400~900이 한 파일에 든 가변 글꼴을 빌드할 때 받아 우리 도메인에서 제공한다.
+// 굵기별 @font-face를 구글 서버에서 @import하면 첫 화면이 그만큼 늦게 뜬다.
+const notoSansKr = Noto_Sans_KR({ variable: "--font-noto-kr", display: "swap", preload: false });
+
 const ADSENSE_ACCOUNT = "ca-pub-6676446565175753";
 
 const siteJsonLd = {
@@ -68,19 +74,19 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="ko">
+    <html lang="ko" className={notoSansKr.variable}>
       <body className="flex flex-col min-h-screen">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd) }}
         />
         {/* 고지 배너 — 모바일은 세로 공간이 귀해 한 줄로 축약한다 */}
-        <div className="bg-slate-900 px-4 py-1.5 text-center text-[11px] font-medium text-slate-300 md:text-xs">
+        <aside aria-label="사이트 안내" className="bg-slate-900 px-4 py-1.5 text-center text-[11px] font-medium text-slate-300 md:text-xs">
           <span className="md:hidden">Tesla 비공식 독립 계산 플랫폼</span>
           <span className="hidden md:inline">
             Tesla 비공식 독립 구매비용 계산 플랫폼 · 테슬라(Tesla, Inc.)와 공식 관계 없음
           </span>
-        </div>
+        </aside>
         <SiteHeader />
         <SiteNav />
         <Breadcrumb />

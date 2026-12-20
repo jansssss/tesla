@@ -24,9 +24,9 @@ export default function VehicleQuoteSummary({
     <div className={`overflow-hidden rounded-lg bg-black text-white shadow-lg md:rounded-xl ${className}`}>
       <div className="bg-gradient-to-br from-gray-900 to-black p-4 md:p-5">
         {/* Model Name */}
-        <h4 className="mb-3 text-sm font-semibold md:mb-4">
+        <h3 className="mb-3 text-sm font-semibold md:mb-4">
           {modelName}
-        </h4>
+        </h3>
 
         {/* 보조금 (국고+지방) — 차량별로 명시 */}
         <div className="mb-3 flex items-center justify-between border-b border-white/10 pb-3 text-sm">
@@ -50,7 +50,7 @@ export default function VehicleQuoteSummary({
         {/* Monthly Payment - Prominent */}
         <div className="mb-3 rounded-lg bg-white/5 p-3">
           <p className="mb-1 text-sm text-gray-400">예상 월 납입금</p>
-          <p className="text-lg font-black text-brandRed md:text-xl">
+          <p className="text-lg font-black text-red-400 md:text-xl">
             {formatWon(Math.round(quote.monthly))}/월
           </p>
         </div>

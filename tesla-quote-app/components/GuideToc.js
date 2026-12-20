@@ -29,7 +29,7 @@ export default function GuideToc({ sections }) {
   return (
     <aside className="hidden xl:block">
       <div className="sticky top-24 rounded-[20px] border border-slate-100 bg-slate-50 p-5">
-        <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.2em] text-slate-400">
+        <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.2em] text-slate-500">
           목차
         </p>
         <ol className="space-y-1">
@@ -47,7 +47,7 @@ export default function GuideToc({ sections }) {
                     : "text-slate-500 hover:text-slate-800"
                 }`}
               >
-                <span className={`mt-0.5 shrink-0 text-[10px] font-black tabular-nums ${active === i ? "text-blue-500" : "text-slate-300"}`}>
+                <span className={`mt-0.5 shrink-0 text-[10px] font-black tabular-nums ${active === i ? "text-blue-600" : "text-slate-500"}`}>
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <span className="leading-snug">{sec.title}</span>

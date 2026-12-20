@@ -1,3 +1,4 @@
+import { pageIndexing } from "@/lib/indexing";
 import { ArticleBody, DataHeader, PlainTable, Section, SOURCE_URL, TextLink, TextTable, dateKo, man } from "@/components/data/DataPageParts";
 import { ACQ_TAX_SOURCES, EV_ACQ_TAX_CAP_2026 } from "@/lib/acquisitionTax";
 import { ASSUMPTION_SOURCES, CALC_DEFAULTS, FUEL_PRICE, PUBLIC_CHARGE_RATES } from "@/lib/calcExtra";
@@ -12,7 +13,7 @@ const manWon = (n) => man(Math.round(n / 10000));
 export const metadata = {
   title: "데이터 출처와 계산 기준",
   description: "차량 가격, 보조금, 충전비, 세금, 금리를 어디에서 가져왔고 언제 확인했는지, 계산기에 들어 있는 기본값이 무엇인지 정리했습니다.",
-  alternates: { canonical: "https://www.paytesla.kr/data-sources" },
+  ...pageIndexing("/data-sources"),
 };
 
 const Src = ({ source }) => (

@@ -94,7 +94,7 @@ export default function MobileTabBar() {
                   href={tab.href}
                   aria-current={active ? "page" : undefined}
                   className={`flex h-full flex-col items-center justify-center gap-1 transition-colors ${
-                    active ? "text-slate-950" : "text-slate-400"
+                    active ? "text-slate-950" : "text-slate-500"
                   }`}
                 >
                   <svg
@@ -125,7 +125,7 @@ export default function MobileTabBar() {
               aria-label="전체 메뉴 열기"
               aria-expanded={menuOpen}
               className={`flex h-full w-full flex-col items-center justify-center gap-1 transition-colors ${
-                menuOpen ? "text-slate-950" : "text-slate-400"
+                menuOpen ? "text-slate-950" : "text-slate-500"
               }`}
             >
               <svg

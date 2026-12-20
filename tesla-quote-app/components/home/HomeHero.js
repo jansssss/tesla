@@ -88,7 +88,7 @@ export default function HomeHero({ preview }) {
         {/* ── 우: 실데이터 프리뷰 ── */}
         <div className="rounded-2xl border border-tesla-line bg-tesla-mist/60 p-4 md:p-6">
           <div className="rounded-xl border border-tesla-line bg-white p-5">
-            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-slate-400">
+            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-slate-500">
               같은 차, 다른 지역
             </p>
             <p className="mt-2 text-base font-black text-tesla-ink">{preview.trimLabel}</p>
@@ -133,7 +133,7 @@ export default function HomeHero({ preview }) {
             {/* 특별·광역시·세종·제주 */}
             {preview.metroGroups.length > 0 ? (
               <>
-                <p className="mt-5 text-[11px] font-bold text-slate-400">
+                <p className="mt-5 text-[11px] font-bold text-slate-500">
                   특별·광역시·세종·제주 {preview.metroCount}곳
                 </p>
                 <ul className="mt-2 divide-y divide-tesla-line">
@@ -154,7 +154,7 @@ export default function HomeHero({ preview }) {
                         ) : null}
                       </span>
                       <span className="flex shrink-0 items-center gap-3">
-                        <span className="text-[11px] text-slate-400">
+                        <span className="text-[11px] text-slate-500">
                           보조금 {g.subsidyManwon.toLocaleString()}만원
                         </span>
                         <span className="text-xs font-bold text-tesla-ink70">{man(netPrice(g.subsidyManwon))}</span>
@@ -162,7 +162,7 @@ export default function HomeHero({ preview }) {
                     </li>
                   ))}
                 </ul>
-                <p className="mt-2 text-[10px] leading-4 text-slate-400">
+                <p className="mt-2 text-[10px] leading-4 text-slate-500">
                   상태 표시가 없는 지역은 신청 상태를 아직 확인하지 못했습니다(확인 필요).
                 </p>
               </>

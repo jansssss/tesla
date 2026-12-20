@@ -72,7 +72,7 @@ export default function Breadcrumb({ lastLabel }) {
   return (
     <nav aria-label="breadcrumb" className="mx-auto w-full max-w-7xl px-4 pt-3 pb-1 md:px-8">
       {/* 모바일은 줄바꿈 대신 한 줄 가로 스크롤 — 경로가 길어도 세로 공간을 먹지 않는다 */}
-      <ol className="mobile-scroll-x flex flex-nowrap items-center gap-1.5 whitespace-nowrap text-xs text-slate-400 md:flex-wrap md:overflow-visible md:whitespace-normal">
+      <ol className="mobile-scroll-x flex flex-nowrap items-center gap-1.5 whitespace-nowrap text-xs text-slate-500 md:flex-wrap md:overflow-visible md:whitespace-normal">
         {crumbs.map((crumb, i) => (
           <li key={crumb.href} className="flex shrink-0 items-center gap-1.5">
             {i > 0 && (
@@ -85,7 +85,7 @@ export default function Breadcrumb({ lastLabel }) {
                 {crumb.label}
               </span>
             ) : crumb.noLink ? (
-              <span className="text-slate-400">{crumb.label}</span>
+              <span className="text-slate-500">{crumb.label}</span>
             ) : (
               <Link href={crumb.href} className="transition hover:text-slate-700">
                 {crumb.label}

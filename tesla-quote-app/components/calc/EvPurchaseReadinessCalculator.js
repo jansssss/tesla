@@ -53,7 +53,7 @@ const QUESTIONS = [
 ];
 
 function getLevel(score) {
-  if (score >= 80) return { label: "구매 준비 완료", color: "text-green-600", bg: "bg-green-50 border-green-200", emoji: "✅" };
+  if (score >= 80) return { label: "구매 준비 완료", color: "text-green-700", bg: "bg-green-50 border-green-200", emoji: "✅" };
   if (score >= 55) return { label: "대체로 준비됨", color: "text-blue-600", bg: "bg-blue-50 border-blue-200", emoji: "👍" };
   if (score >= 35) return { label: "조건부 권장", color: "text-yellow-600", bg: "bg-yellow-50 border-yellow-200", emoji: "⚠️" };
   return { label: "신중한 검토 필요", color: "text-red-600", bg: "bg-red-50 border-red-200", emoji: "🔍" };
@@ -144,7 +144,7 @@ export default function EvPurchaseReadinessCalculator() {
       )}
 
       {answered.length < QUESTIONS.length && (
-        <p className="text-center text-xs text-slate-400 py-2">
+        <p className="text-center text-xs text-slate-500 py-2">
           {QUESTIONS.length - answered.length}개 질문에 답하면 결과를 확인할 수 있습니다.
         </p>
       )}

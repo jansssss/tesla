@@ -81,7 +81,7 @@ export default async function AnswersHubPage() {
               살까 고민부터 중고차까지, 실제로 궁금해지는 순서대로
             </span>
           </h1>
-          <p className="mt-5 text-xs text-slate-400">
+          <p className="mt-5 text-xs text-slate-500">
             글 {answerCount}편 · 계산기·비교 페이지 {externalCount}개 · 수정{" "}
             {ANSWERS_UPDATED_AT}
           </p>

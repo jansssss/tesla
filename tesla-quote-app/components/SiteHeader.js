@@ -24,10 +24,10 @@ export default function SiteHeader() {
       <div className="mx-auto flex h-[var(--header-h)] max-w-7xl items-center justify-between gap-4 px-4 md:px-8">
         <Link
           href="/"
-          aria-label="하우머치 테슬라 홈"
           className="flex shrink-0 items-center rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f4512c] focus-visible:ring-offset-2"
         >
           <Wordmark />
+          <span className="sr-only">홈</span>
         </Link>
 
         {/* 데스크톱 전용 상단 네비.

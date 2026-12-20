@@ -100,7 +100,7 @@ export default function ChargingTimeCalculator() {
           />
         </div>
         {invalidRange ? (
-          <p className="text-xs text-amber-600">
+          <p className="text-xs text-amber-700">
             목표 충전율이 현재 충전율보다 높아야 계산됩니다.
           </p>
         ) : null}

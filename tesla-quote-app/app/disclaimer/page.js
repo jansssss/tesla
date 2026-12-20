@@ -1,8 +1,10 @@
+import { pageIndexing } from "@/lib/indexing";
 import Link from '@/components/AppLink';
 
 export const metadata = {
-  title: '면책조항 - 하우머치 테슬라',
+  title: '면책조항',
   description: '하우머치 테슬라의 면책조항 및 주의사항을 확인하세요.',
+  ...pageIndexing('/disclaimer'),
 };
 
 export default function DisclaimerPage() {
@@ -305,10 +307,10 @@ export default function DisclaimerPage() {
                 본 면책조항과 관련하여 궁금한 점이 있으시면 아래로 연락주세요:
               </p>
               <p className="text-gray-700">
-                이메일: <a href="mailto:goooods@naver.com" className="text-red-600 hover:underline">goooods@naver.com</a>
+                이메일: <a href="mailto:goooods@naver.com" className="text-red-700 underline underline-offset-2">goooods@naver.com</a>
               </p>
               <p className="mt-3">
-                <Link href="/contact" className="text-red-600 hover:underline font-medium">
+                <Link href="/contact" className="text-red-700 underline underline-offset-2 font-medium">
                   문의 페이지로 이동 →
                 </Link>
               </p>

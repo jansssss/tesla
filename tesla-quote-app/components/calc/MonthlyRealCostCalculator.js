@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import Link from "@/components/AppLink";
 import { CALC_DEFAULTS, calcCharging } from "@/lib/calcExtra";
 import { DEFAULT_LOAN_RATE, monthlyPayment } from "@/lib/quoteCalculations";
@@ -32,11 +32,13 @@ const DEFAULT = {
 };
 
 function Field({ label, value, onChange, suffix, min, step = "1", note }) {
+  const id = useId();
   return (
     <div className="flex flex-col gap-1">
-      <label className="text-xs font-semibold text-slate-600">{label}</label>
+      <label htmlFor={id} className="text-xs font-semibold text-slate-600">{label}</label>
       <div className="flex items-center gap-2">
         <input
+          id={id}
           type="number"
           className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm font-medium text-slate-900 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
           value={value}
@@ -44,9 +46,9 @@ function Field({ label, value, onChange, suffix, min, step = "1", note }) {
           step={step}
           onChange={(e) => onChange(safeNum(e.target.value))}
         />
-        {suffix && <span className="shrink-0 text-xs text-slate-400">{suffix}</span>}
+        {suffix && <span className="shrink-0 text-xs text-slate-500">{suffix}</span>}
       </div>
-      {note && <p className="text-[11px] text-slate-400 leading-relaxed mt-0.5">{note}</p>}
+      {note && <p className="text-[11px] text-slate-500 leading-relaxed mt-0.5">{note}</p>}
     </div>
   );
 }
@@ -74,7 +76,7 @@ export default function MonthlyRealCostCalculator({ dataDate, defaultSubsidy = 0
 
       {/* 차량·금융 */}
       <div>
-        <p className="text-xs font-bold uppercase tracking-[0.2em] text-slate-400 mb-4">차량 · 금융</p>
+        <p className="text-xs font-bold uppercase tracking-[0.2em] text-slate-500 mb-4">차량 · 금융</p>
         <div className="grid gap-4 sm:grid-cols-2">
           <Field label="출고가 (원)" value={v.price} onChange={set("price")} suffix="원" min={0} step="100000"
             note="테슬라 공식 홈페이지 기준. 변동될 수 있습니다." />
@@ -82,8 +84,9 @@ export default function MonthlyRealCostCalculator({ dataDate, defaultSubsidy = 0
             note="처음 값은 서울 Model Y RWD 기준입니다. 내 지역 금액으로 바꾸세요." />
           <Field label="선수금 (원)" value={v.down} onChange={set("down")} suffix="원" min={0} step="500000" />
           <div className="flex flex-col gap-1">
-            <label className="text-xs font-semibold text-slate-600">할부 기간</label>
+            <label htmlFor="mrc-months" className="text-xs font-semibold text-slate-600">할부 기간</label>
             <select
+              id="mrc-months"
               className="rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm font-medium text-slate-900 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
               value={v.months}
               onChange={(e) => set("months")(Number(e.target.value))}
@@ -98,7 +101,7 @@ export default function MonthlyRealCostCalculator({ dataDate, defaultSubsidy = 0
 
       {/* 충전 패턴 */}
       <div className="border-t border-slate-100 pt-6">
-        <p className="text-xs font-bold uppercase tracking-[0.2em] text-slate-400 mb-4">충전 패턴</p>
+        <p className="text-xs font-bold uppercase tracking-[0.2em] text-slate-500 mb-4">충전 패턴</p>
         <div className="grid gap-4 sm:grid-cols-2">
           <Field label="월 주행거리 (km)" value={v.monthlyKm} onChange={set("monthlyKm")} suffix="km" min={0} />
           <Field label="전비 (km/kWh)" value={v.efficiency} onChange={set("efficiency")} suffix="km/kWh" min={1} step="0.1" />
@@ -111,7 +114,7 @@ export default function MonthlyRealCostCalculator({ dataDate, defaultSubsidy = 0
 
       {/* 연간 고정비 */}
       <div className="border-t border-slate-100 pt-6">
-        <p className="text-xs font-bold uppercase tracking-[0.2em] text-slate-400 mb-4">연간 고정비</p>
+        <p className="text-xs font-bold uppercase tracking-[0.2em] text-slate-500 mb-4">연간 고정비</p>
         <div className="grid gap-4 sm:grid-cols-2">
           <Field label="연 보험료 (원)" value={v.insurancePerYear} onChange={set("insurancePerYear")} suffix="원" min={0} step="100000"
             note="실제 보험료는 보험사에서 확인하세요." />
@@ -121,7 +124,7 @@ export default function MonthlyRealCostCalculator({ dataDate, defaultSubsidy = 0
 
       {/* 결과 */}
       <div className="border-t border-slate-100 pt-6">
-        <p className="text-xs font-bold uppercase tracking-[0.2em] text-slate-400 mb-4">월 부담금 분석</p>
+        <p className="text-xs font-bold uppercase tracking-[0.2em] text-slate-500 mb-4">월 부담금 분석</p>
         <div className="space-y-1">
           {[
             { label: "월 할부금", value: loanMonthly },
@@ -145,7 +148,7 @@ export default function MonthlyRealCostCalculator({ dataDate, defaultSubsidy = 0
             보조금은 지역에 따라 다릅니다 — <Link href="/subsidy" className="text-blue-600 underline">보조금 계산기</Link>에서 지역 선택 후 확인하세요.
           </p>
           {dataDate && (
-            <p className="text-[11px] text-slate-400">데이터 기준일: {dataDate}. 결과는 참고용이며 실제 조건은 금융사와 보험사에서 확인하세요.</p>
+            <p className="text-[11px] text-slate-500">데이터 기준일: {dataDate}. 결과는 참고용이며 실제 조건은 금융사와 보험사에서 확인하세요.</p>
           )}
         </div>
       </div>

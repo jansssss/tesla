@@ -30,7 +30,7 @@ export default function ChargingCalculator() {
           <CalcField label="완속 비율" suffix="%" value={slowRatio} onChange={(v) => setSlowRatio(v)} step={5} />
         </div>
         {ratioSum !== 100 ? (
-          <p className="text-xs text-amber-600">
+          <p className="text-xs text-amber-700">
             급속+완속 비율 합계가 {ratioSum}% 입니다. 비율대로 가중 평균해 계산하지만, 합계를 100%로 맞추면 더 정확합니다.
           </p>
         ) : null}

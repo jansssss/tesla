@@ -240,31 +240,31 @@ const CTA_BUTTONS = [
   {
     label: "Model 3 RWD",
     sub: "4,699만원~",
-    href: "/?model=model3&trim=m3-rwd&months=60&downPayment=10000000",
+    href: "/subsidy?model=model3&trim=m3-rwd&months=60&downPayment=10000000",
     style: "bg-white text-slate-950 hover:bg-blue-50",
   },
   {
     label: "Model 3 LR",
     sub: "5,999만원~",
-    href: "/?model=model3&trim=m3-lr&months=60&downPayment=10000000",
+    href: "/subsidy?model=model3&trim=m3-lr&months=60&downPayment=10000000",
     style: "bg-white/10 text-white border border-white/20 hover:bg-white/20",
   },
   {
     label: "Model Y RWD",
     sub: "4,999만원~",
-    href: "/?model=modely&trim=my-rwd&months=60&downPayment=10000000",
-    style: "bg-blue-500 text-white hover:bg-blue-400",
+    href: "/subsidy?model=modely&trim=my-rwd&months=60&downPayment=10000000",
+    style: "bg-blue-600 text-white hover:bg-blue-500",
   },
   {
     label: "Model Y LR",
     sub: "6,699만원~",
-    href: "/?model=modely&trim=my-lr&months=60&downPayment=10000000",
+    href: "/subsidy?model=modely&trim=my-lr&months=60&downPayment=10000000",
     style: "bg-blue-500/30 text-white border border-blue-400/30 hover:bg-blue-500/50",
   },
   {
     label: "Model Y L AWD",
     sub: "7,299만원~",
-    href: "/?model=modely&trim=my-l-awd&months=60&downPayment=10000000",
+    href: "/subsidy?model=modely&trim=my-l-awd&months=60&downPayment=10000000",
     style: "bg-blue-700/40 text-white border border-blue-300/30 hover:bg-blue-700/60",
   },
 ];
@@ -316,7 +316,7 @@ export default function Model3VsModelYPage() {
               </div>
             ))}
           </div>
-          <p className="mt-2 text-[11px] text-gray-400">
+          <p className="mt-2 text-[11px] text-gray-500">
             * 가격·보조금·주행거리는 테슬라 공식 홈페이지 기준이며 변동될 수 있습니다. 데이터 기준일: {CALC_DATA_DATE}. 실구매가는 지역 보조금·할부 조건에 따라 달라집니다.
           </p>
         </section>
@@ -350,7 +350,7 @@ export default function Model3VsModelYPage() {
                 </div>
                 <p className="text-xs text-gray-600 leading-relaxed mb-4">{s.reason}</p>
                 <Link
-                  href={`/?model=${s.winner === "model3" ? "model3&trim=m3-rwd" : "modely&trim=my-rwd"}`}
+                  href={`/subsidy?model=${s.winner === "model3" ? "model3&trim=m3-rwd" : "modely&trim=my-rwd"}`}
                   className="inline-flex items-center gap-1.5 rounded-xl bg-slate-100 px-3 py-2 text-xs font-semibold text-slate-800 hover:bg-slate-200 transition-colors"
                 >
                   {s.winner === "model3" ? "Model 3" : "Model Y"} 월납입금 계산하기
@@ -382,7 +382,7 @@ export default function Model3VsModelYPage() {
                 className={`flex flex-col items-center justify-center rounded-2xl px-4 py-4 text-sm font-bold transition-colors ${btn.style}`}
               >
                 <span>{btn.label}</span>
-                <span className="mt-0.5 text-[11px] font-normal opacity-70">{btn.sub}</span>
+                <span className="mt-0.5 text-[11px] font-normal">{btn.sub}</span>
               </Link>
             ))}
           </div>

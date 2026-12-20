@@ -1,4 +1,5 @@
 import js from "@eslint/js";
+import react from "eslint-plugin-react";
 
 export default [
   js.configs.recommended,
@@ -41,7 +42,9 @@ export default [
         __dirname: "readonly",
       },
     },
+    plugins: { react },
     rules: {
+      "react/jsx-uses-vars": "error",
       "no-unused-vars": ["warn", { argsIgnorePattern: "^_", varsIgnorePattern: "^_" }],
       "no-console": "warn",
       "no-empty": ["error", { allowEmptyCatch: true }],

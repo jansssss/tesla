@@ -1,8 +1,10 @@
+import { pageIndexing } from "@/lib/indexing";
 import Link from '@/components/AppLink';
 
 export const metadata = {
-  title: '개인정보처리방침 - 하우머치 테슬라',
+  title: '개인정보처리방침',
   description: '하우머치 테슬라의 개인정보 처리방침을 확인하세요.',
+  ...pageIndexing('/privacy'),
 };
 
 export default function PrivacyPage() {

@@ -137,7 +137,7 @@ export default async function AnswerPage({ params }) {
                 {groupLabel}
               </span>
             ) : null}
-            <span className="text-[11px] text-slate-400">
+            <span className="text-[11px] text-slate-500">
               작성 {ANSWERS_PUBLISHED_AT} · 수정 {updatedAt}
             </span>
           </div>

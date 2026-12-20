@@ -1,3 +1,4 @@
+import { pageIndexing } from "@/lib/indexing";
 import Link from "@/components/AppLink";
 import { METRO_LINKS } from "@/lib/regions";
 import CalcContent from "@/components/calc/CalcContent";
@@ -202,7 +203,7 @@ export const metadata = {
     locale: "ko_KR",
     type: "website",
   },
-  alternates: { canonical: "https://www.paytesla.kr/compare/rwd-vs-awd" },
+  ...pageIndexing("/compare/rwd-vs-awd"),
 };
 
 const COMPARE_DATA = [
@@ -249,31 +250,31 @@ const CTA_BUTTONS = [
   {
     label: "Model 3 RWD",
     sub: "4,699만원~",
-    href: "/?model=model3&trim=m3-rwd&months=60&downPayment=10000000",
+    href: "/subsidy?model=model3&trim=m3-rwd&months=60&downPayment=10000000",
     style: "bg-white text-slate-950 hover:bg-blue-50",
   },
   {
     label: "Model 3 LR",
     sub: "5,999만원~",
-    href: "/?model=model3&trim=m3-lr&months=60&downPayment=10000000",
+    href: "/subsidy?model=model3&trim=m3-lr&months=60&downPayment=10000000",
     style: "bg-white/10 text-white border border-white/20 hover:bg-white/20",
   },
   {
     label: "Model Y RWD",
     sub: "4,999만원~",
-    href: "/?model=modely&trim=my-rwd&months=60&downPayment=10000000",
-    style: "bg-blue-500 text-white hover:bg-blue-400",
+    href: "/subsidy?model=modely&trim=my-rwd&months=60&downPayment=10000000",
+    style: "bg-blue-600 text-white hover:bg-blue-500",
   },
   {
     label: "Model Y LR",
     sub: "6,699만원~",
-    href: "/?model=modely&trim=my-lr&months=60&downPayment=10000000",
+    href: "/subsidy?model=modely&trim=my-lr&months=60&downPayment=10000000",
     style: "bg-blue-500/30 text-white border border-blue-400/30 hover:bg-blue-500/50",
   },
   {
     label: "Model Y L AWD",
     sub: "7,299만원~",
-    href: "/?model=modely&trim=my-l-awd&months=60&downPayment=10000000",
+    href: "/subsidy?model=modely&trim=my-l-awd&months=60&downPayment=10000000",
     style: "bg-blue-700/40 text-white border border-blue-300/30 hover:bg-blue-700/60",
   },
 ];
@@ -312,7 +313,7 @@ export default function RwdVsAwdPage() {
             <div className="grid grid-cols-3 bg-slate-50 border-b border-gray-100">
               <div className="px-2.5 py-3 text-[11px] font-semibold text-gray-500 md:px-4 md:text-xs">항목</div>
               <div className="px-2.5 py-3 text-[11px] font-semibold text-center text-blue-600 md:px-4 md:text-xs">RWD (후륜)</div>
-              <div className="px-2.5 py-3 text-[11px] font-semibold text-center text-orange-600 md:px-4 md:text-xs">AWD (사륜)</div>
+              <div className="px-2.5 py-3 text-[11px] font-semibold text-center text-orange-700 md:px-4 md:text-xs">AWD (사륜)</div>
             </div>
             {COMPARE_DATA.map((row, i) => (
               <div
@@ -357,8 +358,8 @@ export default function RwdVsAwdPage() {
                 <p className="text-xs text-gray-600 leading-relaxed mb-4">{s.reason}</p>
                 <Link
                   href={s.winner === "rwd"
-                    ? "/?model=model3&trim=m3-rwd&months=60&downPayment=10000000"
-                    : "/?model=model3&trim=m3-perf&months=60&downPayment=10000000"
+                    ? "/subsidy?model=model3&trim=m3-rwd&months=60&downPayment=10000000"
+                    : "/subsidy?model=model3&trim=m3-perf&months=60&downPayment=10000000"
                   }
                   className="inline-flex items-center gap-1.5 rounded-xl bg-slate-100 px-3 py-2 text-xs font-semibold text-slate-800 hover:bg-slate-200 transition-colors"
                 >
@@ -391,7 +392,7 @@ export default function RwdVsAwdPage() {
                 className={`flex flex-col items-center justify-center rounded-2xl px-4 py-4 text-sm font-bold transition-colors ${btn.style}`}
               >
                 <span>{btn.label}</span>
-                <span className="mt-0.5 text-[11px] font-normal opacity-70">{btn.sub}</span>
+                <span className="mt-0.5 text-[11px] font-normal">{btn.sub}</span>
               </Link>
             ))}
           </div>

@@ -1,3 +1,4 @@
+import { pageIndexing } from "@/lib/indexing";
 import CompareCalculator from "@/components/calc/CompareCalculator";
 import CalcContent from "@/components/calc/CalcContent";
 import PurchaseCrossLinks from "@/components/calc/PurchaseCrossLinks";
@@ -18,7 +19,7 @@ export const metadata = {
     locale: "ko_KR",
     type: "website",
   },
-  alternates: { canonical: "https://www.paytesla.kr/calc/compare" },
+  ...pageIndexing("/calc/compare"),
 };
 
 const TRIM_ROWS = VEHICLE_TRIMS.map((t) => [

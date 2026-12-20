@@ -34,7 +34,7 @@ export default function ComparisonSummary({
   return (
     <section className={`overflow-hidden rounded-2xl bg-black text-white shadow-2xl md:rounded-3xl ${className}`}>
       <div className="bg-gradient-to-br from-gray-900 to-black p-5 md:p-5">
-        <h3 className="mb-4 text-lg font-black md:mb-5 md:text-xl">모델 비교 상세 분석</h3>
+        <h2 className="mb-4 text-lg font-black md:mb-5 md:text-xl">모델 비교 상세 분석</h2>
 
         {/* Model Names */}
         <div className="mb-5 text-center">
@@ -49,7 +49,7 @@ export default function ComparisonSummary({
         <div className="mb-5 hidden gap-4 md:grid md:grid-cols-2 md:gap-5">
           {/* Vehicle A Breakdown */}
           <div className="rounded-lg bg-white/5 p-4">
-            <h5 className="mb-3 text-sm font-bold md:text-base">{modelNameA} 가격 구성</h5>
+            <h3 className="mb-3 text-sm font-bold md:text-base">{modelNameA} 가격 구성</h3>
             <dl className="space-y-2 text-sm md:text-sm">
               <div className="flex justify-between">
                 <dt>차량가</dt>
@@ -72,7 +72,7 @@ export default function ComparisonSummary({
 
           {/* Vehicle B Breakdown */}
           <div className="rounded-lg bg-white/5 p-4">
-            <h5 className="mb-3 text-sm font-bold md:text-base">{modelNameB} 가격 구성</h5>
+            <h3 className="mb-3 text-sm font-bold md:text-base">{modelNameB} 가격 구성</h3>
             <dl className="space-y-2 text-sm md:text-sm">
               <div className="flex justify-between">
                 <dt>차량가</dt>
@@ -99,7 +99,7 @@ export default function ComparisonSummary({
           {/* Price Difference */}
           <div className="rounded-lg bg-white/5 p-4">
             <p className="mb-1 text-sm font-medium text-gray-400 md:text-sm">💰 실구매가 차액</p>
-            <p className={`text-base font-black md:text-lg ${Math.abs(priceDiff) > 0 ? 'text-brandRed' : 'text-green-400'}`}>
+            <p className={`text-base font-black md:text-lg ${Math.abs(priceDiff) > 0 ? 'text-red-400' : 'text-green-400'}`}>
               {priceDiff > 0 ? '+' : priceDiff < 0 ? '-' : ''} {formatWon(Math.abs(priceDiff))}
             </p>
             <p className="mt-1 text-sm text-gray-400">
@@ -110,7 +110,7 @@ export default function ComparisonSummary({
           {/* Monthly Payment Difference */}
           <div className="rounded-lg bg-white/5 p-4">
             <p className="mb-1 text-sm font-medium text-gray-400 md:text-sm">📊 월 납입금 차액</p>
-            <p className={`text-base font-black md:text-lg ${Math.abs(monthlyDiff) > 0 ? 'text-brandRed' : 'text-green-400'}`}>
+            <p className={`text-base font-black md:text-lg ${Math.abs(monthlyDiff) > 0 ? 'text-red-400' : 'text-green-400'}`}>
               {monthlyDiff > 0 ? '+' : monthlyDiff < 0 ? '-' : ''} {formatWon(Math.abs(monthlyDiff))}/월
             </p>
             <p className="mt-1 text-sm text-gray-400">
@@ -121,10 +121,10 @@ export default function ComparisonSummary({
 
         {/* Educational Section: How Prices Are Calculated */}
         <div className="mb-5 rounded-lg bg-white/5 p-4">
-          <h5 className="mb-3 flex items-center gap-2 text-sm font-bold md:text-base">
+          <h3 className="mb-3 flex items-center gap-2 text-sm font-bold md:text-base">
             <span>💡</span>
             가격이 이렇게 계산됩니다
-          </h5>
+          </h3>
           <div className="space-y-2 text-sm leading-relaxed md:text-sm">
             <p>
               <strong>1. 차량 기본가</strong> - 제조사가 정한 출고가입니다.
@@ -144,10 +144,10 @@ export default function ComparisonSummary({
         {/* Upgrade Suggestions - Only show if Model B is more expensive */}
         {isPricierB && priceDiff > 0 && (
           <div className="border-t border-white/20 pt-5 md:pt-6">
-            <h4 className="mb-3 flex items-center gap-2 text-sm font-bold md:mb-4 md:text-base">
+            <h3 className="mb-3 flex items-center gap-2 text-sm font-bold md:mb-4 md:text-base">
               <span>🎯</span>
               같은 월 납입금으로 이용하려면?
-            </h4>
+            </h3>
 
             {/* Introductory explanation */}
             <p className="mb-4 text-sm leading-relaxed text-gray-300 md:text-sm">
@@ -160,7 +160,7 @@ export default function ComparisonSummary({
                 <div className="rounded-lg bg-white/10 p-3 md:p-4">
                   <p className="mb-2 text-sm font-bold text-gray-300 md:text-sm">방법 1: 선금 추가</p>
                   <p className="text-sm leading-relaxed md:text-sm">
-                    → 선금을 <span className="font-bold text-brandRed">{formatWon(strategy1.additionalDownPayment)}</span> 더 내면
+                    → 선금을 <span className="font-bold text-red-400">{formatWon(strategy1.additionalDownPayment)}</span> 더 내면
                   </p>
                   <p className="text-sm leading-relaxed md:text-sm">
                     월 납입금 <span className="font-bold">{formatWon(strategy1.resultingMonthly)}</span> ({strategy1.months}개월)
@@ -173,7 +173,7 @@ export default function ComparisonSummary({
                 <div className="rounded-lg bg-white/10 p-3 md:p-4">
                   <p className="mb-2 text-sm font-bold text-gray-300 md:text-sm">방법 2: 할부 연장</p>
                   <p className="text-sm leading-relaxed md:text-sm">
-                    → 할부를 <span className="font-bold text-brandRed">{strategy2.suggestedMonths}개월</span>로 연장하면
+                    → 할부를 <span className="font-bold text-red-400">{strategy2.suggestedMonths}개월</span>로 연장하면
                   </p>
                   <p className="text-sm leading-relaxed md:text-sm">
                     월 납입금 <span className="font-bold">{formatWon(strategy2.resultingMonthly)}</span>
@@ -186,8 +186,8 @@ export default function ComparisonSummary({
                 <div className="rounded-lg bg-white/10 p-3 md:p-4">
                   <p className="mb-2 text-sm font-bold text-gray-300 md:text-sm">방법 3: 절충안</p>
                   <p className="text-sm leading-relaxed md:text-sm">
-                    → 선금 <span className="font-bold text-brandRed">{formatWon(strategy3.additionalDownPayment)}</span> 추가 +
-                    할부 <span className="font-bold text-brandRed">{strategy3.suggestedMonths}개월</span>
+                    → 선금 <span className="font-bold text-red-400">{formatWon(strategy3.additionalDownPayment)}</span> 추가 +
+                    할부 <span className="font-bold text-red-400">{strategy3.suggestedMonths}개월</span>
                   </p>
                   <p className="text-sm leading-relaxed md:text-sm">
                     월 납입금 <span className="font-bold">{formatWon(strategy3.resultingMonthly)}</span>
