@@ -1,0 +1,573 @@
+{
+ "snapshots": [
+  {
+   "date": "2026-02-09",
+   "regionCount": 153
+  },
+  {
+   "date": "2026-04-20",
+   "regionCount": 160
+  },
+  {
+   "date": "2026-06-15",
+   "regionCount": 160
+  },
+  {
+   "date": "2026-07-01",
+   "regionCount": 160
+  },
+  {
+   "date": "2026-11-25",
+   "regionCount": 160
+  },
+  {
+   "date": "2026-12-20",
+   "regionCount": 160
+  }
+ ],
+ "intervals": [
+  {
+   "from": "2026-02-09",
+   "to": "2026-04-20",
+   "national": [],
+   "itemChanges": [
+    {
+     "trimId": "my-l-awd",
+     "type": "added",
+     "item": "Model Y L AWD",
+     "national": 210
+    }
+   ],
+   "regions": [
+    {
+     "code": "4276",
+     "name": "평창군",
+     "changes": [
+      {
+       "trimId": "m3-rwd",
+       "before": 85,
+       "after": 84
+      }
+     ]
+    },
+    {
+     "code": "44825",
+     "name": "태안군",
+     "changes": [
+      {
+       "trimId": "m3-rwd",
+       "before": 0,
+       "after": 174
+      },
+      {
+       "trimId": "m3-lr",
+       "before": 0,
+       "after": 435
+      },
+      {
+       "trimId": "m3-perf",
+       "before": 0,
+       "after": 207
+      },
+      {
+       "trimId": "my-rwd",
+       "before": 0,
+       "after": 176
+      },
+      {
+       "trimId": "my-lr",
+       "before": 0,
+       "after": 217
+      }
+     ]
+    },
+    {
+     "code": "4615",
+     "name": "순천시",
+     "changes": [
+      {
+       "trimId": "m3-rwd",
+       "before": 150,
+       "after": 117
+      }
+     ]
+    },
+    {
+     "code": "4827",
+     "name": "밀양시",
+     "changes": [
+      {
+       "trimId": "my-lr",
+       "before": 105,
+       "after": 84
+      }
+     ]
+    },
+    {
+     "code": "5000",
+     "name": "제주특별자치도",
+     "changes": [
+      {
+       "trimId": "m3-rwd",
+       "before": 115,
+       "after": 116
+      }
+     ]
+    }
+   ],
+   "addedRegions": [
+    {
+     "code": "4513",
+     "name": "군산시"
+    },
+    {
+     "code": "4521",
+     "name": "김제시"
+    },
+    {
+     "code": "4571",
+     "name": "완주군"
+    },
+    {
+     "code": "4574",
+     "name": "장수군"
+    },
+    {
+     "code": "4575",
+     "name": "임실군"
+    },
+    {
+     "code": "4579",
+     "name": "고창군"
+    },
+    {
+     "code": "4580",
+     "name": "부안군"
+    }
+   ]
+  },
+  {
+   "from": "2026-04-20",
+   "to": "2026-06-15",
+   "national": [],
+   "itemChanges": [],
+   "regions": [
+    {
+     "code": "4481",
+     "name": "예산군",
+     "changes": [
+      {
+       "trimId": "my-l-awd",
+       "before": 0,
+       "after": 217
+      }
+     ]
+    },
+    {
+     "code": "4611",
+     "name": "목포시",
+     "changes": [
+      {
+       "trimId": "m3-rwd",
+       "before": 150,
+       "after": 118
+      }
+     ]
+    },
+    {
+     "code": "4623",
+     "name": "광양시",
+     "changes": [
+      {
+       "trimId": "m3-lr",
+       "before": 294,
+       "after": 210
+      },
+      {
+       "trimId": "m3-perf",
+       "before": 140,
+       "after": 100
+      },
+      {
+       "trimId": "my-rwd",
+       "before": 119,
+       "after": 85
+      },
+      {
+       "trimId": "my-lr",
+       "before": 147,
+       "after": 105
+      },
+      {
+       "trimId": "my-l-awd",
+       "before": 147,
+       "after": 105
+      }
+     ]
+    },
+    {
+     "code": "4671",
+     "name": "담양군",
+     "changes": [
+      {
+       "trimId": "my-l-awd",
+       "before": 0,
+       "after": 280
+      }
+     ]
+    },
+    {
+     "code": "4687",
+     "name": "영광군",
+     "changes": [
+      {
+       "trimId": "my-l-awd",
+       "before": 251,
+       "after": 252
+      }
+     ]
+    },
+    {
+     "code": "4689",
+     "name": "완도군",
+     "changes": [
+      {
+       "trimId": "m3-rwd",
+       "before": 300,
+       "after": 252
+      }
+     ]
+    },
+    {
+     "code": "5000",
+     "name": "제주특별자치도",
+     "changes": [
+      {
+       "trimId": "m3-rwd",
+       "before": 116,
+       "after": 115
+      }
+     ]
+    }
+   ],
+   "addedRegions": []
+  },
+  {
+   "from": "2026-06-15",
+   "to": "2026-07-01",
+   "national": [
+    {
+     "trimId": "m3-lr",
+     "before": 420,
+     "after": 210,
+     "localFollowed": 0
+    }
+   ],
+   "itemChanges": [],
+   "regions": [
+    {
+     "code": "4182",
+     "name": "가평군",
+     "changes": [
+      {
+       "trimId": "m3-rwd",
+       "before": 112,
+       "after": 56
+      },
+      {
+       "trimId": "m3-lr",
+       "before": 280,
+       "after": 140
+      },
+      {
+       "trimId": "m3-perf",
+       "before": 133,
+       "after": 66
+      },
+      {
+       "trimId": "my-rwd",
+       "before": 113,
+       "after": 56
+      },
+      {
+       "trimId": "my-lr",
+       "before": 140,
+       "after": 70
+      },
+      {
+       "trimId": "my-l-awd",
+       "before": 140,
+       "after": 70
+      }
+     ]
+    },
+    {
+     "code": "4572",
+     "name": "진안군",
+     "changes": [
+      {
+       "trimId": "my-l-awd",
+       "before": 0,
+       "after": 228
+      }
+     ]
+    },
+    {
+     "code": "4617",
+     "name": "나주시",
+     "changes": [
+      {
+       "trimId": "m3-rwd",
+       "before": 168,
+       "after": 150
+      },
+      {
+       "trimId": "m3-lr",
+       "before": 420,
+       "after": 294
+      },
+      {
+       "trimId": "m3-perf",
+       "before": 200,
+       "after": 140
+      },
+      {
+       "trimId": "my-rwd",
+       "before": 170,
+       "after": 119
+      },
+      {
+       "trimId": "my-lr",
+       "before": 210,
+       "after": 147
+      },
+      {
+       "trimId": "my-l-awd",
+       "before": 210,
+       "after": 147
+      }
+     ]
+    }
+   ],
+   "addedRegions": []
+  },
+  {
+   "from": "2026-07-01",
+   "to": "2026-11-25",
+   "national": [
+    {
+     "trimId": "my-l-awd",
+     "before": 210,
+     "after": 215,
+     "localFollowed": 127
+    }
+   ],
+   "itemChanges": [
+    {
+     "trimId": "m3-lr",
+     "type": "renamed",
+     "from": "Model 3 Premium Long Range RWD",
+     "item": "Model 3 Premium Long Range RWD(5999만원)",
+     "national": 210
+    }
+   ],
+   "regions": [
+    {
+     "code": "4113",
+     "name": "성남시",
+     "changes": [
+      {
+       "trimId": "m3-rwd",
+       "before": 75,
+       "after": 53
+      },
+      {
+       "trimId": "m3-perf",
+       "before": 90,
+       "after": 63
+      },
+      {
+       "trimId": "my-rwd",
+       "before": 76,
+       "after": 53
+      },
+      {
+       "trimId": "my-lr",
+       "before": 94,
+       "after": 66
+      },
+      {
+       "trimId": "my-l-awd",
+       "before": 94,
+       "after": 68
+      }
+     ]
+    },
+    {
+     "code": "4276",
+     "name": "평창군",
+     "changes": [
+      {
+       "trimId": "m3-rwd",
+       "before": 84,
+       "after": 89
+      }
+     ]
+    },
+    {
+     "code": "4611",
+     "name": "목포시",
+     "changes": [
+      {
+       "trimId": "m3-rwd",
+       "before": 118,
+       "after": 150
+      }
+     ]
+    },
+    {
+     "code": "4623",
+     "name": "광양시",
+     "changes": [
+      {
+       "trimId": "m3-rwd",
+       "before": 150,
+       "after": 84
+      }
+     ]
+    },
+    {
+     "code": "4677",
+     "name": "고흥군",
+     "changes": [
+      {
+       "trimId": "m3-rwd",
+       "before": 252,
+       "after": 196
+      },
+      {
+       "trimId": "m3-perf",
+       "before": 300,
+       "after": 233
+      },
+      {
+       "trimId": "my-rwd",
+       "before": 255,
+       "after": 198
+      },
+      {
+       "trimId": "my-lr",
+       "before": 315,
+       "after": 245
+      },
+      {
+       "trimId": "my-l-awd",
+       "before": 315,
+       "after": 250
+      }
+     ]
+    },
+    {
+     "code": "4682",
+     "name": "해남군",
+     "changes": [
+      {
+       "trimId": "m3-rwd",
+       "before": 318,
+       "after": 243
+      },
+      {
+       "trimId": "my-l-awd",
+       "before": 285,
+       "after": 290
+      }
+     ]
+    },
+    {
+     "code": "4683",
+     "name": "영암군",
+     "changes": [
+      {
+       "trimId": "my-rwd",
+       "before": 269,
+       "after": 194
+      }
+     ]
+    },
+    {
+     "code": "4684",
+     "name": "무안군",
+     "changes": [
+      {
+       "trimId": "m3-rwd",
+       "before": 168,
+       "after": 117
+      },
+      {
+       "trimId": "m3-perf",
+       "before": 200,
+       "after": 140
+      },
+      {
+       "trimId": "my-rwd",
+       "before": 170,
+       "after": 119
+      },
+      {
+       "trimId": "my-lr",
+       "before": 210,
+       "after": 147
+      },
+      {
+       "trimId": "my-l-awd",
+       "before": 210,
+       "after": 150
+      }
+     ]
+    },
+    {
+     "code": "4790",
+     "name": "예천군",
+     "changes": [
+      {
+       "trimId": "my-l-awd",
+       "before": 0,
+       "after": 221
+      }
+     ]
+    },
+    {
+     "code": "4827",
+     "name": "밀양시",
+     "changes": [
+      {
+       "trimId": "my-l-awd",
+       "before": 84,
+       "after": 88
+      }
+     ]
+    },
+    {
+     "code": "4874",
+     "name": "창녕군",
+     "changes": [
+      {
+       "trimId": "my-l-awd",
+       "before": 147,
+       "after": 154
+      }
+     ]
+    }
+   ],
+   "addedRegions": []
+  },
+  {
+   "from": "2026-11-25",
+   "to": "2026-12-20",
+   "national": [],
+   "itemChanges": [],
+   "regions": [],
+   "addedRegions": []
+  }
+ ]
+}

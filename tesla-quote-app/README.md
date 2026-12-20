@@ -25,7 +25,8 @@ ONLY=1100 node extract_tesla_subsidy.js   # 서울만 수집해 JSON으로 출�
 node extract_tesla_subsidy.js
 ```
 - `보조금/tesla_subsidy_by_local_YYYYMMDD.csv`가 생성되고, `tesla-quote-app/data/latest.csv`에도 복사된다.
-- 정상 규모: 161개 지자체(한국환경공단 9999 포함), 약 1,800~1,900행(2026-11-25 기준 1,872행).
+- 정상 규모: 161개 지자체(한국환경공단 9999 포함), 약 1,800~1,900행(2026-12-20 기준 1,898행).
+- 새해 금액이 아직 등록되지 않아 0행이면 저장하지 않고 오류로 끝난다. 기존 자료는 그대로 남는다.
 
 ### 3. 앱 동기화와 기준일
 ```bash
@@ -33,6 +34,7 @@ cd ../tesla-quote-app
 npm run prepare:data
 ```
 - `data/subsidy-meta.json`의 `dataDate`는 CSV 파일명 날짜로 자동 기록된다.
+- `data/subsidy-history.json`(변경 이력)은 `보조금/`의 CSV를 날짜순으로 비교해 자동으로 만든다. 이전 CSV를 지우지 않는다.
 - `lib/calcExtra.js`의 `CALC_DATA_DATE`는 **수동**으로 같은 날짜로 바꾼다(계산기·모델·비교 페이지의 "데이터 기준일").
 
 ### 4. 이전 CSV와 국고보조금 비교 (필수)
@@ -48,12 +50,13 @@ for(const k of [...new Set([...Object.keys(a),...Object.keys(b)])].sort())consol
 ```
 
 ### 5. 모델명 매핑 확인 (csvModel)
-앱은 CSV의 `model` 문자열이 **정확히 일치**해야 금액을 찾는다. 아래 세 곳의 `csvModel`이 새 CSV에 그대로 있는지, 현재 판매가에 맞는 항목인지 확인한다.
+앱은 CSV의 `model` 문자열이 **정확히 일치**해야 금액을 찾는다. 아래 네 곳의 `csvModel`이 새 CSV에 그대로 있는지, 현재 판매가에 맞는 항목인지 확인한다.
 - `lib/vehicleData.js` (트림 마스터)
 - `lib/regions.js` (`TRIM_CATALOG`)
 - `components/QuoteWizard.js`
+- `scripts/build-subsidy-history.js` (`TRIM_ITEMS` — 이름이 바뀌면 새 이름을 배열 앞에 추가)
 
-현재 매핑(2026-11-25):
+현재 매핑(2026-12-20):
 
 | 앱 트림 | csvModel | 국고 |
 |---|---|---|
@@ -90,10 +93,9 @@ npm test && npm run content:audit && npx next build
 빌드 후 `.next/server/app/subsidy/seoul.html`에서 트림별 보조금 합계가 새 CSV와 같은지 확인한다.
 
 ### 수집이 실패할 때
-- `No local targets found from init page` → 누리집 화면 구조가 바뀐 것이다. 스크립트가 해독한 페이지를 `보조금/_debug_init.html`로 저장하므로, 지역 목록과 차종 금액 요청 방식을 찾아 스크립트를 고친다(확인 후 이 파일은 삭제).
-- 구조 변경 이력:
-  - ~2026-07: 지역 목록은 `psPopupLocalCarModelPrice('연도','코드','이름')` 링크, 금액은 `psPopupLocalCarModelPrice.do` HTML 표.
-  - 2026-11~: 지역 목록은 `#localListData`의 `data-json`, 연도는 `#pageInfo`의 `year1`, 금액은 `POST /nportal/buySupprt/getLocalCarModelPrice.ajax`(`year`, `local_cd`) JSON의 `list11`(전기승용). 필드: `MODEL_NM`, `MAKER_NM`, `TYPE_NM`, `SUM_GAMT`(국고), `LAMT`(지방), `TOTAL_AMT`.
+- `list11(전기승용)이 없습니다` 또는 JSON 오류 → 누리집 응답 형식이 바뀐 것이다. 브라우저 개발자 도구에서 지역별 금액 조회 요청을 확인해 스크립트를 고친다.
+- 새 지자체가 생기면 `extract_tesla_subsidy.js`의 `CODES_EXTRA`에 지역 코드를 추가한다(목록은 직전 CSV에서 읽는다).
+- 현재 요청: `POST /nportal/buySupprt/getLocalCarModelPrice.ajax`(`year`, `local_cd`) → JSON의 `list11`(전기승용). 필드: `MODEL_NM`, `MAKER_NM`, `TYPE_NM`, `SUM_GAMT`(국고), `LAMT`(지방), `TOTAL_AMT`.
 
 ## 상단 '많이 찾는 메뉴' 인기 순위 갱신
 

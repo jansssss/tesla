@@ -26,7 +26,7 @@ export const CALC_DEFAULTS = {
   },
 };
 
-export const CALC_DATA_DATE = "2026-11-25";
+export const CALC_DATA_DATE = "2026-12-20";
 
 /**
  * 유지비 계산

@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "prepare:data": "node scripts/sync-subsidy.js",
+    "prepare:data": "node scripts/sync-subsidy.js && node scripts/build-subsidy-history.js",
     "dev": "npm run prepare:data && next dev",
     "build": "npm run prepare:data && next build",
     "start": "next start",
