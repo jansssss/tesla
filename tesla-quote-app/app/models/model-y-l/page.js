@@ -275,17 +275,6 @@ export default function ModelYLPage() {
       {/* Hero */}
       <section className="bg-black text-white py-12 md:py-16">
         <div className="max-w-4xl mx-auto px-4 md:px-6">
-          <nav className="text-xs text-gray-400 mb-5 flex items-center gap-1.5">
-            <Link href="/" className="transition-colors hover:text-gray-300">
-              홈
-            </Link>
-            <span>/</span>
-            <Link href="/models/model-y" className="transition-colors hover:text-gray-300">
-              Model Y
-            </Link>
-            <span>/</span>
-            <span className="text-white">Model Y L</span>
-          </nav>
           <h1 className="mb-3 text-2xl font-bold leading-tight md:text-4xl">
             테슬라 Model Y L<br className="md:hidden" />
             <span className="md:ml-2">가격 · 주행거리 · 보조금 실구매가</span>

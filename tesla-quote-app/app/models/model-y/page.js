@@ -188,11 +188,6 @@ export default function ModelYPage() {
       {/* Hero */}
       <section className="bg-black text-white py-12 md:py-16">
         <div className="max-w-4xl mx-auto px-4 md:px-6">
-          <nav className="text-xs text-gray-400 mb-5 flex items-center gap-1.5">
-            <Link href="/" className="hover:text-gray-300 transition-colors">홈</Link>
-            <span>/</span>
-            <span className="text-white">Model Y</span>
-          </nav>
           <h1 className="text-2xl md:text-4xl font-bold mb-3 leading-tight">
             2026 테슬라 Model Y<br className="md:hidden" />
             <span className="md:ml-2">트림별 가격 · 보조금 · 월납입금</span>
