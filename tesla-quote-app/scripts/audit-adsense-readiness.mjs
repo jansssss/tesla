@@ -50,17 +50,17 @@ requireText(
 );
 requireText(
   "app/about/page.js",
-  /AI 도구를 함께 사용[\s\S]*검수일을 표시/,
+  /AI 도구를 함께 씁니다[\s\S]*검수일을 적습니다/,
   "AI 사용 사실과 검수일 표시 기준이 명시되지 않았습니다.",
 );
 requireText(
   "app/editorial-policy/page.js",
-  /운영자가 직접 검수한 글에만[\s\S]*검수일/,
+  /검수일이 없는 글은 아직 직접 검수를 마치지 않은 글/,
   "검수일 표시 기준이 명시되지 않았습니다.",
 );
 requireText(
   "app/editorial-policy/page.js",
-  /정정 및 이의 제기/,
+  /틀린 내용을 고치는 절차/,
   "정정 절차가 명시되지 않았습니다.",
 );
 

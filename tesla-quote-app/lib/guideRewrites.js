@@ -7,13 +7,17 @@
  * 공식 출처에서 다시 확인하도록 안내한다.
  */
 
+import { SUBSIDY_GUIDE_SOURCES } from "./subsidyGuides.js";
+
 // 글을 고친 날. 사람이 검수한 날이 아니며, 검수일은 contentStatus.js의 HUMAN_REVIEWED로만 표시한다.
 const EDIT_DATE = "2026-08-28";
 const FSD_LITE_EDIT_DATE = "2026-09-11";
 const REAPPLY_EDIT_DATE = "2026-09-23";
 const DELIVERY_EDIT_DATE = "2026-09-28";
+const SUBSIDY_EDIT_DATE = "2026-12-20";
 
 const SOURCES = {
+  ...SUBSIDY_GUIDE_SOURCES,
   teslaSupport: {
     name: "Tesla 지원 대한민국 — 차량·충전·서비스 안내",
     url: "https://www.tesla.com/ko_kr/support",
@@ -416,37 +420,20 @@ const R = {
   "tesla-subsidy-apply-guide": {
     category: "보조금",
     title: "테슬라 전기차 보조금 신청 순서와 담당 주체",
-    description: "구매자·판매사·지자체가 각각 처리하는 단계와 신청 자격, 잔여 물량, 출고·등록 기한을 순서대로 설명합니다.",
+    description: "신청서를 누가 내는지, 대상자를 어떻게 뽑는지, 출고·서류 기한과 중고 판매·폐차 때의 보조금 회수 요율까지 공식 안내로 확인해 정리했습니다.",
     question: "차량을 주문하면 보조금은 자동으로 확보되는 것일까?",
     stage: "주문 전후",
     needLevel: "매우 높음",
     intent: "누가 신청서를 제출하고 어느 시점에 보조금이 확정되는지 알고 싶은 개인 구매자",
-    answer: "온라인 주문만으로 보조금이 확보되지는 않습니다. 거주지 공고의 자격과 잔여 물량을 확인하고, 판매사와 신청 서류·출고 가능 시점을 맞춘 뒤 지자체의 대상자 선정 절차를 거쳐야 합니다.",
-    why: "신청 방식과 기한은 지자체 공고에 따라 달라질 수 있으며 예산이 소진되면 같은 차량도 지원받지 못할 수 있습니다. 주문·신청·출고·등록을 하나의 일정표로 관리해야 합니다.",
-    keyPoints: ["주문과 보조금 선정은 별도 절차", "거주지·차량·출고 기한을 동시에 확인", "판매사와 지자체의 담당 단계를 구분"],
-    rows: [["구매자", "자격·주소·서류 확인", "공고 기준을 충족"], ["판매사", "지원 신청·차량 출고 협의", "기한 안에 처리 가능"], ["지자체", "대상자 선정·지급", "잔여 예산과 절차 확인"]],
-    checklist: ["거주지 지자체의 최신 공고 원문을 연다", "차량이 지원 대상 목록에 있는지 확인한다", "판매 담당자에게 접수 주체와 예정일을 묻는다", "대상자 선정과 출고·등록 기한을 달력에 적는다", "변경사항은 통화 내용보다 공고와 서면 안내로 남긴다"],
+    answer: "온라인 주문만으로 보조금이 확보되지는 않습니다. Tesla를 통해 지자체에 지원신청서가 접수되고, 지자체가 대상자로 정한 뒤 기한 안에 차가 출고·등록돼야 받습니다.",
+    why: "거주 요건과 대상자를 뽑는 방법은 지자체마다 다르고, 예산이 끝나면 같은 차라도 받지 못합니다. 주문 전에 거주지 공고를 먼저 열어 보세요.",
+    keyPoints: ["신청서 제출은 제조·수입사가 대신할 수 있음", "서울·인천은 신청순이 아니라 출고·등록순", "대상자로 정해지면 2개월 안에 출고"],
+    rows: [["구매자", "거주 기간, 2년 내 보조금 받은 이력", "공고 기준을 충족"], ["제조·수입사", "신청서 제출, 출고 시점", "2개월 안에 출고 가능"], ["지자체", "선정 방법, 남은 물량", "출고·등록순인지 접수순인지 확인"]],
+    checklist: ["거주지 지자체의 최신 공고 원문을 연다", "차량이 지원 대상 목록에 있는지 확인한다", "Tesla에 신청서를 언제 제출하는지 묻는다", "대상자 선정과 출고·등록 기한을 달력에 적는다", "2년 안에 팔 계획이 있으면 지자체에 판매승인 조건을 묻는다"],
     relatedSlugs: ["tesla-purchase-process-for-beginners", "subsidy-vs-tax-deduction", "tesla-affordability-salary-guide"],
     answerSlugs: ["tesla-car-tax"],
-    sourceKeys: ["evPortal", "environment", "teslaSupport"],
-    updatedAt: REAPPLY_EDIT_DATE,
-    originalAnalysis: {
-      title: "주문·신청·선정·출고를 분리한 상태표",
-      paragraphs: [
-        "하우머치 테슬라는 보조금 진행 상태를 한 줄의 '신청 완료'로 표시하지 않습니다. 주문, 지원 신청, 대상자 선정, 출고·등록은 담당 주체와 실패 원인이 다르기 때문에 네 단계로 나눠 기록합니다.",
-        "아래 상태표의 날짜와 접수번호를 채우면 판매사 안내와 지자체 처리 상태가 어긋나는 지점을 빨리 발견할 수 있습니다.",
-      ],
-      table: {
-        headers: ["단계", "주 담당", "구매자가 남길 증거"],
-        rows: [
-          ["차량 주문", "구매자·Tesla", "주문서·결제 영수증·예상 인도 시점"],
-          ["지원 신청", "판매사", "제출일·접수번호·보완 요청 채널"],
-          ["대상자 선정", "지자체", "선정 통지·유효기간·출고 기한"],
-          ["출고·등록", "판매사·구매자", "등록일·최종 보조금·잔금 내역"],
-        ],
-      },
-      callout: "주문번호가 있어도 지자체 선정 통지가 없으면 보조금이 확보됐다고 단정하지 않습니다.",
-    },
+    sourceKeys: ["easylaw", "seoulNotice", "seoulResale", "incheonNotice", "evPortal"],
+    updatedAt: SUBSIDY_EDIT_DATE,
   },
   "tesla-subsidy-required-docs": {
     category: "보조금",
@@ -531,7 +518,8 @@ const R = {
     checklist: ["주문 견적에서 세전·세후 표시를 확인한다", "등록 대행 비용과 세금을 분리한다", "보조금은 예상액과 확정액을 따로 적는다", "혜택의 적용 종료일과 차량 등록일을 비교한다", "사업자는 비용처리와 세액 문제를 세무 전문가에게 확인한다"],
     relatedSlugs: ["tesla-subsidy-apply-guide", "tesla-affordability-salary-guide", "tesla-purchase-process-for-beginners"],
     answerSlugs: ["tesla-car-tax"],
-    sourceKeys: ["nts", "evPortal", "environment"],
+    sourceKeys: ["easylawTax", "lawExcise", "lawAcquisition", "evPortal"],
+    updatedAt: SUBSIDY_EDIT_DATE,
   },
   "how-to-read-local-subsidy-notice": {
     category: "보조금",

@@ -181,6 +181,7 @@ export const ANSWERS_PUBLISHED_AT = "2026-08-10";
 /** 답변별 본문 최종 수정일. 적지 않은 답변은 질문형으로 고쳐 쓴 2026-08-11이다. */
 const UPDATED_AT_BY_SLUG = {
   "tesla-car-tax": "2026-12-17",
+  "used-model-y-checklist": "2026-12-20",
 };
 export function getAnswerUpdatedAt(slug) {
   return UPDATED_AT_BY_SLUG[slug] ?? "2026-08-11";

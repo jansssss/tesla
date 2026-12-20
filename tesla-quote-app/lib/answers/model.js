@@ -139,7 +139,7 @@ export const MODEL_ANSWERS = [
               ["장거리 이동이 잦거나 눈길 주행이 있다", "주행거리와 사륜 구동이 값어치를 함", `${myLr.trimFull} (${man(myLr.priceKrw)} · ${myLr.rangeKm}km)`],
               ["3열 좌석이나 대용량 적재가 필요하다", "6인승 3열 구성이 필요", `${myL.trimFull} (${man(myL.priceKrw)} · ${myL.rangeKm}km · ${myL.seats}인승)`],
             ],
-            note: `테슬라 공식 홈페이지 기준 출고가·주행거리, 확인일 ${VEHICLE_DATA_VERIFIED_AT}. 주행거리는 한국 환경부 복합 인증 기준입니다. 보조금 적용 후 실구매가는 지역·트림에 따라 달라집니다.`,
+            note: `테슬라 공식 홈페이지 기준 출고가·주행거리, 확인일 ${VEHICLE_DATA_VERIFIED_AT}. 주행거리는 국내 복합 인증 기준입니다. 보조금 적용 후 실구매가는 지역·트림에 따라 달라집니다.`,
           },
           {
             type: "text",

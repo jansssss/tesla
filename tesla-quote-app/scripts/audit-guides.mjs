@@ -28,6 +28,9 @@ const OFFICIAL_SOURCE_HOSTS = new Set([
   "car365.go.kr",
   "www.law.go.kr",
   "law.go.kr",
+  "www.easylaw.go.kr",
+  "news.seoul.go.kr",
+  "www.incheon.go.kr",
 ]);
 
 const EMOJI_PATTERN = /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}]/u;
