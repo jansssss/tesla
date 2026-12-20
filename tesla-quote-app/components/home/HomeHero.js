@@ -55,9 +55,9 @@ export default function HomeHero({ preview }) {
             실제로 얼마인가.
           </h1>
 
-          <p className="mt-5 max-w-lg text-sm leading-7 text-tesla-ink70 md:text-base">
-            국고보조금과 지자체 보조금은 같은 차라도 사는 곳에 따라 달라집니다. 하우머치 테슬라는
-            기준일이 있는 공개 자료와 입력한 조건으로 예상 차량가·월납입금·유지비를 비교합니다.
+          <p className="mt-5 max-w-lg break-keep text-sm leading-7 text-tesla-ink70 md:text-base">
+            국고보조금은 전국이 같지만 지자체 보조금은 사는 곳에 따라 달라집니다. 무공해차 통합누리집
+            자료를 시·군 단위로 모아 내 지역의 예상 차량가와 월납입금을 계산합니다.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -65,14 +65,14 @@ export default function HomeHero({ preview }) {
               href="/subsidy"
               className="inline-flex items-center gap-2 rounded-md bg-tesla-ink px-6 py-3.5 text-sm font-bold text-white transition hover:bg-tesla-blue"
             >
-              보조금 확인하기
+              내 지역 실구매가 계산
               <Arrow />
             </Link>
             <Link
-              href="/answers"
-              className="inline-flex items-center gap-2 rounded-md border border-tesla-line bg-white px-6 py-3.5 text-sm font-bold text-tesla-ink transition hover:border-tesla-ink"
+              href="/subsidy/data"
+              className="inline-flex items-center gap-2 rounded-md border border-tesla-ink bg-white px-6 py-3.5 text-sm font-bold text-tesla-ink transition hover:bg-tesla-mist"
             >
-              구매 질문 보기
+              전국 보조금 표 보기
             </Link>
           </div>
 

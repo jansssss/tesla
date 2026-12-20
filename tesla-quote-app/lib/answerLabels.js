@@ -30,3 +30,13 @@ export const ANSWER_BREADCRUMB_LABELS = {
   "used-model-y-checklist": "중고 모델Y 체크",
   "tesla-fsd-korea": "FSD 한국",
 };
+
+/** 공개 가이드 slug → 브레드크럼용 짧은 라벨 */
+export const GUIDE_BREADCRUMB_LABELS = {
+  "tesla-purchase-process-for-beginners": "구매 순서",
+  "tesla-affordability-salary-guide": "연봉과 구매 예산",
+  "fsd-korea-status-2026": "FSD 국내 상황",
+  "new-vs-used-tesla-2026": "신차와 중고",
+  "tesla-subsidy-apply-guide": "보조금 신청 순서",
+  "subsidy-vs-tax-deduction": "보조금과 세금 감면",
+};

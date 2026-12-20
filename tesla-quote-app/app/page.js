@@ -1,7 +1,9 @@
 import HomeHero from "@/components/home/HomeHero";
 import HomeContent from "@/components/HomeContent";
 import RecentGuides from "@/components/RecentGuides";
+import HomeDataHub from "@/components/home/HomeDataHub";
 import { loadSubsidySnapshot } from "@/lib/subsidy";
+import { buildMunicipalRows } from "@/lib/subsidyTable";
 import {
   METRO_REGIONS,
   TRIM_CATALOG,
@@ -14,14 +16,14 @@ export const metadata = {
   // 대표 계산기 키워드는 /subsidy가 가져간다. 홈은 플랫폼 전체를 대표하는 제목으로 분리해
   // 두 페이지가 같은 질의로 경쟁하지 않게 한다.
   title: {
-    absolute: "하우머치 테슬라 — 테슬라 실구매가·보조금·유지비 계산 플랫폼",
+    absolute: "하우머치 테슬라 — 전국 시·군별 보조금 표와 실구매가 계산기",
   },
   description:
-    "테슬라 Model 3·Model Y를 살 때 드는 돈을 지역별 보조금부터 월납입금·유지비까지 한 곳에서 계산합니다. 계산기와 구매 질문으로 구매 판단 순서를 확인합니다.",
+    "전국 지자체의 테슬라 Model 3·Model Y 보조금과 변경 이력을 시·군 단위로 모았습니다. 내 지역을 골라 실구매가·월납입금·유지비를 계산할 수 있습니다.",
   openGraph: {
-    title: "하우머치 테슬라 — 테슬라 실구매가·보조금·유지비 계산 플랫폼",
+    title: "하우머치 테슬라 — 전국 시·군별 보조금 표와 실구매가 계산기",
     description:
-      "지역별 보조금 자동 반영 실구매가 계산기와 구매 질문. 테슬라 구매 판단에 필요한 숫자를 한 곳에서.",
+      "전국 지자체의 테슬라 보조금을 한 표에서 비교하고, 내 지역의 실구매가와 월납입금을 계산합니다.",
     url: "https://www.paytesla.kr",
     siteName: "하우머치 테슬라",
     locale: "ko_KR",
@@ -83,6 +85,7 @@ function buildHeroPreview(snapshot) {
 export default function HomePage() {
   const snapshot = loadSubsidySnapshot();
   const preview = buildHeroPreview(snapshot);
+  const table = buildMunicipalRows(snapshot.rows, snapshot.regions);
 
   return (
     <main className="page bg-white">
@@ -91,8 +94,9 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(homeJsonLd) }}
       />
       {preview ? <HomeHero preview={preview} /> : null}
-      <RecentGuides />
+      <HomeDataHub table={table} dataDate={snapshot.dataDate} />
       <HomeContent />
+      <RecentGuides />
     </main>
   );
 }

@@ -9,8 +9,8 @@ import popularity from "@/data/nav-popularity.json";
 //   clicks:    GSC 검색 클릭(Vercel 수집 시작 전 기간)
 //   pageviews: Vercel Web Analytics 실제 방문(수집 시작 후 기간) — 둘을 더해 점수로 쓴다
 //   갱신 방법은 README '많이 찾는 메뉴 인기 순위 갱신' 참고
-// 헤더(SiteHeader)에 이미 있는 목적지(/subsidy, /calc, /answers, /guides,
-// /models/model-3, /compare/model-3-vs-model-y)는 중복이라 넣지 않는다.
+// 헤더(SiteHeader)에 이미 있는 목적지(/subsidy/data, /subsidy, /calc, /answers,
+// /models/model-y, /about)는 중복이라 넣지 않는다.
 const NAV_ITEMS = [
   { label: "월실제부담 계산기", href: "/calc/monthly-real-cost", group: "계산기" },
   { label: "전환비교 계산기", href: "/calc/switch-to-tesla", group: "계산기" },
@@ -21,15 +21,17 @@ const NAV_ITEMS = [
   { label: "충전비 계산기", href: "/calc/charging", group: "충전" },
   { label: "충전시간 계산기", href: "/calc/charging-time", group: "충전" },
   { label: "충전기 설치비 계산기", href: "/calc/charger-install", group: "충전" },
+  { label: "보조금 변경 이력", href: "/subsidy/changes", group: "보조금 데이터" },
   // 지역별 보조금 — 색인하는 지역 페이지만 (lib/regions.js의 INDEXED_REGION_SLUGS)
-  { label: "서울 보조금", href: "/subsidy/seoul", group: "지역별 보조금" },
-  { label: "제주 보조금", href: "/subsidy/jeju", group: "지역별 보조금" },
-  { label: "Model Y 가격", href: "/models/model-y", group: "모델·비교" },
+  { label: "서울 보조금", href: "/subsidy/seoul", group: "보조금 데이터" },
+  { label: "제주 보조금", href: "/subsidy/jeju", group: "보조금 데이터" },
+  { label: "Model 3 가격", href: "/models/model-3", group: "모델·비교" },
   { label: "Model Y L", href: "/models/model-y-l", group: "모델·비교" },
+  { label: "Model 3 vs Y", href: "/compare/model-3-vs-model-y", group: "모델·비교" },
   { label: "RWD vs AWD", href: "/compare/rwd-vs-awd", group: "모델·비교" },
 ];
 
-const GROUP_ORDER = ["계산기", "충전", "지역별 보조금", "모델·비교"];
+const GROUP_ORDER = ["계산기", "충전", "보조금 데이터", "모델·비교"];
 const HOT_COUNT = 3; // 상위 3개: 진한 그라디언트 + 순위 숫자
 const WARM_COUNT = 4; // 다음 4개: 은은한 그라디언트
 

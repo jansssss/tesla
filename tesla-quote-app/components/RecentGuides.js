@@ -50,14 +50,14 @@ export default async function RecentGuides() {
       <div className="mb-7 flex items-end justify-between gap-4">
         <div>
           <span className="inline-flex rounded-full bg-slate-100 px-3 py-1 text-xs font-bold uppercase tracking-[0.22em] text-slate-500">
-            최근 게시물
+            읽을거리
           </span>
           <h2 className="mt-3 text-2xl font-black tracking-tight text-slate-950 md:text-3xl">
-            새로 올라온 전기차·자동차 가이드
+            구매 절차와 예산 가이드
           </h2>
         </div>
         <Link
-          href="/guides"
+          href="/answers"
           className="shrink-0 rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-600 transition hover:border-slate-950 hover:text-slate-950"
         >
           전체 보기

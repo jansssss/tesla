@@ -17,8 +17,6 @@ const COMPARISONS = [
 ];
 
 const SITE_LINKS = [
-  { label: "구매 질문", href: "/answers" },
-  { label: "가이드", href: "/guides" },
   { label: "사이트 소개", href: "/about" },
   { label: "데이터 출처", href: "/data-sources" },
   { label: "콘텐츠 정책", href: "/editorial-policy" },
@@ -87,34 +85,28 @@ export default function MobileMenuSheet({ open, onClose }) {
         </div>
 
         <div className="space-y-6 px-5 pt-5">
-          {/* 대표 동선 — 시트를 열자마자 보조금 확인이 먼저 보이게 한다 */}
+          {/* 대표 동선 — 시트를 열자마자 데이터 허브가 먼저 보이게 한다 */}
           <Link
-            href="/subsidy"
+            href="/subsidy/data"
             onClick={onClose}
-            className="flex min-h-[56px] items-center justify-between rounded-2xl bg-[#171a20] px-4 text-white active:bg-[#3457dc]"
+            className="flex min-h-[60px] items-center justify-between rounded-2xl bg-tesla-blue px-4 text-white active:bg-tesla-blueDark"
           >
             <span>
-              <span className="block text-sm font-black">보조금 확인</span>
-              <span className="block text-[11px] text-white/60">
-                지역별 보조금 적용 실구매가·월납입금
-              </span>
+              <span className="block text-sm font-black">전국 보조금 표</span>
+              <span className="block text-xs text-white/85">시·군별 국비·지방비 한눈에 비교</span>
             </span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M5 12h14M12 5l7 7-7 7" />
             </svg>
           </Link>
 
-          {CALCULATOR_GROUPS.map((group) => (
-            <MenuGroup key={group.id} title={group.title}>
-              {calculatorsByGroup(group.id).map((c) => (
-                <MenuRow key={c.href} href={c.href} onClose={onClose}>
-                  {c.shortLabel}
-                </MenuRow>
-              ))}
-            </MenuGroup>
-          ))}
-
-          <MenuGroup title="지역별 보조금">
+          <MenuGroup title="보조금">
+            <MenuRow href="/subsidy" onClose={onClose}>
+              보조금 계산기
+            </MenuRow>
+            <MenuRow href="/subsidy/changes" onClose={onClose}>
+              변경 이력
+            </MenuRow>
             <div className="col-span-2 flex flex-wrap gap-2">
               {METRO_LINKS.map((r) => (
                 <Link
@@ -127,6 +119,25 @@ export default function MobileMenuSheet({ open, onClose }) {
                 </Link>
               ))}
             </div>
+          </MenuGroup>
+
+          {CALCULATOR_GROUPS.map((group) => (
+            <MenuGroup key={group.id} title={group.title}>
+              {calculatorsByGroup(group.id).map((c) => (
+                <MenuRow key={c.href} href={c.href} onClose={onClose}>
+                  {c.shortLabel}
+                </MenuRow>
+              ))}
+            </MenuGroup>
+          ))}
+
+          <MenuGroup title="가이드">
+            <MenuRow href="/answers" onClose={onClose}>
+              구매 가이드 전체
+            </MenuRow>
+            <MenuRow href="/guides/tesla-subsidy-apply-guide" onClose={onClose}>
+              보조금 신청 순서
+            </MenuRow>
           </MenuGroup>
 
           <MenuGroup title="모델 · 비교">

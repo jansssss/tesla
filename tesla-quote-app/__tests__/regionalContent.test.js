@@ -43,7 +43,7 @@ describe("지역 구매 안내 회귀 검사", () => {
     const guide = source("components/seo/RegionDecisionGuide.js");
     expect(guide).toContain("https://news.seoul.go.kr/env/archives/570727");
     expect(guide).toContain("https://www.tesla.com/ko_KR/support/faq");
-    expect(guide).toContain('href="/guides"');
+    expect(guide).toContain('href="/answers"');
     for (const file of ["components/home/HomeHero.js", "app/guides/page.js", "app/subsidy/page.js"]) {
       expect(source(file)).toContain('href="/subsidy/seoul#decision-guide"');
     }

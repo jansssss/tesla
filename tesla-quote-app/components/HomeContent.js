@@ -1,7 +1,6 @@
 import Link from "@/components/AppLink";
 import { CALCULATOR_GROUPS, calculatorsByGroup } from "@/lib/calculators";
 import { ANSWERS, JOURNEY_STOPS, ANSWERS_UPDATED_AT } from "@/lib/answers";
-import { METRO_LINKS } from "@/lib/regions";
 
 /**
  * 홈 랜딩 본문.
@@ -57,10 +56,10 @@ const PROOFS = [
     cta: "데이터 출처",
   },
   {
-    title: "전국 17개 시·도",
-    desc: "특별시·광역시부터 기초자치단체까지, 선택한 지역의 기준일 자료로 비교합니다. 지급 확정액은 아닙니다.",
-    href: "/subsidy",
-    cta: "지역 선택하기",
+    title: "바뀐 금액도 기록",
+    desc: "수집할 때마다 이전 자료와 비교해 어느 지역의 금액이 언제 바뀌었는지 남깁니다.",
+    href: "/subsidy/changes",
+    cta: "보조금 변경 이력",
   },
   {
     title: "계산 근거 공개",
@@ -264,7 +263,7 @@ export default function HomeContent() {
             <div>
               <Eyebrow>계산 전후에 읽는 것</Eyebrow>
               <h2 className="mt-4 text-2xl font-black tracking-tight text-tesla-ink md:text-4xl">
-                테슬라 구매 질문
+                테슬라 구매 가이드
               </h2>
               <p className="mt-3 max-w-xl text-sm leading-7 text-tesla-ink70">
                 살까 고민부터 트림·보조금·충전·배터리·수리비·중고차까지, 실제로 검색하게 되는
@@ -328,42 +327,7 @@ export default function HomeContent() {
         </div>
       </section>
 
-      {/* ── ⑤ 지역별 보조금 ── */}
-      <section className="border-b border-tesla-line bg-tesla-mist/50 py-14 md:py-20">
-        <div className="mx-auto max-w-7xl px-4 md:px-8">
-          <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-            <div>
-              <Eyebrow tone="mist">지역별</Eyebrow>
-              <h2 className="mt-4 text-2xl font-black tracking-tight text-tesla-ink md:text-3xl">
-                내 지역 보조금부터 확인하기
-              </h2>
-              <p className="mt-3 text-sm leading-7 text-tesla-ink70">
-                시·도별 보조금 현황과 기초자치단체 차이를 정리한 페이지입니다.
-              </p>
-            </div>
-            <Link
-              href="/subsidy"
-              className="inline-flex shrink-0 items-center gap-1.5 text-sm font-bold text-tesla-blue transition hover:text-tesla-blueDark"
-            >
-              계산기에서 직접 선택
-              <Arrow size={13} />
-            </Link>
-          </div>
-          <div className="mt-7 flex flex-wrap gap-2">
-            {METRO_LINKS.map((r) => (
-              <Link
-                key={r.href}
-                href={r.href}
-                className="inline-flex items-center rounded-md border border-tesla-line bg-white px-4 py-2 text-xs font-semibold text-tesla-ink70 transition hover:border-tesla-blue hover:text-tesla-blue"
-              >
-                {r.label} 보조금
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── ⑥ FAQ ── */}
+      {/* ── ⑤ FAQ ── */}
       <section className="bg-white py-14 md:py-20">
         <div className="mx-auto max-w-7xl px-4 md:px-8">
           <Eyebrow tone="mist">자주 묻는 질문</Eyebrow>

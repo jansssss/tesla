@@ -172,7 +172,7 @@ export default async function GuideDetailPage({ params }) {
           <header className="bg-[linear-gradient(135deg,#0f172a_0%,#172554_46%,#2563eb_100%)] px-6 py-10 text-white md:px-10 md:py-14">
             <div className="flex items-center justify-between">
               <Link
-                href="/guides"
+                href="/answers"
                 className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-200 transition hover:text-white"
               >
                 <ChevronLeft />
@@ -428,7 +428,7 @@ export default async function GuideDetailPage({ params }) {
               </h2>
             </div>
             <Link
-              href="/guides"
+              href="/answers"
               className="inline-flex items-center gap-1 text-sm font-semibold text-blue-600 transition hover:text-blue-700"
             >
               전체 가이드 보기

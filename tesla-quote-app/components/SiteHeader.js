@@ -4,14 +4,16 @@ import Link from "@/components/AppLink";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
 
-// '보조금 확인'이 계산기 진입 메뉴다 — 홈(/)은 랜딩, 계산 도구는 /subsidy.
+const isDataHub = (p) => p === "/subsidy/data" || p === "/subsidy/changes";
+
+// 데이터 허브(전국 보조금 표)를 맨 앞에 두고 파란색으로 강조한다.
 const NAV_ITEMS = [
-  { href: "/subsidy",                    label: "보조금 확인", match: (p) => p === "/subsidy" },
-  { href: "/calc",                       label: "계산기",     match: (p) => p.startsWith("/calc") },
-  { href: "/answers",                    label: "구매 질문",   match: (p) => p.startsWith("/answers") },
-  { href: "/guides",                     label: "가이드",     match: (p) => p.startsWith("/guides") },
-  { href: "/models/model-3",             label: "모델",       match: (p) => p.startsWith("/models") },
-  { href: "/compare/model-3-vs-model-y", label: "비교",       match: (p) => p.startsWith("/compare") },
+  { href: "/subsidy/data",   label: "전국 보조금 표", primary: true, match: isDataHub },
+  { href: "/subsidy",        label: "보조금 계산기", match: (p) => p.startsWith("/subsidy") && !isDataHub(p) },
+  { href: "/calc",           label: "계산기",       match: (p) => p.startsWith("/calc") },
+  { href: "/answers",        label: "가이드",       match: (p) => p.startsWith("/answers") || p.startsWith("/guides") },
+  { href: "/models/model-y", label: "모델",         match: (p) => p.startsWith("/models") || p.startsWith("/compare") },
+  { href: "/about",          label: "소개",         match: (p) => p === "/about" },
 ];
 
 export default function SiteHeader() {
@@ -48,6 +50,8 @@ export default function SiteHeader() {
                 className={`whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold transition ${
                   active
                     ? "bg-slate-950 text-white"
+                    : item.primary
+                    ? "bg-tesla-blue text-white hover:bg-tesla-blueDark"
                     : "border border-slate-200 text-slate-600 hover:border-slate-400 hover:text-slate-950"
                 }`}
               >
@@ -57,12 +61,12 @@ export default function SiteHeader() {
           })}
         </nav>
 
-        {/* 모바일 전용 우측 바로가기 — 현재 위치와 무관하게 보조금 확인으로 한 번에 */}
+        {/* 모바일 전용 우측 바로가기 */}
         <Link
-          href="/subsidy"
+          href="/subsidy/data"
           className="flex h-10 shrink-0 items-center rounded-full bg-[#3457dc] px-4 text-xs font-bold text-white md:hidden"
         >
-          보조금 확인
+          전국 보조금 표
         </Link>
       </div>
     </header>

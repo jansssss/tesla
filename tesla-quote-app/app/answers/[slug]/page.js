@@ -75,7 +75,7 @@ export default async function AnswerPage({ params }) {
         "@type": "BreadcrumbList",
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "홈", item: BASE },
-          { "@type": "ListItem", position: 2, name: "질문과 답변", item: `${BASE}/answers` },
+          { "@type": "ListItem", position: 2, name: "구매 가이드", item: `${BASE}/answers` },
           { "@type": "ListItem", position: 3, name: answer.question, item: `${BASE}/answers/${answer.slug}` },
         ],
       },

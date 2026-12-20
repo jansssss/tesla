@@ -2,18 +2,27 @@
 
 import Link from "@/components/AppLink";
 import { usePathname } from "next/navigation";
-import { ANSWER_BREADCRUMB_LABELS } from "@/lib/answerLabels";
+import { ANSWER_BREADCRUMB_LABELS, GUIDE_BREADCRUMB_LABELS } from "@/lib/answerLabels";
+import { CALCULATORS } from "@/lib/calculators";
 
 const LABELS = {
-  answers:              "구매 질문",
+  answers:              "구매 가이드",
   ...ANSWER_BREADCRUMB_LABELS,
+  ...GUIDE_BREADCRUMB_LABELS,
+  calc:                 "계산기",
+  ...Object.fromEntries(CALCULATORS.map((c) => [c.href.split("/").pop(), c.shortLabel])),
   models:               "모델",
   "model-3":            "Model 3",
   "model-y":            "Model Y",
-  compare:              "비교",
+  "model-y-l":          "Model Y L",
+
   "model-3-vs-model-y": "Model 3 vs Y",
   "rwd-vs-awd":         "RWD vs AWD",
-  subsidy:              "보조금 확인",
+  subsidy:              "보조금 계산기",
+  data:                 "전국 보조금 표",
+  changes:              "보조금 변경 이력",
+  "data-sources":       "데이터 출처",
+  "editorial-policy":   "콘텐츠 정책",
   seoul:                "서울",
   gyeonggi:             "경기",
   incheon:              "인천",
@@ -21,7 +30,7 @@ const LABELS = {
   daejeon:              "대전",
   jeju:                 "제주",
   jeonnam:              "전남",
-  guides:               "가이드",
+  guides:               "구매 가이드",
   about:                "사이트 소개",
   contact:              "문의",
   privacy:              "개인정보처리방침",
@@ -39,6 +48,9 @@ function slugToLabel(seg) {
 // (/subsidy는 보조금 확인 계산기 페이지가 생겨 링크 대상에 포함된다)
 const NON_LINK_PATHS = new Set(["/models", "/compare"]);
 
+// 가이드 글의 상위 목록은 구매 가이드(/answers) 하나로 합쳤다
+const HREF_OVERRIDES = { "/guides": "/answers" };
+
 export default function Breadcrumb({ lastLabel }) {
   const pathname = usePathname();
   if (pathname === "/") return null;
@@ -51,10 +63,10 @@ export default function Breadcrumb({ lastLabel }) {
     const isLast = i === segments.length - 1;
     const label = isLast && lastLabel
       ? lastLabel
-      : (LABELS[seg] ?? slugToLabel(seg));
+      : href === "/compare" ? "비교" : (LABELS[seg] ?? slugToLabel(seg));
     // 인덱스 페이지가 없는 중간 경로는 링크 대신 텍스트로 표기(404 방지)
     const noLink = NON_LINK_PATHS.has(href);
-    crumbs.push({ label, href, isLast, noLink });
+    crumbs.push({ label, href: HREF_OVERRIDES[href] ?? href, isLast, noLink });
   });
 
   return (

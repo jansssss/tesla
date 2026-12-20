@@ -12,12 +12,25 @@ import MobileMenuSheet from "./MobileMenuSheet";
  * 같은 링크를 상단에 밀어 넣으면 375px에서 가로로 넘친다. 모바일은 엄지가 닿는
  * 하단에 4개 핵심 동선 + 전체 메뉴를 두는 앱형 구조로 분리한다.
  */
+const isDataHub = (p) => p === "/subsidy/data" || p === "/subsidy/changes";
+
 const TABS = [
   {
+    href: "/subsidy/data",
+    label: "보조금 표",
+    match: isDataHub,
+    icon: (
+      <>
+        <rect x="3" y="4" width="18" height="16" rx="2" />
+        <path d="M3 9.5h18M3 14.75h18M9.5 4v16" />
+      </>
+    ),
+  },
+  {
     href: "/subsidy",
-    label: "보조금 확인",
+    label: "보조금 계산",
     // 대표 계산기(/subsidy)와 지역별 상세(/subsidy/[region])를 한 탭으로 묶는다.
-    match: (p) => p.startsWith("/subsidy"),
+    match: (p) => p.startsWith("/subsidy") && !isDataHub(p),
     icon: (
       <>
         <rect x="4" y="2" width="16" height="20" rx="2.5" />
@@ -34,7 +47,7 @@ const TABS = [
   },
   {
     href: "/calc",
-    label: "도구",
+    label: "계산기",
     match: (p) => p.startsWith("/calc"),
     icon: (
       <>
@@ -47,26 +60,12 @@ const TABS = [
   },
   {
     href: "/answers",
-    label: "구매 질문",
-    match: (p) => p.startsWith("/answers"),
+    label: "가이드",
+    match: (p) => p.startsWith("/answers") || p.startsWith("/guides"),
     icon: (
       <>
-        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-        <path d="M9.2 9.2a2.8 2.8 0 0 1 5.4.9c0 1.9-2.8 2.8-2.8 2.8" />
-        <line x1="12" y1="16" x2="12" y2="16" />
-      </>
-    ),
-  },
-  {
-    href: "/models/model-3",
-    label: "모델",
-    match: (p) => p.startsWith("/models") || p.startsWith("/compare"),
-    icon: (
-      <>
-        <path d="M5 17h14" />
-        <path d="M4 17v-3.2a2 2 0 0 1 .3-1.05l2.2-3.5A2 2 0 0 1 8.2 8.3h7.6a2 2 0 0 1 1.7.95l2.2 3.5a2 2 0 0 1 .3 1.05V17" />
-        <circle cx="7.5" cy="17" r="1.8" />
-        <circle cx="16.5" cy="17" r="1.8" />
+        <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z" />
+        <path d="M4 20.5A2.5 2.5 0 0 0 6.5 21H20v-3M8.5 7.5h7M8.5 11.5h7" />
       </>
     ),
   },

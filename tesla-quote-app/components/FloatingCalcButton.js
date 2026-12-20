@@ -29,7 +29,7 @@ export default function FloatingCalcButton() {
         <line x1="8" y1="18" x2="10" y2="18" />
         <line x1="14" y1="18" x2="16" y2="18" />
       </svg>
-      보조금 확인
+      보조금 계산기
     </Link>
   );
 }
