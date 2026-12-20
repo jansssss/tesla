@@ -42,3 +42,7 @@ tesla-quote-app/reports/gsc/state/*
 # 파이썬 캐시
 __pycache__/
 *.pyc
+
+# 애드센스 작업 내부 보고서 — 로컬에만 둔다
+tesla-quote-app/docs/adsense-audit.md
+tesla-quote-app/docs/adsense-report.md
