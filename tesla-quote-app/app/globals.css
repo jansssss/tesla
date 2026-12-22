@@ -184,6 +184,91 @@ body.sheet-open {
   overflow: hidden;
 }
 
+/* ─────────────────────────────────────────────────────────────
+   견적 화면 차 사진 (components/VehiclePhoto.js)
+   차는 왼쪽을 보고 있다. 새 사진은 오른쪽에서 들어오고, 떠나는 사진은 왼쪽으로 빠진다.
+   윤곽선·점선 좌표는 사진 픽셀 단위라 굵기도 사진 픽셀로 적는다.
+   ───────────────────────────────────────────────────────────── */
+.vehicle-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  opacity: 0;
+  transform: translateX(4%);
+}
+.vehicle-photo.is-active {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.5s ease-out, transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.vehicle-photo.is-leaving {
+  transform: translateX(-4%);
+  transition: opacity 0.35s ease-in, transform 0.6s ease-in;
+}
+
+.vehicle-line {
+  fill: none;
+  stroke: #3457dc;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  /* pathLength=100. 대시·틈을 선보다 길게 잡아 숨긴 상태에서 둥근 끝점이 비치지 않게 한다 */
+  stroke-dasharray: 103;
+  animation: vehicle-draw 1.1s cubic-bezier(0.65, 0, 0.35, 1) 0.15s both;
+}
+.vehicle-compare {
+  animation: vehicle-fade 0.6s ease-out 0.9s both;
+}
+.vehicle-gap {
+  fill: #3457dc;
+  fill-opacity: 0.14;
+}
+.vehicle-ghost-halo,
+.vehicle-ghost {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* 점선이 어두운 차체 위를 지날 때도 보이도록 옅은 흰 띠를 깐다 */
+.vehicle-ghost-halo {
+  stroke: #ffffff;
+  stroke-opacity: 0.6;
+  stroke-width: 8;
+}
+.vehicle-ghost {
+  stroke: #5b687c;
+  stroke-width: 3.5;
+  stroke-dasharray: 12 9;
+}
+.vehicle-note {
+  animation: vehicle-fade 0.5s ease-out both;
+}
+
+/* 좁은 화면에서는 사진이 작게 줄어 선도 가늘어지므로 굵게 보정한다 */
+@media (max-width: 767px) {
+  .vehicle-line { stroke-width: 9; }
+  .vehicle-ghost-halo { stroke-width: 13; }
+  .vehicle-ghost { stroke-width: 6; stroke-dasharray: 20 15; }
+}
+
+@keyframes vehicle-draw {
+  from { stroke-dashoffset: 104; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes vehicle-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vehicle-line,
+  .vehicle-compare,
+  .vehicle-note {
+    animation: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

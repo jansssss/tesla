@@ -1,6 +1,7 @@
 "use client";
 
 import { formatWon } from "@/lib/quoteCalculations";
+import VehiclePhoto from "./VehiclePhoto";
 
 /**
  * QuoteCard Component
@@ -57,15 +58,11 @@ export default function QuoteCard({
       </div>
 
       {/* Model Image and Stats */}
-      <div className="bg-gradient-to-b from-gray-50 to-white p-5 md:p-6">
-        <img
-          className="h-[200px] w-full object-contain md:h-[280px]"
-          src={model.image}
-          alt={model.name}
-        />
+      <div className="p-5 md:p-6">
+        <VehiclePhoto variant={trim.photo ?? model.photo} />
 
         <h3 className="mt-6 text-center text-xl font-medium leading-none tracking-normal md:mt-6 md:text-2xl">
-          {model.name}
+          {trim.displayName ?? model.name}
         </h3>
 
         <div className="mx-auto mb-5 mt-6 flex items-stretch justify-center divide-x divide-gray-200 text-center md:mb-6 md:mt-6 md:max-w-3xl">

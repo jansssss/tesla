@@ -6,7 +6,7 @@ import QuoteCard from "./QuoteCard";
 import VehicleQuoteSummary from "./VehicleQuoteSummary";
 import SubsidyStatusNotice from "./SubsidyStatusNotice";
 import SubsidyWithWithoutCard from "./SubsidyWithWithoutCard";
-import VehicleIllustration from "./VehicleIllustration";
+import VehiclePhoto from "./VehiclePhoto";
 import { APPLICATION_STATUS, resolveGroupStatus } from "@/lib/subsidyStatus";
 import ComparisonSummary from "./ComparisonSummary";
 import { MobileCompareSelector, MobileCompareResult } from "./mobile/MobileCompare";
@@ -24,12 +24,12 @@ import {
 import { TRIM_PRICES, getTrimStats } from "@/lib/vehicleData";
 
 // 가격·스펙은 lib/vehicleData.js 단일 원본에서 파생한다.
-// (label·csvModel·그림 모양 등 표시 전용 메타만 여기서 정의)
+// (label·csvModel·사진 등 표시 전용 메타만 여기서 정의. 사진 키는 lib/vehiclePhotos.js)
 const MODEL_CATALOG = [
   {
     id: "model3",
     name: "Model 3",
-    shape: "sedan",
+    photo: "model3",
     trims: [
       {
         id: "m3-rwd",
@@ -57,7 +57,7 @@ const MODEL_CATALOG = [
   {
     id: "modely",
     name: "Model Y",
-    shape: "suv",
+    photo: "modely",
     trims: [
       {
         id: "my-rwd",
@@ -79,7 +79,7 @@ const MODEL_CATALOG = [
         price: TRIM_PRICES["my-l-awd"],
         csvModel: "Model Y L AWD",
         displayName: "Model Y L",
-        shape: "suvLong",
+        photo: "modelyl",
         stats: getTrimStats("my-l-awd")
       }
     ]
@@ -521,16 +521,10 @@ export default function QuoteWizard({ rows, regions, dataDate }) {
                   ))}
                 </div>
 
-                <figure className="px-4 pt-5 md:px-10 md:pt-8">
-                  <VehicleIllustration
-                    shape={trim.shape ?? model.shape}
-                    name={trim.displayName ?? model.name}
-                    className="mx-auto block h-auto w-full max-w-2xl"
-                  />
-                  <figcaption className="mt-2 text-center text-xs text-slate-600">
-                    차체 높이와 좌석 줄 수를 나타낸 자체 그림입니다. 실제 외관과 다릅니다.
-                  </figcaption>
-                </figure>
+                <VehiclePhoto
+                  variant={trim.photo ?? model.photo}
+                  className="mx-auto max-w-2xl px-4 pt-5 md:px-6 md:pt-6"
+                />
 
                 {/* Model name + stats */}
                 <div className="px-4 pb-5 pt-3 md:px-8 md:pb-7 md:pt-4">
